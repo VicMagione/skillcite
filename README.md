@@ -12,7 +12,7 @@
 | :--- | :--- | :--- |
 | Victor Magione | `@vicmagione` | *Definir papel (A, B, C ou D)* |
 | Evelyze Pinheiro dos Reis | `@evelyze` | *Definir papel (A, B, C ou D)* |
-| Esther Magalhães | `@esthermagalhaes` | *Definir papel (A, B, C ou D)* |
+| Esther Magalhães | `@esthermagalhaes` | *A* |
 | Hugo Vicente | `@hugovicente` | *Definir papel (A, B, C ou D)* |
 
 > **Distribuição recomendada de 4 papéis (~15h por estudante, total de 60h da equipe):**
