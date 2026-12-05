@@ -10,10 +10,10 @@
 
 | Integrante | GitLab | Papel no Projeto (~15h cada) |
 | :--- | :--- | :--- |
-| Victor Magione | `@vicmagione` | *Definir papel (A, B, C ou D)* |
-| Evelyze Pinheiro dos Reis | `@evelyze` | *Definir papel (A, B, C ou D)* |
-| Esther Magalhães | `@esthermagalhaes` | *A* |
-| Hugo Vicente | `@hugovicente` | *Definir papel (A, B, C ou D)* |
+| Victor Magione | `@vicmagione` | *PAPEL D* |
+| Evelyze Pinheiro dos Reis | `@evelyze` | *PAPEL B* |
+| Esther Magalhães | `@esthermagalhaes` | *PAPEL A* |
+| Hugo Vicente | `@hugovicente` | *PAPEL C* |
 
 > **Distribuição recomendada de 4 papéis (~15h por estudante, total de 60h da equipe):**
 > 1. **Pessoa A — Integrador de Contratos:** Clientes HTTP para TP1 e TP2, parametrização externa (`.env`), suporte a *mocks* e testes de contrato automatizados.
