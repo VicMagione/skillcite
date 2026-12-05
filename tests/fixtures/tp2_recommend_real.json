@@ -1,0 +1,108 @@
+{
+  "query": "array0 array1 array2",
+  "k": 5,
+  "embedding_contract_version": "1.0",
+  "index_split": "train",
+  "methods": {
+    "supervised_tp1": {
+      "model_kind": "tp1",
+      "threshold": 0.5,
+      "skills": [
+        {
+          "name": "Array",
+          "score": 0.9,
+          "above_threshold": true
+        },
+        {
+          "name": "Graph",
+          "score": 0.55,
+          "above_threshold": true
+        },
+        {
+          "name": "Stack",
+          "score": 0.2,
+          "above_threshold": false
+        }
+      ]
+    },
+    "retrieval": {
+      "k": 5,
+      "normalization": "sum",
+      "sim_power": 1.0,
+      "threshold": 0.5,
+      "skills": [
+        {
+          "name": "Array",
+          "score": 1.0,
+          "above_threshold": true,
+          "supporting_ids": [
+            1,
+            3,
+            5,
+            9,
+            11
+          ]
+        },
+        {
+          "name": "Graph",
+          "score": 0.169,
+          "above_threshold": false,
+          "supporting_ids": [
+            1
+          ]
+        }
+      ],
+      "neighbors": [
+        {
+          "exercise_id": 5,
+          "title_pt": "Problema 5 Array",
+          "similarity_score": 0.5556713486318579
+        },
+        {
+          "exercise_id": 9,
+          "title_pt": "Problema 9 Array",
+          "similarity_score": 0.5556713486318579
+        },
+        {
+          "exercise_id": 3,
+          "title_pt": "Problema 3 Array",
+          "similarity_score": 0.5545959771791512
+        },
+        {
+          "exercise_id": 11,
+          "title_pt": "Problema 11 Array",
+          "similarity_score": 0.48183209027737595
+        },
+        {
+          "exercise_id": 1,
+          "title_pt": "Problema 1 Array",
+          "similarity_score": 0.4369083209363906
+        }
+      ]
+    },
+    "hybrid": {
+      "alpha": 0.5,
+      "threshold": 0.5,
+      "skills": [
+        {
+          "name": "Array",
+          "score": 0.95,
+          "above_threshold": true
+        },
+        {
+          "name": "Graph",
+          "score": 0.3595,
+          "above_threshold": false
+        },
+        {
+          "name": "Stack",
+          "score": 0.1,
+          "above_threshold": false
+        }
+      ]
+    }
+  },
+  "params_tuned_on_validation": true,
+  "warnings": [],
+  "latency_ms": 1.0
+}

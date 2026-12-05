@@ -6,7 +6,7 @@ import pytest
 
 from app.clients import TP1Client, TP2Client, build_clients
 from app.config import Settings
-from app.errors import ContractViolation, ServiceTimeout, ServiceUnavailable
+from app.errors import ContractViolation, ServiceRejected, ServiceTimeout, ServiceUnavailable
 from tests.conftest import make_clients
 
 
@@ -90,9 +90,10 @@ def test_no_retry_on_4xx(settings):
         calls["n"] += 1
         return httpx.Response(422)
     with TP1Client("http://x", "/predict", settings, transport=httpx.MockTransport(handler)) as c:
-        with pytest.raises(ServiceUnavailable) as ei:
+        with pytest.raises(ServiceRejected) as ei:
             c.predict("q")
-    assert calls["n"] == 1 and ei.value.status_code == 422
+    assert calls["n"] == 1 and ei.value.status_code == 422 and ei.value.kind == "rejected"
+    assert "recusou" in ei.value.user_message()   # 4xx não é "indisponível"
 
 
 def test_retries_exhausted_counts_attempts(settings):

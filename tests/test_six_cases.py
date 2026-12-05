@@ -9,7 +9,8 @@ from app.config import Settings
 from app.errors import ServiceError
 from tests.conftest import make_clients
 
-CASES = yaml.safe_load(Path("evaluation/six-cases.yaml").read_text(encoding="utf-8"))["cases"]
+ROOT = Path(__file__).resolve().parents[1]   # independe do diretório de onde o pytest é chamado
+CASES = yaml.safe_load((ROOT / "evaluation" / "six-cases.yaml").read_text(encoding="utf-8"))["cases"]
 S = Settings(use_mock_services=True, retry_backoff_seconds=0.0)
 
 
