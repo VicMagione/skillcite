@@ -1,0 +1,23 @@
+# Pipeline de CI/CD - TP3
+image: python:3.11-slim
+
+stages:
+  - test
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  USE_MOCK_SERVICES: "true"   # CI roda só com mocks (sem TP1/TP2 reais)
+
+cache:
+  paths:
+    - .cache/pip
+
+test_tp3:
+  stage: test
+  before_script:
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+  script:
+    - pytest -v --maxfail=1 -q tests/
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "master"'

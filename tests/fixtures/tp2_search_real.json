@@ -1,0 +1,16 @@
+{
+  "_provenance": "Montado à mão a partir de api/main.py do TP2 (GET /search); o ChromaDB real não roda no CI. Valores ilustrativos.",
+  "query": "inverter lista encadeada",
+  "k": 3,
+  "embedding_contract_version": "1.0",
+  "index_split": "train",
+  "results": [
+    {"exercise_id": 206, "title_pt": "Inverter Lista Encadeada", "similarity_score": 0.8123, "difficulty": "Easy",
+     "skills": ["Linked List", "Recursion"], "snippet": "Dada a cabeça de uma lista encadeada simples, inverta a lista e retorne a lista invertida..."},
+    {"exercise_id": 92, "title_pt": "Inverter Lista Encadeada II", "similarity_score": 0.7410, "difficulty": "Medium",
+     "skills": ["Linked List"], "snippet": "Dada a cabeça de uma lista e dois inteiros left e right, inverta os nós da posição left até right..."},
+    {"exercise_id": 25, "title_pt": "Inverter Nós em Grupos de K", "similarity_score": 0.6377, "difficulty": "Hard",
+     "skills": ["Linked List", "Recursion"], "snippet": "Dada a cabeça de uma lista encadeada, inverta os nós k de cada vez..."}
+  ],
+  "search_time_ms": 12
+}

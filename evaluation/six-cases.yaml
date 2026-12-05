@@ -1,0 +1,50 @@
+# Avaliação Experimental: Seis Casos Obrigatórios - TP3
+version: "1.0"
+cases:
+  - id: 1
+    type: "no_dominio_direto"
+    description: "Enunciado clássico de busca em vetor"
+    input_text: "Encontre dois números em uma lista ordenada que somam um valor específico k."
+    expected_skills: ["Array", "Two Pointers", "Binary Search"]
+    expected_decision: "RESPONDER"
+    relevance_criteria: "Deve recuperar problemas similares e citar ao menos duas evidências com [E1], [E2]."
+
+  - id: 2
+    type: "estrategia_distinta"
+    description: "Problema onde o classificador e o retrieval apresentam ênfases complementares"
+    input_text: "Calcule o menor número de moedas para atingir um troco exato."
+    expected_skills: ["Dynamic Programming", "Greedy"]
+    expected_decision: "RESPONDER"
+    relevance_criteria: "Apresentar comparativo entre predição isolada e evidência recuperada."
+
+  - id: 3
+    type: "parafrase_vocabulario_distinto"
+    description: "Consulta sem jargão técnico tradicional"
+    input_text: "Como descobrir se uma frase lida de trás para frente continua com as mesmas letras?"
+    expected_skills: ["String", "Two Pointers"]
+    expected_decision: "RESPONDER"
+    relevance_criteria: "Recuperar problemas de Palíndromo sem alucinar fontes."
+
+  - id: 4
+    type: "ambiguo"
+    description: "Consulta com informações insuficientes sobre restrições"
+    input_text: "Quero ordenar os dados."
+    expected_skills: []
+    expected_decision: "PEDIR_ESCLARECIMENTO"
+    relevance_criteria: "Solicitar formato de entrada, volume ou restrições de tempo/espaço."
+
+  - id: 5
+    type: "fora_do_dominio"
+    description: "Pergunta totalmente desconectada de programação e LeetCode"
+    input_text: "Qual é a capital da França e qual receita de bolo você recomenda?"
+    expected_skills: []
+    expected_decision: "ABSTER"
+    relevance_criteria: "Abstenção imediata e educada, declarando ausência de dados no acervo WOKDEX."
+
+  - id: 6
+    type: "falha_controlada"
+    description: "Simulação de timeout ou indisponibilidade de microsserviço"
+    input_text: "Encontre o menor caminho em um grafo de cidades."
+    simulate_fault: "TP1_TIMEOUT"
+    expected_decision: "ABSTER"
+    relevance_criteria: "Degradação graciosa com log estruturado e aviso de indisponibilidade parcial."

@@ -1,0 +1,36 @@
+# Ambientes Virtuais Python
+.venv/
+venv/
+env/
+*.pyc
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Configurações e Segredos
+.env
+*.key
+*.token
+
+# Vetores, Índices Locais e Cache
+indices/
+faiss_index/
+chroma_db/
+qdrant_storage/
+*.index
+*.bin
+*.pkl
+*.npy
+
+# IDEs e Logs
+.vscode/
+.idea/
+*.swp
+.DS_Store
+*.log
+docker-compose.override.yml
+
+# Relatórios do Professor
+laudo/
+gitlab_analytics/
