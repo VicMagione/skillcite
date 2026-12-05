@@ -268,3 +268,73 @@ def test_query_text_never_reaches_logs_even_with_root_info(caplog):
                            transport=httpx.MockTransport(lambda r: httpx.Response(200, json=SEARCH))) as c:
                 c.recommend(secret, k=3)
     assert caplog.records and not any(secret in r.getMessage() for r in caplog.records)
+
+
+# ---------------- observabilidade: versão dos serviços e violação de contrato ----------------
+def _events(caplog):
+    return [json.loads(r.message) for r in caplog.records if r.name == "tp3"]
+
+
+def test_service_version_is_kept_and_logged(caplog):
+    s = Settings(tp1_mode="repo", tp2_mode="search", retry_backoff_seconds=0.0, use_mock_services=True)
+    with caplog.at_level(logging.INFO, logger="tp3"):
+        with TP1Client("http://x", "/predict", s, transport=mock_tp1_transport(mode="repo")) as c1:
+            cls = c1.predict("Encontre dois números que somam k")
+        with TP2Client("http://x", "/search", s,
+                       transport=httpx.MockTransport(lambda r: httpx.Response(200, json=SEARCH))) as c2:
+            ret = c2.recommend("q", k=3)
+    assert cls.service_version == "mock"          # TP1 repo: model_version
+    assert ret.service_version == "1.0"           # TP2: embedding_contract_version
+    ok = {e["service"]: e["version"] for e in _events(caplog) if e["event"] == "service_ok"}
+    assert ok == {"TP1": "mock", "TP2": "1.0"}
+
+
+def test_missing_version_is_none():
+    with TP1Client("http://x", "/predict", Settings(retry_backoff_seconds=0.0),
+                   transport=httpx.MockTransport(
+                       lambda r: httpx.Response(200, json={"skills": ["Array"], "scores": {"Array": 0.9}}))) as c:
+        assert c.predict("q").service_version is None
+
+
+@pytest.mark.parametrize("body", [
+    {"skills": "Array"},                                  # tipo inválido
+    {"scores": {"Array": 0.9}},                           # campo obrigatório ausente
+    {"skills": ["Array"], "scores": {"Array": 1.7}},      # score fora de 0..1
+])
+def test_contract_violation_is_logged_with_request_id(caplog, body):
+    with TP1Client("http://x", "/predict", Settings(retry_backoff_seconds=0.0),
+                   transport=httpx.MockTransport(lambda r: httpx.Response(200, json=body))) as c:
+        with caplog.at_level(logging.INFO, logger="tp3"):
+            with request_context("req-cv1"):
+                with pytest.raises(ContractViolation):
+                    c.predict("q")
+    failed = [e for e in _events(caplog) if e["event"] == "service_failed"]
+    assert len(failed) == 1
+    assert failed[0]["request_id"] == "req-cv1" and failed[0]["service"] == "TP1"
+    assert failed[0]["kind"] == "invalid_response" and failed[0]["status"] == 200
+
+
+def test_tp2_contract_violation_is_logged(caplog):
+    bad = {"results": [{"exercise_id": 1, "title_pt": "x"}]}   # sem similarity_score
+    with TP2Client("http://x", "/search", REAL,
+                   transport=httpx.MockTransport(lambda r: httpx.Response(200, json=bad))) as c:
+        with caplog.at_level(logging.INFO, logger="tp3"):
+            with pytest.raises(ContractViolation):
+                c.recommend("q", k=3)
+    assert any(e["event"] == "service_failed" and e["service"] == "TP2" and e["kind"] == "invalid_response"
+               for e in _events(caplog))
+
+
+def test_non_json_body_is_logged_and_not_retried(caplog):
+    calls = {"n": 0}
+
+    def handler(r):
+        calls["n"] += 1
+        return httpx.Response(200, text="<html>")
+    with TP1Client("http://x", "/predict", Settings(retry_backoff_seconds=0.0),
+                   transport=httpx.MockTransport(handler)) as c:
+        with caplog.at_level(logging.INFO, logger="tp3"):
+            with pytest.raises(ContractViolation):
+                c.predict("q")
+    assert calls["n"] == 1
+    assert any(e["event"] == "service_failed" and e["kind"] == "invalid_response" for e in _events(caplog))

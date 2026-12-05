@@ -21,10 +21,10 @@ settings = get_settings()
 tp1, tp2 = build_clients(settings)
 with request_context() as request_id:      # mesmo request_id em todos os logs desta requisição
     try:
-        cls = tp1.predict(query)           # Classification: skills, scores, top_score, margin
-        ev  = tp2.recommend(query, k=5)    # RetrievalResult: results[Evidence(id,title,score,topics,snippet,rank)]
+        cls = tp1.predict(query)           # Classification: skills, scores, top_score, margin, service_version
+        ev  = tp2.recommend(query, k=5)    # RetrievalResult: results[Evidence(id,title,score,topics,snippet,rank)], service_version
         refs = ev.as_reference()           # [{"id": "E1", "source_id": "...", "title", "snippet", "rank", ...}]
-    except ServiceError as e:              # e.service, e.kind, e.status_code, e.user_message()
+    except ServiceError as e:              # e.service, e.kind, e.status_code, e.user_message() (já logado pelo cliente)
         ...  # degradar / ABSTER (caso 6)
 ```
 `ValueError` indica entrada inválida (consulta vazia, `k` fora de 1..20) e é levantado antes de qualquer chamada HTTP.

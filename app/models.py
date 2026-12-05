@@ -9,6 +9,7 @@ class Classification:
     skills: list[str]
     scores: dict[str, float]
     latency_ms: float = 0.0
+    service_version: str | None = None   # versão informada pelo serviço (ex.: model_version); None se ausente
 
     @property
     def top_score(self) -> float:
@@ -47,6 +48,7 @@ class Evidence:
 class RetrievalResult:
     results: list[Evidence]
     latency_ms: float = 0.0
+    service_version: str | None = None   # versão informada pelo serviço (ex.: embedding_contract_version)
 
     @property
     def top_score(self) -> float:

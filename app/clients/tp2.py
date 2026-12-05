@@ -34,13 +34,14 @@ class TP2Client(BaseServiceClient):
             data, latency = self._get_json({"q": query, "k": k})
         else:
             data, latency = self._post_json({"query": query, "k": k})
-        result = self.parse_response(data, latency, mode=mode)
-        return self._with_ranks(result.results[:k], latency)
+        result = self._finish(self.parse_response, data, latency, mode=mode)
+        return self._with_ranks(result.results[:k], latency, result.service_version)
 
     @staticmethod
-    def _with_ranks(evidences: list[Evidence], latency_ms: float) -> RetrievalResult:
+    def _with_ranks(evidences: list[Evidence], latency_ms: float,
+                    version: str | None = None) -> RetrievalResult:
         ranked = [Evidence(e.id, e.title, e.score, e.topics, e.snippet, rank=i) for i, e in enumerate(evidences, 1)]
-        return RetrievalResult(results=ranked, latency_ms=latency_ms)
+        return RetrievalResult(results=ranked, latency_ms=latency_ms, service_version=version)
 
     @classmethod
     def parse_response(cls, data: dict[str, Any], latency_ms: float = 0.0, mode: str = "generic") -> RetrievalResult:

@@ -1,15 +1,32 @@
 """Cliente HTTP base: timeout, retry limitado, erros tipados e log estruturado."""
 from __future__ import annotations
 
+import dataclasses
 import logging
 import time
-from typing import Any
+from typing import Any, Callable, TypeVar
 
 import httpx
 
 from app.config import Settings
 from app.errors import ContractViolation, ServiceRejected, ServiceTimeout, ServiceUnavailable
 from app.logging_utils import current_request_id, log_event
+
+
+T = TypeVar("T")
+
+# Campos em que os serviços informam versão, em ordem de preferência:
+# TP1 repo -> model_version; TP2 (/search e /skills/recommend) -> embedding_contract_version.
+VERSION_KEYS = ("model_version", "service_version", "version", "embedding_contract_version")
+
+
+def service_version(data: dict[str, Any]) -> str | None:
+    """Versão declarada na resposta do serviço (None se o contrato não traz nenhuma)."""
+    for key in VERSION_KEYS:
+        v = data.get(key)
+        if isinstance(v, (str, int, float)) and not isinstance(v, bool) and str(v).strip():
+            return str(v)[:64]
+    return None
 
 
 def error_detail(resp: httpx.Response) -> str:
@@ -52,6 +69,20 @@ class BaseServiceClient:
     def __exit__(self, *exc):
         self.close()
 
+    def _log_contract_violation(self, exc: ContractViolation, status: int = 200) -> None:
+        log_event("service_failed", logging.ERROR, service=self.service_name, mock=self.is_mock,
+                  kind=exc.kind, status=status, message=str(exc))
+
+    def _finish(self, parse: Callable[..., T], data: dict[str, Any], latency_ms: float, **kw) -> T:
+        """Valida o corpo com `parse`; violação de contrato é logada (com request_id) antes de subir.
+        O resultado leva a versão declarada pelo serviço."""
+        try:
+            result = parse(data, latency_ms, **kw)
+        except ContractViolation as exc:
+            self._log_contract_violation(exc)
+            raise
+        return dataclasses.replace(result, service_version=service_version(data))
+
     def _post_json(self, payload: dict[str, Any]) -> tuple[dict[str, Any], float]:
         return self._request("POST", json=payload)
 
@@ -85,8 +116,11 @@ class BaseServiceClient:
                 if not isinstance(data, dict):
                     raise ContractViolation(self.service_name, "resposta JSON não é um objeto")
                 log_event("service_ok", service=self.service_name, mock=self.is_mock,
-                          latency_ms=round(latency, 1), attempt=attempt)
+                          latency_ms=round(latency, 1), attempt=attempt, version=service_version(data))
                 return data, latency
+            except ContractViolation as exc:   # 2xx com corpo não JSON / não objeto: não repete
+                self._log_contract_violation(exc, resp.status_code)
+                raise
             except httpx.TimeoutException as exc:
                 last_exc = ServiceTimeout(self.service_name, f"timeout após {self.settings.timeout_seconds}s")
                 last_exc.__cause__ = exc

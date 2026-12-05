@@ -40,13 +40,17 @@ O objetivo é integrar os dois serviços e entregar um **Assistente RAG Fundamen
 
 ## 🔌 Tabela de Contratos de Integração
 
-Os microsserviços devem ser executados localmente (ou via Docker Compose), respeitando os contratos:
+Contratos dos serviços **reais** da equipe (o integrador fala com eles só por HTTP, sem importar código do TP1/TP2).
+URLs, modos e timeout vêm do `.env`. Os formatos do esqueleto (`standalone`/`generic`), usados por padrão pelos mocks,
+e o detalhamento completo estão em [`contracts/contratos_tp1_tp2.md`](contracts/contratos_tp1_tp2.md).
 
-| Componente | Responsabilidade | Entrada / Saída | Endpoint Padrão |
-| :--- | :--- | :--- | :--- |
-| **TP1 (Classificador)** | Receber texto e estimar skills | `POST {"text": str}` &rarr; `{"skills": list, "confidence": dict}` | `http://localhost:8001/predict` |
-| **TP2 (Retrieval)** | Buscar problemas e skills por proximidade | `POST {"query": str, "k": int}` &rarr; `{"results": list[dict]}` | `http://localhost:8002/skills/recommend` |
-| **Integrador (TP3)** | Orquestrar, citar fontes e decidir abstenção | `POST {"query": str}` &rarr; `{"decision": str, "answer": str, "citations": list}` | `http://localhost:8000/assistant` |
+| Componente | Método e endpoint | Entrada | Saída (200) | Códigos de erro | Timeout | Responsável |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **TP1** classificador (`TP1_MODE=repo`) | `POST /predict` | `{"enunciado": str}` | `{"skills": [{"skill", "confidence" 0..1}], "model_version", "input_length"}` | 422 (enunciado vazio/inválido); 5xx | `TIMEOUT_SECONDS` = 5 s, `MAX_RETRIES` = 1 | repositório do TP1 |
+| **TP1** embutido no TP2 (`TP1_MODE=embedded`) | `POST /skills/recommend` | `{"query": str, "top_n": int}` | `methods.supervised_tp1.skills = [{"name", "score", "above_threshold"}]` | 400 `{detail:{code,message}}`; 503 `SERVICE_UNAVAILABLE` | idem | repositório do TP2 |
+| **TP2** recuperação (`TP2_MODE=search`) | `GET /search?q=&k=` | `q` não vazio, `k` 1..20 | `{"results": [{exercise_id, title_pt, similarity_score, skills, snippet, difficulty}], "embedding_contract_version"}` | 400 `INVALID_QUERY`; 422 (`k` inválido); 5xx | idem | repositório do TP2 |
+| **Clientes TP3** (`app/clients/`) | — | consulta do usuário | `Classification`, `RetrievalResult` (evidências `E1..En`) | `ServiceTimeout`, `ServiceUnavailable` (conexão/5xx), `ServiceRejected` (4xx), `ContractViolation` (200 fora do contrato) | idem | Pessoa A |
+| **Integrador TP3** (orquestração) | CLI/UI — *a definir pela Pessoa C* | `{"query": str}` | `{"decision", "answer", "citations"}` | mensagem degradada a partir do `ServiceError` | — | Pessoas B e C |
 
 ### Clientes, modos e mocks (Parte A)
 

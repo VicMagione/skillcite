@@ -25,12 +25,12 @@ class TP1Client(BaseServiceClient):
         mode = self.settings.tp1_mode
         if mode == "embedded":
             data, latency = self._post_json({"query": text, "top_n": self.settings.top_n})
-            return self.parse_embedded_response(data, latency)
+            return self._finish(self.parse_embedded_response, data, latency)
         if mode == "repo":
             data, latency = self._post_json({"enunciado": text})
-            return self.parse_repo_response(data, latency)
+            return self._finish(self.parse_repo_response, data, latency)
         data, latency = self._post_json({"text": text})
-        return self.parse_response(data, latency)
+        return self._finish(self.parse_response, data, latency)
 
     @classmethod
     def parse_response(cls, data: dict[str, Any], latency_ms: float = 0.0) -> Classification:

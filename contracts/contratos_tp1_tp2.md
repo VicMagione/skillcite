@@ -51,8 +51,15 @@ Os resumos (`snippet`) dos mocks são **fictícios**. Falhas simuladas (`SIMULAT
 
 ## 5. Observabilidade e dados (parte dos clientes)
 
-- Eventos JSON (`tp3`): `service_ok`, `service_error`, `service_failed`, com `service`, `mock`, `latency_ms`,
-  `attempt`, `kind`/`status`. `request_context()` (em `app/logging_utils.py`) liga um `request_id` a todos os
+- Eventos JSON (`tp3`), todos com `ts` e `request_id`:
+  - `service_ok`: `service`, `mock`, `latency_ms`, `attempt`, `version`;
+  - `service_error`: falha transitória ou 4xx, com `kind`, `status` e `attempt`;
+  - `service_failed`: falha final, com `kind` e `message`. Inclui **violação de contrato** (`kind=invalid_response`,
+    `status=200`): campo ausente, tipo inválido, score fora de 0..1 ou corpo que não é JSON. Violação não é repetida.
+- **Versão dos serviços:** `version` vem de `model_version` (TP1 `repo`) ou `embedding_contract_version` (TP2 e
+  modo `embedded`), e fica `null` quando o contrato não traz versão (formatos do esqueleto). O mesmo valor fica em
+  `Classification.service_version` e `RetrievalResult.service_version` para o orquestrador registrar no fluxo.
+- `request_context()` (em `app/logging_utils.py`) liga um `request_id` a todos os
   eventos e ao header `X-Request-ID` enviado aos serviços.
 - **Não são registrados**: texto da consulta, corpo de resposta, chaves/tokens. O log do `httpx` (que gravaria a URL
   do `GET /search?q=…`) é silenciado em `WARNING`. A consulta trafega apenas entre o integrador e os serviços
