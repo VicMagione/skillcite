@@ -1,0 +1,16 @@
+============================================================
+request_id: 25e8437d7272
+consulta   : 'Encontre o menor caminho em um grafo de cidades.'
+------------------------------------------------------------
+skills     : <indisponível>
+evidências : 3
+  [E1] Menor Distância Após Consultas de Adição de Estradas I (source_id=3243, rank=1, sim=0.88)
+  [E2] Menor Distância Após Consultas de Adição de Estradas II (source_id=3244, rank=2, sim=0.88)
+  [E3] Encontrar Arestas em Caminhos Mais Curtos (source_id=3123, rank=3, sim=0.87)
+------------------------------------------------------------
+[ABSTER] O classificador de skills está indisponível; a resposta ficaria sem a camada de skills previstas. Posso responder apenas com base na recuperação — reformule a consulta ou tente novamente.
+Serviços com falha nesta requisição:
+  - TP1: connection
+------------------------------------------------------------
+decisão    : ABSTER
+============================================================

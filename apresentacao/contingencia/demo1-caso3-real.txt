@@ -1,0 +1,19 @@
+============================================================
+request_id: 551ba336443a
+consulta   : 'Como descobrir se uma frase lida de trás para frente continua com as mesmas letras?'
+------------------------------------------------------------
+skills     : ['Design', 'Two Pointers', 'Array'] (top_score=0.30, margin=0.05)
+evidências : 3
+  [E1] Palíndromo Válido (source_id=125, rank=1, sim=0.87)
+  [E2] Comparação de Strings com Backspace (source_id=844, rank=3, sim=0.86)
+  [E3] Frase Circular (source_id=2490, rank=2, sim=0.86)
+------------------------------------------------------------
+Problemas do acervo mais próximos da sua consulta:
+- Palíndromo Válido (exercício 125): “Uma frase é um palíndromo se, após converter todas as letras maiúsculas para letras minúsculas e remover todos os caracteres não alfanuméricos, ela fo...” [E1]
+- Comparação de Strings com Backspace (exercício 844): “Dadas duas strings s e t, retorne true se elas forem iguais quando ambas forem digitadas em editores de texto vazios. '#' significa um caractere de ba...” [E2]
+- Frase Circular (exercício 2490): “Uma frase é uma lista de palavras separadas por um único espaço, sem espaços no início ou no fim. - Por exemplo, "Hello World", "HELLO", "hello world...” [E3]
+Skills previstas pelo classificador e confirmadas nas evidências:
+- Two Pointers [E1][E2]
+------------------------------------------------------------
+decisão    : RESPONDER
+============================================================

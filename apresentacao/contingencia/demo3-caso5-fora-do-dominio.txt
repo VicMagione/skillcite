@@ -1,0 +1,19 @@
+============================================================
+request_id: 047443db31a1
+consulta   : 'Qual é a capital da França e qual receita de bolo você recomenda?'
+------------------------------------------------------------
+skills     : ['Array', 'Graph', 'Heap (Priority Queue)', 'Breadth-First Search', 'Depth-First Search'] (top_score=0.77, margin=0.24)
+evidências : 3
+  [E1] Nomeando uma Empresa (source_id=2306, rank=3, sim=0.80)
+  [E2] Filmes Não Entediantes (source_id=620, rank=1, sim=0.81)
+  [E3] Grandes Países (source_id=595, rank=2, sim=0.80)
+------------------------------------------------------------
+Problemas do acervo mais próximos da sua consulta:
+- Nomeando uma Empresa (exercício 2306): “Você recebe um array de strings ideas que representa uma lista de nomes a serem usados no processo de nomeação de uma empresa. O processo de nomear um...” [E1]
+- Filmes Não Entediantes (exercício 620): “Tabela: Cinema +----------------+----------+ | Nome da Coluna | Tipo | +----------------+----------+ | id | int | | movie | varchar | | description |...” [E2]
+- Grandes Países (exercício 595): “Tabela: World +-------------+---------+ | Column Name | Type | +-------------+---------+ | name | varchar | | continent | varchar | | area | int | | ...” [E3]
+Skills previstas pelo classificador e confirmadas nas evidências:
+- Array [E1]
+------------------------------------------------------------
+decisão    : RESPONDER
+============================================================

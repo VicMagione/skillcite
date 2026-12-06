@@ -1,0 +1,11 @@
+============================================================
+request_id: 04a327851cd3
+consulta   : 'Qual é a capital da França e qual receita de bolo você recomenda?'
+------------------------------------------------------------
+skills     : [] (top_score=0.00, margin=0.00)
+evidências : 0
+------------------------------------------------------------
+[ABSTER] Não encontrei nenhum exercício ou estratégia no corpus que corresponda a esta consulta. O assistente cobre exercícios, skills e estratégias de resolução presentes no acervo.
+------------------------------------------------------------
+decisão    : ABSTER
+============================================================
