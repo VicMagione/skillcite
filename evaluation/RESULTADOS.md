@@ -162,7 +162,8 @@ O critério da Parte B (limiar entre o menor escore no domínio e o maior dos ca
 
 Encaminhamentos (decisão da equipe; não aplicados nesta rodada):
 - limiar relativo (distância do 1º para o *k*-ésimo candidato) ou normalizado por consulta, em vez de absoluto;
-- exigir cobertura de skills > 0 *e* confiança mínima do TP1 para RESPONDER (o `MIN_CONFIDENCE_THRESHOLD=0.60` existe nas configurações, mas a política não o usa);
+- **não** usar a confiança do TP1 como sinal de abstenção: nos dados reais ela é *inversa* (casos 1–3 no domínio: 0,32 / 0,22 / 0,30; casos 4–5: 0,91 / 0,77). Com `MIN_CONFIDENCE_THRESHOLD=0.60` o sistema abstería nos casos certos e responderia nos errados. Cobertura de skills > 0 também não separa (o caso 5 tem `Array` "corroborada");
+- a diferença entre o 1º e o 5º candidato também não separa (0,006–0,022 em todos os casos);
 - não deixar o TP1 rebaixar o 1º do TP2 quando a confiança do TP1 for baixa (caso 2): α dependente da confiança;
 - ampliar a avaliação para mais que seis casos antes de fixar qualquer limiar.
 
