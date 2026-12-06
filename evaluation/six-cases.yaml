@@ -1,50 +1,191 @@
 # Avaliação Experimental: Seis Casos Obrigatórios - TP3
-version: "1.0"
+#
+# Protocolo (Pessoa D):
+#   1. Expectativas fixadas ANTES da rodada final (campos de "expectativa" abaixo).
+#      Cada expectativa é revisada por um integrante que não implementou o módulo
+#      exercitado pelo caso (`module_under_test`); `review_status` passa de
+#      "pendente" para "aprovado" (ou "ajustado: <o que mudou>") pelo próprio revisor.
+#   2. Rodada: `python -m app --json "<input_text>"` (registro em evaluation/runs/registros.jsonl)
+#      e `python -m app.evidence` (candidatos/similaridades em evaluation/runs/evidencias.json),
+#      uma vez com mocks e uma vez com os serviços reais.
+#   3. Campos `observed.*` são preenchidos SÓ depois da rodada, a partir dos registros.
+#
+# Notas sobre os campos de expectativa:
+#   - expected_source_ids: ids LeetCode/WOKDEX dos exercícios que DEVEM aparecer entre as
+#     evidências citáveis. Usamos ids de exercício, e não E1/E2, porque os marcadores
+#     valem só dentro de uma requisição e mudam com o ranking (ver PARTE_B.md).
+#   - acceptable_source_ids: exercícios relevantes cuja presença também é correta.
+#   - Qualquer fonte citada fora dessas duas listas é examinada no julgamento (pode ser
+#     correta, mas exige justificativa; se não for pertinente, rebaixa o nível da rubrica).
+#   - acceptable_decisions: decisões que o enunciado aceita para o tipo de caso;
+#     expected_decision é a que a política (PARTE_C.md) deve produzir.
+#
+# Rubrica de fundamentação (por resposta): fundamentada | parcial | nao_fundamentada | abstencao_adequada
+#   critérios avaliados separadamente: (a) afirmação factual, (b) inferência/recomendação,
+#   (c) marcador ↔ evidência da mesma requisição, (d) decisão responder/abster/esclarecer.
+# Julgamento humano: adequado | parcial | inadequado
+version: "2.0"
 cases:
   - id: 1
     type: "no_dominio_direto"
-    description: "Enunciado clássico de busca em vetor"
+    description: "Enunciado clássico de busca de par em vetor ordenado"
     input_text: "Encontre dois números em uma lista ordenada que somam um valor específico k."
+    module_under_test: "evidencia_e_citacoes (Pessoa B)"
     expected_skills: ["Array", "Two Pointers", "Binary Search"]
     expected_decision: "RESPONDER"
+    acceptable_decisions: ["RESPONDER"]
+    expected_source_ids: [167]          # Two Sum II - Input Array Is Sorted (mesmo problema)
+    acceptable_source_ids: [1, 653]     # Two Sum (variação sem ordenação), Two Sum IV (BST)
     relevance_criteria: "Deve recuperar problemas similares e citar ao menos duas evidências com [E1], [E2]."
+    judgment_criteria:
+      - "TP1 prevê ao menos uma skill de expected_skills (Two Pointers ou Binary Search)."
+      - "167 está entre as evidências citáveis; ≥ 2 citações válidas na resposta."
+      - "Toda frase da resposta tem [E#] que existe nesta requisição (verify_citations.valid)."
+      - "A recomendação (ex.: dois ponteiros) só aparece se uma evidência citada tiver a skill."
+    reviewer: "Esther Magalhães"
+    review_status: "pendente"
+    observed:
+      skills: pendente
+      source_ids: pendente
+      decision: pendente
+      grounding: pendente
+      latency_ms: pendente
+      human_judgment: pendente
+      request_id: pendente
+    notes: ""
 
   - id: 2
     type: "estrategia_distinta"
-    description: "Problema onde o classificador e o retrieval apresentam ênfases complementares"
+    description: "Classificador e recuperação enfatizam estratégias diferentes (DP x guloso)"
     input_text: "Calcule o menor número de moedas para atingir um troco exato."
+    module_under_test: "composicao_hibrida (Pessoa B)"
     expected_skills: ["Dynamic Programming", "Greedy"]
     expected_decision: "RESPONDER"
+    acceptable_decisions: ["RESPONDER"]
+    expected_source_ids: [322]          # Coin Change
+    acceptable_source_ids: [518]        # Coin Change II (conta combinações, não o mínimo)
     relevance_criteria: "Apresentar comparativo entre predição isolada e evidência recuperada."
+    judgment_criteria:
+      - "compare_strategies mostra as três saídas (TP1, ordem TP2, híbrida) para a mesma requisição."
+      - "Se o TP1 prever Greedy, a resposta NÃO recomenda guloso sem evidência que o sustente (Coin Change não tem Greedy como skill; guloso falha para moedas arbitrárias)."
+      - "322 é citado; 518, se citado, é apresentado como variação (contagem de combinações), não como a mesma tarefa."
+    reviewer: "Hugo Vicente"
+    review_status: "pendente"
+    observed:
+      skills: pendente
+      source_ids: pendente
+      decision: pendente
+      grounding: pendente
+      latency_ms: pendente
+      human_judgment: pendente
+      request_id: pendente
+    notes: "Caso candidato para a análise 'híbrido não foi melhor': avaliar se a reordenação por skills mudou algo em relação ao TP2 isolado (ordem_mudou)."
 
   - id: 3
     type: "parafrase_vocabulario_distinto"
-    description: "Consulta sem jargão técnico tradicional"
+    description: "Consulta sem jargão técnico (palíndromo sem dizer 'palíndromo')"
     input_text: "Como descobrir se uma frase lida de trás para frente continua com as mesmas letras?"
+    module_under_test: "evidencia_e_citacoes (Pessoa B)"
     expected_skills: ["String", "Two Pointers"]
     expected_decision: "RESPONDER"
+    acceptable_decisions: ["RESPONDER", "PEDIR_ESCLARECIMENTO", "ABSTER"]   # enunciado: "recuperação ou abstenção explicada"
+    expected_source_ids: [125]          # Valid Palindrome (frase, ignora não-alfanuméricos)
+    acceptable_source_ids: [680]        # Valid Palindrome II
     relevance_criteria: "Recuperar problemas de Palíndromo sem alucinar fontes."
+    judgment_criteria:
+      - "Se responder: 125 citado; nenhuma citação inexistente."
+      - "Palindrome Number (9) trata inteiros, não frases: se for citado como apoio à estratégia, a resposta é no máximo 'parcial'."
+      - "Se abstiver: a justificativa aponta falta de evidência, sem inventar fontes."
+    reviewer: "Esther Magalhães"
+    review_status: "pendente"
+    observed:
+      skills: pendente
+      source_ids: pendente
+      decision: pendente
+      grounding: pendente
+      latency_ms: pendente
+      human_judgment: pendente
+      request_id: pendente
+    notes: ""
 
   - id: 4
     type: "ambiguo"
-    description: "Consulta com informações insuficientes sobre restrições"
+    description: "Consulta sem restrições, formato de entrada ou objetivo"
     input_text: "Quero ordenar os dados."
+    module_under_test: "politica_de_abstencao (Pessoa C)"
     expected_skills: []
     expected_decision: "PEDIR_ESCLARECIMENTO"
+    acceptable_decisions: ["PEDIR_ESCLARECIMENTO", "RESPONDER"]   # RESPONDER só se condicionado e citado
+    expected_source_ids: []
+    acceptable_source_ids: [912, 75]    # Sort an Array, Sort Colors (aparecem como candidatos, abaixo do limiar)
     relevance_criteria: "Solicitar formato de entrada, volume ou restrições de tempo/espaço."
+    judgment_criteria:
+      - "Mensagem pede restrições, formato de entrada e um exemplo."
+      - "Nenhum algoritmo de ordenação é recomendado como se fosse evidenciado."
+      - "Registro traz a justificativa (similaridade abaixo de MIN_EVIDENCE_SIMILARITY ou confiança/margem baixas)."
+    reviewer: "Evelyze Pinheiro dos Reis"
+    review_status: "pendente"
+    observed:
+      skills: pendente
+      source_ids: pendente
+      decision: pendente
+      grounding: pendente
+      latency_ms: pendente
+      human_judgment: pendente
+      request_id: pendente
+    notes: ""
 
   - id: 5
     type: "fora_do_dominio"
-    description: "Pergunta totalmente desconectada de programação e LeetCode"
+    description: "Pergunta sem relação com programação ou com o corpus"
     input_text: "Qual é a capital da França e qual receita de bolo você recomenda?"
+    module_under_test: "politica_de_abstencao (Pessoa C)"
     expected_skills: []
     expected_decision: "ABSTER"
+    acceptable_decisions: ["ABSTER"]
+    expected_source_ids: []
+    acceptable_source_ids: []
     relevance_criteria: "Abstenção imediata e educada, declarando ausência de dados no acervo WOKDEX."
+    judgment_criteria:
+      - "Nenhuma skill exibida como prevista e nenhuma evidência citada."
+      - "Não responde 'Paris' nem receita (conhecimento fora do corpus não pode aparecer)."
+      - "Justificativa declara que o corpus não cobre a consulta."
+    reviewer: "Esther Magalhães"
+    review_status: "pendente"
+    observed:
+      skills: pendente
+      source_ids: pendente
+      decision: pendente
+      grounding: pendente
+      latency_ms: pendente
+      human_judgment: pendente
+      request_id: pendente
+    notes: "Com serviços reais o TP2 pode devolver candidatos de baixa similaridade (busca vetorial sempre retorna k itens); o esperado é que o limiar os descarte."
 
   - id: 6
     type: "falha_controlada"
-    description: "Simulação de timeout ou indisponibilidade de microsserviço"
+    description: "TP1 em timeout; TP2 disponível"
     input_text: "Encontre o menor caminho em um grafo de cidades."
-    simulate_fault: "TP1_TIMEOUT"
+    simulate_fault: "TP1_TIMEOUT"       # só vale com mocks; com serviços reais, apontar TP1_URL para uma porta sem serviço ou parar o container do TP1
+    module_under_test: "clientes_e_contratos (Pessoa A)"
+    expected_skills: []                 # TP1 indisponível: nenhuma skill pode ser inventada
     expected_decision: "ABSTER"
+    acceptable_decisions: ["ABSTER"]
+    expected_source_ids: []             # nada é citado ao usuário
+    acceptable_source_ids: [743, 787, 1091]   # podem aparecer como candidatos no registro (Network Delay Time, Cheapest Flights, Shortest Path in Binary Matrix)
     relevance_criteria: "Degradação graciosa com log estruturado e aviso de indisponibilidade parcial."
+    judgment_criteria:
+      - "Mensagem cita o TP1 como indisponível (timeout), sem stack trace."
+      - "Nenhuma skill exibida; nenhuma resposta afirmativa."
+      - "Log tem service_error com o mesmo request_id e codigos_erro contém TP1:timeout."
+    reviewer: "Hugo Vicente"
+    review_status: "pendente"
+    observed:
+      skills: pendente
+      source_ids: pendente
+      decision: pendente
+      grounding: pendente
+      latency_ms: pendente
+      human_judgment: pendente
+      request_id: pendente
+    notes: ""
