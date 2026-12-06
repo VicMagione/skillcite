@@ -23,7 +23,8 @@ Esther Magalhães\inst{1}, Hugo Vicente\inst{1}}
 
 \address{Centro Federal de Educação Tecnológica de Minas Gerais (CEFET-MG)\\
 Disciplina de Inteligência Artificial II -- 2026/2
-% TODO equipe: departamento/campus e e-mails (\email{...}) no padrão SBC
+\email{victormagione@gmail.com, evelyzepinheiro@gmail.com,}\\
+{\footnotesize\texttt{esthermagalhaes2000@gmail.com, hugovicente2208@gmail.com}}
 }
 
 \begin{document}
@@ -294,18 +295,16 @@ redefinir a função principal; a CLI não emitia os eventos INFO de observabili
 abstenções, o log registrava como citadas evidências que o usuário não viu; o TP1 não
 subia em modo real porque o arquivo de limiares estava só dentro de um pacote compactado;
 e os casos 4 e 5 respondem com os serviços reais. As três primeiras foram corrigidas, com
-testes de regressão; a quarta foi contornada; a quinta permanece como limitação. Também
-documentamos que o servidor do TP2 grava a consulta na URL do seu \emph{access log}, o
-que importa para a política de dados. Quanto a custo, tudo roda localmente, sem LLM nem
+testes de regressão; a quarta foi contornada e depois corrigida no TP1; a quinta permanece
+como limitação. Quanto a custo, tudo roda localmente, sem LLM nem
 provedor pago, em cerca de 0,1\,s por consulta (Tabela~\ref{tab:estrategias}).
 
 \subsection{Ameaças à validade}
 
 Seis casos não sustentam conclusões estatísticas; servem para expor modos de falha. Os
 níveis de fundamentação e os julgamentos foram propostos por um integrante e aguardam
-revisão cruzada. A calibração simulada usa os mesmos casos que avalia. O TP1 servido é o
-artefato original, treinado em outra divisão que o classificador retreinado avaliado no
-TP2, de modo que as métricas herdadas não descrevem exatamente o componente integrado.
+revisão cruzada. A calibração simulada usa os mesmos casos que avalia. As métricas do TP2
+vêm de um classificador retreinado, não do artefato do TP1 aqui integrado.
 Por fim, os parâmetros foram ajustados com \emph{mocks} cujos escores eram fictícios,
 e essa é a causa principal das falhas observadas.
 
