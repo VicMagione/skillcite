@@ -32,9 +32,7 @@ Disciplina de Inteligência Artificial II -- 2026/2
 \begin{abstract}
 We integrate a multi-label skill classifier (TP1) and a dense retriever over a
 corpus of programming exercises (TP2) into a grounded retrieval-augmented assistant
-that cites the retrieved exercises and may abstain. The integration relies only on
-HTTP contracts, a hybrid ranking rule, programmatic citation checking and a
-rule-based abstention policy. Six pre-registered cases were run twice. With contract-faithful
+that cites the retrieved exercises and may abstain. Six pre-registered cases were run twice. With contract-faithful
 mocks, all six decisions matched the expectation; with the real services, four did:
 the ambiguous and the out-of-domain queries were answered with irrelevant
 evidence, because the embedding similarities of all candidates fell in the narrow
@@ -46,10 +44,8 @@ imply grounding.
 \begin{resumo}
 Integramos um classificador multi-rótulo de skills (TP1) e um recuperador denso sobre
 um corpus de exercícios de programação (TP2) em um assistente RAG fundamentado, que
-cita os exercícios recuperados e pode se abster. A integração usa apenas contratos
-HTTP, uma regra de ordenação híbrida, verificação programática de citações e uma
-política de abstenção por regras. Seis casos definidos antes da execução foram rodados
-duas vezes. Com \emph{mocks} fiéis aos contratos, as seis decisões coincidiram com a
+cita os exercícios recuperados e pode se abster. Seis casos definidos antes da
+execução foram rodados duas vezes. Com \emph{mocks} fiéis aos contratos, as seis decisões coincidiram com a
 expectativa; com os serviços reais, quatro: as consultas ambígua e fora do domínio
 receberam respostas com evidências irrelevantes, porque as similaridades de todos os
 candidatos ficaram na faixa estreita de 0,80 a 0,89 e o classificador foi confiante
@@ -158,7 +154,7 @@ disponível $\Rightarrow$ \texttt{ABSTER}; resposta sem citações válidas $\Ri
 com o mesmo \texttt{request\_id} (versões, latências, número de itens, decisão,
 códigos de erro e ids citados), sem o texto da consulta, e um registro de avaliação com
 entrada, predição, evidências, candidatos descartados, resposta, decisão e
-justificativa. A Figura~\ref{fig:arq} resume o fluxo.
+justificativa (Figura~\ref{fig:arq}).
 
 \begin{figure}[ht]
 \centering
@@ -188,10 +184,9 @@ Seis casos foram fixados antes da rodada final, com entrada, decisão esperada, 
 exercícios esperados e critérios de julgamento: (1) no domínio e direto; (2) no domínio,
 em que classificador e recuperação enfatizam estratégias diferentes; (3) paráfrase sem
 jargão; (4) consulta ambígua; (5) fora do domínio; (6) falha controlada do TP1. Cada
-resposta recebeu um nível de fundamentação (fundamentada, parcial, não fundamentada,
-abstenção adequada), avaliando separadamente afirmação factual, recomendação,
-correspondência marcador--evidência e decisão, e um julgamento humano (adequado,
-parcial, inadequado). Os casos foram executados duas vezes com a mesma configuração:
+resposta recebeu um nível de fundamentação, avaliando separadamente afirmação factual,
+recomendação, correspondência marcador--evidência e decisão, e um julgamento humano
+(níveis na legenda da Tabela~\ref{tab:casos}). Os casos foram executados duas vezes com a mesma configuração:
 com \emph{mocks} e com os serviços reais, rodando localmente. No caso 6, a falha foi
 simulada no \emph{mock} e, na rodada real, provocada apontando o cliente do TP1 para uma
 porta sem serviço.
@@ -301,7 +296,7 @@ e os casos 4 e 5 respondem com os serviços reais. As três primeiras foram corr
 testes de regressão; a quarta foi contornada; a quinta permanece como limitação. Também
 documentamos que o servidor do TP2 grava a consulta na URL do seu \emph{access log}, o
 que importa para a política de dados. Quanto a custo, tudo roda localmente, sem LLM nem
-provedor pago, com cerca de 0,1\,s por consulta (TP1: 65--83\,ms; TP2: 20--39\,ms).
+provedor pago, em cerca de 0,1\,s por consulta (Tabela~\ref{tab:estrategias}).
 
 \subsection{Ameaças à validade}
 
@@ -327,9 +322,8 @@ O próximo passo justificável é construir um conjunto de avaliação maior, co
 consultas no domínio, ambíguas e fora do domínio, escritas por pessoas que não conhecem o
 corpus, e calibrar nele um sinal de abstenção de resposta seletiva
 \cite{kamath2020selective}, por exemplo um verificador de relevância entre consulta e
-evidência, avaliado em dados separados da calibração. Em paralelo, os dados reais indicam
-desativar o reranqueamento pelo TP1 quando sua confiança for baixa, já que ele piorou a
-única ordenação que alterou.
+evidência, avaliado em dados separados da calibração. Os dados reais também indicam
+desativar o reranqueamento quando a confiança do TP1 for baixa.
 
 \bibliographystyle{sbc}
 \bibliography{referencias}
