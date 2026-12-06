@@ -106,7 +106,7 @@ Fonte: `docs/artigo.md` do TP2 (experimento `final-001`, parâmetros congelados 
 
 **Esther (integração, ~30 s):**
 
-> No TP3 integramos os dois serviços só por HTTP. Os clientes transformam qualquer problema em erro tipado: *timeout*, indisponível, rejeição ou resposta fora do contrato. A primeira dificuldade foi conhecida: o TP1 não subia em modo real, pelo mesmo arquivo de limiares do laudo. *(cortável)* Contornamos extraindo o pacote, mas no repositório do TP1 isso continua pendente.
+> No TP3 integramos os dois serviços só por HTTP. Os clientes transformam qualquer problema em erro tipado: *timeout*, indisponível, rejeição ou resposta fora do contrato. A primeira dificuldade foi conhecida: o TP1 não subia em modo real, pelo mesmo arquivo de limiares do laudo. *(cortável)* Contornamos extraindo o pacote e depois corrigimos no repositório do TP1.
 
 **Evelyze (demo ao vivo, serviços reais, ~50 s):** rodar o caso 3 (comando em "Demo"). Avisar em voz alta: **"serviços reais, rodando localmente"**.
 

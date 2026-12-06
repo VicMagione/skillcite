@@ -76,8 +76,8 @@ o TP1 real recebe `enunciado` e devolve `skills: [{skill, confidence}]`, e o `/s
 `ContractViolation: campo 'skills' ausente ou não é list[str]` (fixtures em `tests/fixtures/`, testes em
 `tests/test_real_contracts.py`). Contra os serviços reais, o cliente antigo falharia com 4xx/violação em toda chamada.
 *Correção:* modos `repo`, `embedded` e `search` + normalização única.
-*Limitação remanescente:* a execução contra os serviços **reais** ainda precisa ser feita e registrada
-(`pytest -m live` com o `.env` real); os testes do CI usam mocks e fixtures.
+*Execução real (06/12/2026):* `pytest -m live` passou 2/2 contra os serviços **reais** (registro em
+`evaluation/RESULTADOS.md`); os testes do CI continuam usando mocks e fixtures.
 
 **Situação 2 — risco/limitação observados nos repositórios enviados.**
 (a) O `GET /search` do TP2 responde **422** (lista padrão do FastAPI) para `k` inválido, em vez de `400 {code,message}` — desvio já listado no README do TP2;
