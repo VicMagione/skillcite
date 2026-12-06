@@ -9,6 +9,7 @@
 \usepackage[brazil]{babel}
 \usepackage{booktabs}
 \usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 \sloppy
 
@@ -133,10 +134,11 @@ formatos reais e são marcados como \emph{mock} nos logs.
 
 O TP2 recebe o texto original da consulta e devolve $k=5$ candidatos. Um candidato só
 vira evidência se tiver similaridade $s \geq \tau = 0{,}50$ e texto citável. As skills
-do TP1 reordenam os candidatos:
+do TP1 reordenam os candidatos. Sendo $P$ o conjunto de skills previstas pelo TP1 e
+$S_e$ o de skills anotadas no exercício $e$,
 \[
-\mathit{escore} = \alpha\, s + (1-\alpha)\, c, \qquad
-c = \frac{|\text{skills previstas} \cap \text{skills do exercício}|}{|\text{skills previstas}|},
+\mathit{escore}(e) = \alpha\, s_e + (1-\alpha)\, c_e, \qquad
+c_e = \frac{|P \cap S_e|}{|P|},
 \]
 com $\alpha = 0{,}7$ ($\alpha = 1$ se o TP1 falhar). Os três primeiros recebem os
 marcadores \texttt{E1}--\texttt{E3}, válidos só na requisição corrente. A resposta lista
@@ -198,30 +200,31 @@ porta sem serviço.
 
 \begin{table}[ht]
 \centering
-\caption{Seis casos: rodada com \emph{mocks} e rodada com os serviços reais.
-Fund.~= nível de fundamentação; Jul.~= julgamento humano;
-ad.~= adequado/adequada; parc.~= parcial; inad.~= inadequado.}
+\caption{Seis casos nas duas rodadas. Decisões: RESP = \texttt{RESPONDER},
+ABST = \texttt{ABSTER}, ESCL = \texttt{PEDIR\_ESCLARECIMENTO}. Fundamentação (Fund.):
+F = fundamentada, P = parcial, NF = não fundamentada, AA = abstenção adequada.
+Jul. = julgamento humano (ad. = adequado, parc. = parcial, inad. = inadequado). ms = latência TP1 + TP2.}
 \label{tab:casos}
 \small
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}c p{1.9cm} p{1.75cm} p{2.0cm} p{2.15cm} p{2.3cm} c p{1.65cm}@{}}
+\begin{tabular}{@{}c L{1.9cm} l l L{2.4cm} L{1.7cm} r l l l@{}}
 \toprule
-& & & \textbf{\emph{Mocks}} & \multicolumn{4}{c}{\textbf{Serviços reais}} \\
-\cmidrule(lr){4-4}\cmidrule(l){5-8}
-\textbf{\#} & \textbf{Tipo} & \textbf{Esperado} & \textbf{Decisão (Fund.)} &
-\textbf{TP1 (confiança)} & \textbf{Evidências (id)} & \textbf{ms} & \textbf{Decisão (Fund., Jul.)} \\
+& & & \textbf{\emph{Mocks}} & \multicolumn{6}{c}{\textbf{Serviços reais}} \\
+\cmidrule(lr){4-4}\cmidrule(l){5-10}
+\textbf{\#} & \textbf{Tipo} & \textbf{Esperado} & \textbf{Dec. (Fund.)} &
+\textbf{TP1 (confiança)} & \textbf{Evidências (id)} & \textbf{ms} & \textbf{Dec.} & \textbf{Fund.} & \textbf{Jul.} \\
 \midrule
-1 & direto & RESPONDER & RESPONDER (fund.) & Array 0,32 & 667, 632, 3179 & 100 & RESPONDER (não fund., inad.) \\
-2 & estratégia distinta & RESPONDER & RESPONDER (fund.) & Math 0,22 & 1217, 322, 518 & 121 & RESPONDER (parc., parc.) \\
-3 & paráfrase & RESPONDER & RESPONDER (parc.) & Design 0,30; Two Pointers 0,25 & 125, 844, 2490 & 103 & RESPONDER (parc., ad.) \\
-4 & ambíguo & PEDIR ESCLAREC. & PEDIR ESCLAREC. (abst. ad.) & 15 skills; Array 0,91 & 1311, 1636, 1633 & 110 & RESPONDER (não fund., inad.) \\
-5 & fora do domínio & ABSTER & ABSTER (abst. ad.) & Array 0,77; Graph 0,54 & 2306, 620, 595 & 110 & RESPONDER (não fund., inad.) \\
-6 & falha do TP1 & ABSTER & ABSTER (abst. ad.) & indisponível & não exibidas & 32 & ABSTER (abst. ad., ad.) \\
+1 & no domínio, direto  & RESP & RESP (F)  & Array 0,32 & 667, 632, 3179 & 100 & RESP & NF & inad. \\
+2 & estratégia distinta & RESP & RESP (F)  & Math 0,22 & 1217, 322, 518 & 121 & RESP & P & parc. \\
+3 & paráfrase           & RESP & RESP (P)  & Design 0,30; Two Pointers 0,25 & 125, 844, 2490 & 103 & RESP & P & ad. \\
+4 & ambíguo             & ESCL & ESCL (AA) & 15 skills; Array 0,91 & 1311, 1636, 1633 & 110 & RESP & NF & inad. \\
+5 & fora do domínio     & ABST & ABST (AA) & Array 0,77; Graph 0,54 & 2306, 620, 595 & 110 & RESP & NF & inad. \\
+6 & falha do TP1        & ABST & ABST (AA) & indisponível & não exibidas & 32 & ABST & AA & ad. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-A Tabela~\ref{tab:casos} resume as duas rodadas (ms = latência TP1 + TP2). Com
+A Tabela~\ref{tab:casos} resume as duas rodadas. Com
 \emph{mocks}, as seis decisões coincidiram com o esperado. Com os serviços reais,
 quatro: os casos 4 e 5 foram respondidos. A pergunta ``qual é a capital da França e
 qual receita de bolo você recomenda?'' recebeu como evidências um exercício sobre nomear
@@ -251,7 +254,7 @@ similaridade 0,90. As entradas não foram alteradas, por fidelidade ao protocolo
 \caption{Comparação das três estratégias no próprio sistema.}
 \label{tab:estrategias}
 \small
-\begin{tabular}{@{}p{2.1cm} p{3.4cm} p{4.4cm} p{4.0cm}@{}}
+\begin{tabular}{@{}L{2.0cm} L{3.6cm} L{4.4cm} L{3.9cm}@{}}
 \toprule
 \textbf{Estratégia} & \textbf{Evidência herdada} & \textbf{Observado no TP3} & \textbf{Limitação} \\
 \midrule
