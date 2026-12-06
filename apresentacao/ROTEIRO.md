@@ -14,7 +14,7 @@ Segue a orientação do professor: cerca de 10 minutos, contando a **trajetória
 | 6:00–8:00 | 4. TP3: integração e limites | 6, 7 | Esther → Evelyze → Hugo |
 | 8:00–10:00 | 5. Fechamento e papéis | 8 | Victor, depois cada um fala do próprio papel |
 
-As falas têm cerca de 120 palavras por minuto. Ensaiem com cronômetro; se passar do tempo, cortem as frases marcadas com *(cortável)*. Os trechos entre colchetes (**[confirmar]**) dependem da memória do grupo: ajustem antes de ensaiar.
+As falas têm cerca de 120 palavras por minuto. Ensaiem com cronômetro; se passar do tempo, cortem as frases marcadas com *(cortável)*. Os trechos entre colchetes dependem da memória do grupo: ajustem antes de ensaiar.
 
 ---
 
@@ -22,7 +22,7 @@ As falas têm cerca de 120 palavras por minuto. Ensaiem com cronômetro; se pass
 
 **Slide 1:** título, os quatro nomes e uma linha por TP: TP1 classificador de skills → TP2 recuperação e comparação → TP3 assistente que cita e pode se abster.
 
-> A proposta era recomendar skills para enunciados de programação. Começamos o TP1 tratando isso como um problema de modelo: escolher uma arquitetura, treinar e medir F1. **[confirmar]** A nossa expectativa era que uma rede neural sobre TF-IDF bastaria, e que o principal trabalho seria ganhar métrica.
+> A proposta era recomendar skills para enunciados de programação. Começamos o TP1 tratando isso como um problema de modelo: escolher uma arquitetura, treinar e medir F1. A nossa expectativa era que uma rede neural sobre TF-IDF bastaria, e que o principal trabalho seria ganhar métrica.
 >
 > O que vamos contar é como essa visão mudou. No TP1 aprendemos, pelo laudo, que o protocolo de avaliação vale mais que o número final. No TP2 refizemos o protocolo e descobrimos que classificação e recuperação erram de jeitos diferentes. E no TP3, ao juntar as duas peças, descobrimos que os testes com *mocks* passavam em tudo e os serviços reais não.
 
@@ -84,7 +84,7 @@ Fonte: `docs/artigo.md` do TP2 (experimento `final-001`, parâmetros congelados 
 
 > No TP2, primeiro corrigimos o protocolo. Dividimos os dados antes de qualquer indexação, com semente fixa e agrupando quase-duplicatas, e o índice ChromaDB só tem os 1.939 exercícios de treino: validação e teste entram apenas como consulta, e um teste automatizado garante isso. Retreinamos o classificador do TP1 nessa divisão, porque o artefato original tinha visto boa parte do nosso teste e o TF-IDF tinha sido ajustado no corpus inteiro.
 >
-> Escolhemos o `multilingual-e5-small` **[confirmar o motivo: multilíngue e leve?]**. *(cortável)* Fixamos um contrato de *embedding*: modelo, dimensão, prefixos e normalização. A recuperação pega os vizinhos mais próximos e herda as skills deles.
+> Escolhemos o `multilingual-e5-small` pelas restrições do projeto: texto em português, rodar em CPU e sem chave, sem mandar dados para fora. Não o comparamos com outro modelo. *(cortável)* Fixamos um contrato de *embedding*: modelo, dimensão, prefixos e normalização. A recuperação pega os vizinhos mais próximos e herda as skills deles.
 >
 > O resultado: nas skills frequentes os três métodos empatam. A diferença está nas raras, em que o supervisionado tem zero, porque o vocabulário de 25 skills não as contém, e a recuperação chega a 0,22.
 

@@ -31,6 +31,6 @@ pdflatex artigo && bibtex artigo && pdflatex artigo && pdflatex artigo
 
 ## Pendências antes da entrega
 
-- [ ] Compilar e conferir o limite de 4–6 páginas (sem referências). A extensão foi estimada pela contagem de palavras, não por compilação.
+- [x] Compilar e conferir o limite de 4–6 páginas (sem referências): compilado em 06/12/2026, o corpo termina na página 6 e as referências ocupam o fim da 6 e a 7.
 - [ ] Preencher departamento/campus e e-mails no `\address` (marcado com `TODO`).
 - [ ] Revisão cruzada dos níveis de fundamentação e dos julgamentos da Tabela 1. O artigo declara que eles aguardam revisão (Seção 5.3); atualizar essa frase depois da revisão.
