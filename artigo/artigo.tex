@@ -1,0 +1,334 @@
+% Artigo SBC — TP3 (IA2, CEFET-MG, 2026/2)
+% Compilação: requer sbc-template.sty e sbc.bst (modelo oficial da SBC; ver artigo/README.md).
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{booktabs}
+\usepackage{array}
+
+\sloppy
+
+\title{Classificação, Recuperação e Abstenção:\\
+Integração de um Assistente RAG Fundamentado\\
+para Exercícios de Programação}
+
+\author{Victor Magione\inst{1}, Evelyze Pinheiro dos Reis\inst{1},\\
+Esther Magalhães\inst{1}, Hugo Vicente\inst{1}}
+
+\address{Centro Federal de Educação Tecnológica de Minas Gerais (CEFET-MG)\\
+Disciplina de Inteligência Artificial II -- 2026/2
+% TODO equipe: departamento/campus e e-mails (\email{...}) no padrão SBC
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We integrate a multi-label skill classifier (TP1) and a dense retriever over a
+corpus of programming exercises (TP2) into a grounded retrieval-augmented assistant
+that cites the retrieved exercises and may abstain. The integration relies only on
+HTTP contracts, a hybrid ranking rule, programmatic citation checking and a
+rule-based abstention policy. Six pre-registered cases were run twice. With contract-faithful
+mocks, all six decisions matched the expectation; with the real services, four did:
+the ambiguous and the out-of-domain queries were answered with irrelevant
+evidence, because the embedding similarities of all candidates fell in the narrow
+0.80--0.89 band and the classifier was overconfident on out-of-domain text.
+Citation markers were always valid, which shows that marker validity does not
+imply grounding.
+\end{abstract}
+
+\begin{resumo}
+Integramos um classificador multi-rótulo de skills (TP1) e um recuperador denso sobre
+um corpus de exercícios de programação (TP2) em um assistente RAG fundamentado, que
+cita os exercícios recuperados e pode se abster. A integração usa apenas contratos
+HTTP, uma regra de ordenação híbrida, verificação programática de citações e uma
+política de abstenção por regras. Seis casos definidos antes da execução foram rodados
+duas vezes. Com \emph{mocks} fiéis aos contratos, as seis decisões coincidiram com a
+expectativa; com os serviços reais, quatro: as consultas ambígua e fora do domínio
+receberam respostas com evidências irrelevantes, porque as similaridades de todos os
+candidatos ficaram na faixa estreita de 0,80 a 0,89 e o classificador foi confiante
+demais fora do domínio. Os marcadores de citação foram sempre válidos, o que mostra
+que marcador válido não implica fundamentação.
+\end{resumo}
+
+\section{Introdução}
+
+Plataformas de prática de programação organizam exercícios por \emph{skills}
+(técnicas como \emph{Two Pointers} ou programação dinâmica). Para quem estuda, a
+pergunta útil raramente é ``qual o rótulo deste enunciado'', e sim ``que exercícios do
+acervo se parecem com o meu problema e que técnica eles exercitam''. Uma resposta
+errada dada com confiança é pior que nenhuma: induz o estudante a treinar a técnica
+errada.
+
+Nos trabalhos anteriores da disciplina, a equipe construiu duas peças sobre o
+acervo WOKDEX (enunciados do LeetCode traduzidos para o português). O TP1 é um
+classificador multi-rótulo que prevê 25 skills a partir do texto; o TP2 é um serviço
+de recuperação densa que devolve exercícios semelhantes e, em avaliação própria,
+comparou recomendadores supervisionado, por recuperação e híbrido. Este trabalho (TP3)
+não cria um terceiro modelo: integra os dois serviços, sem acoplamento ao código
+interno, em um assistente que (i) mostra as skills previstas, (ii) mostra as
+evidências recuperadas, (iii) responde citando-as com marcadores \texttt{[E1]},
+\texttt{[E2]}, e (iv) se abstém ou pede esclarecimento quando a evidência não sustenta
+uma resposta.
+
+A pergunta que orienta a avaliação é: \emph{em que condições a combinação de
+classificação e recuperação produz respostas fundamentadas, e quando uma das peças
+isoladas teria sido melhor?} A contribuição principal é empírica: os mesmos seis casos,
+executados com \emph{mocks} e com os serviços reais, levaram a conclusões opostas sobre
+a política de abstenção.
+
+\section{Fundamentação e trabalhos relacionados}
+
+\textbf{Classificação multi-rótulo.} Atribuir várias skills a um enunciado é um
+problema multi-rótulo, avaliado por F1 micro e macro, este sensível a classes raras
+\cite{tsoumakas2007multilabel}. O TP1 segue essa formulação com TF-IDF e uma rede densa
+com saída sigmoide.
+
+\textbf{Recuperação densa.} Representações densas de sentenças permitem buscar textos
+semanticamente próximos por similaridade de cosseno \cite{reimers2019sbert} e
+substituem ou complementam a busca léxica em recuperação de passagens
+\cite{karpukhin2020dpr}. O TP2 usa o \texttt{multilingual-e5-small}
+\cite{wang2024me5}. Um fato relevante adiante: espaços de \emph{embeddings}
+contextuais tendem a ser anisotrópicos, com cossenos altos mesmo entre textos sem
+relação \cite{ethayarajh2019contextual}, e os autores do E5 documentam que, pelo uso
+de temperatura baixa no treino contrastivo, as similaridades do modelo se concentram
+em uma faixa alta do intervalo.
+
+\textbf{RAG e atribuição.} RAG condiciona a geração a documentos recuperados
+\cite{lewis2020rag}. Trabalhos posteriores medem se o texto gerado é atribuível às
+fontes \cite{rashkin2023ais} e se cada citação sustenta a afirmação que acompanha
+\cite{gao2023alce}. Aqui não há componente gerativo: a resposta é montada por
+\emph{template} a partir das evidências, e a verificação de citações é programática.
+
+\textbf{Abstenção.} Responder seletivamente, abstendo-se quando a confiança é baixa,
+é uma forma de lidar com mudança de domínio \cite{kamath2020selective}; o escore
+máximo de um classificador é um sinal simples, mas imperfeito, para detectar entradas
+fora da distribuição \cite{hendrycks2017baseline}. Nossos resultados reais ilustram
+essa imperfeição.
+
+\section{Método}
+
+\subsection{Componentes herdados e contratos}
+
+O \textbf{TP1} expõe \texttt{POST /predict} com \texttt{\{enunciado\}} e devolve
+skills com confiança acima do limiar global 0,20 (vocabulário de 25 skills). Foi
+treinado em 2.264 enunciados, com validação e teste de 283 cada. O \textbf{TP2} expõe
+\texttt{GET /search?q=\&k=} e devolve \texttt{exercise\_id}, título, similaridade,
+skills anotadas e trecho do enunciado. O índice ChromaDB contém apenas os 1.939
+exercícios de treino da divisão estratificada do TP2 \cite{sechidis2011stratification}.
+
+O integrador fala com os dois apenas por HTTP. Clientes com URLs, modos e
+\emph{timeout} configuráveis normalizam as respostas para um modelo comum e levantam
+erros tipados: \emph{timeout}, indisponibilidade, rejeição (4xx) e violação de
+contrato (resposta 200 com campo ausente, tipo inválido ou escore fora de $[0,1]$).
+Nenhuma falha produz resultado inventado. \emph{Mocks} em processo reproduzem os
+formatos reais e são marcados como \emph{mock} nos logs.
+
+\subsection{Composição híbrida e resposta citada}
+
+O TP2 recebe o texto original da consulta e devolve $k=5$ candidatos. Um candidato só
+vira evidência se tiver similaridade $s \geq \tau = 0{,}50$ e texto citável. As skills
+do TP1 reordenam os candidatos:
+\[
+\mathit{escore} = \alpha\, s + (1-\alpha)\, c, \qquad
+c = \frac{|\text{skills previstas} \cap \text{skills do exercício}|}{|\text{skills previstas}|},
+\]
+com $\alpha = 0{,}7$ ($\alpha = 1$ se o TP1 falhar). Os três primeiros recebem os
+marcadores \texttt{E1}--\texttt{E3}, válidos só na requisição corrente. A resposta lista
+os exercícios com seus trechos e as skills previstas que aparecem em ao menos uma
+evidência; uma skill prevista sem evidência não entra no texto. A verificação de
+citações rejeita a resposta se algum marcador não pertencer à requisição ou se alguma
+afirmação ficar sem citação. Os valores de $k$, $\tau$ e $\alpha$ foram escolhidos com os
+\emph{mocks}; a Seção~5 mostra por que isso foi um erro.
+
+\subsection{Política de decisão e observabilidade}
+
+A política aplica regras em ordem de gravidade: TP2 indisponível $\Rightarrow$
+\texttt{ABSTER}; nenhum candidato $\Rightarrow$ \texttt{ABSTER}; candidatos abaixo de
+$\tau$ $\Rightarrow$ \texttt{PEDIR\_ESCLARECIMENTO}; TP1 indisponível com evidência
+disponível $\Rightarrow$ \texttt{ABSTER}; resposta sem citações válidas $\Rightarrow$
+\texttt{ABSTER}; caso contrário, \texttt{RESPONDER}. Cada requisição gera eventos JSON
+com o mesmo \texttt{request\_id} (versões, latências, número de itens, decisão,
+códigos de erro e ids citados), sem o texto da consulta, e um registro de avaliação com
+entrada, predição, evidências, candidatos descartados, resposta, decisão e
+justificativa. A Figura~\ref{fig:arq} resume o fluxo.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figuras/arquitetura.png}
+\caption{Arquitetura e fluxo de dados. Linhas tracejadas indicam dados persistidos;
+apenas o registro de avaliação e o \emph{access log} do TP2 contêm a consulta.}
+\label{fig:arq}
+\end{figure}
+
+\section{Avaliação}
+
+\subsection{Métricas herdadas dos TP1 e TP2}
+
+No teste próprio do TP1 (283 enunciados), a rede neural com limiar 0,20 obteve F1 macro
+0,468 e F1 micro 0,571, contra 0,233 e 0,507 do \emph{baseline} TF-IDF com regressão
+logística; o limiar baixo trocou precisão macro (0,422) por revocação macro (0,554). No
+teste do TP2 (414 enunciados fora do índice), com o classificador retreinado na divisão
+do TP2, os F1 micro foram 0,548 (supervisionado), 0,570 (recuperação) e 0,580
+(híbrido); a recuperação teve a maior precisão micro (0,702) e o melhor F1 nas skills
+raras (0,217, contra 0,000 do supervisionado, restrito a 25 skills). Essas métricas
+medem rótulos de skills, não a qualidade de uma resposta ao estudante; o TP3 avalia esta
+última com casos.
+
+\subsection{Protocolo dos seis casos}
+
+Seis casos foram fixados antes da rodada final, com entrada, decisão esperada, ids de
+exercícios esperados e critérios de julgamento: (1) no domínio e direto; (2) no domínio,
+em que classificador e recuperação enfatizam estratégias diferentes; (3) paráfrase sem
+jargão; (4) consulta ambígua; (5) fora do domínio; (6) falha controlada do TP1. Cada
+resposta recebeu um nível de fundamentação (fundamentada, parcial, não fundamentada,
+abstenção adequada), avaliando separadamente afirmação factual, recomendação,
+correspondência marcador--evidência e decisão, e um julgamento humano (adequado,
+parcial, inadequado). Os casos foram executados duas vezes com a mesma configuração:
+com \emph{mocks} e com os serviços reais, rodando localmente. No caso 6, a falha foi
+simulada no \emph{mock} e, na rodada real, provocada apontando o cliente do TP1 para uma
+porta sem serviço.
+
+\subsection{Resultados}
+
+\begin{table}[ht]
+\centering
+\caption{Seis casos: rodada com \emph{mocks} e rodada com os serviços reais.
+Fund.~= nível de fundamentação; Jul.~= julgamento humano;
+ad.~= adequado/adequada; parc.~= parcial; inad.~= inadequado.}
+\label{tab:casos}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}c p{1.9cm} p{1.75cm} p{2.0cm} p{2.15cm} p{2.3cm} c p{1.65cm}@{}}
+\toprule
+& & & \textbf{\emph{Mocks}} & \multicolumn{4}{c}{\textbf{Serviços reais}} \\
+\cmidrule(lr){4-4}\cmidrule(l){5-8}
+\textbf{\#} & \textbf{Tipo} & \textbf{Esperado} & \textbf{Decisão (Fund.)} &
+\textbf{TP1 (confiança)} & \textbf{Evidências (id)} & \textbf{ms} & \textbf{Decisão (Fund., Jul.)} \\
+\midrule
+1 & direto & RESPONDER & RESPONDER (fund.) & Array 0,32 & 667, 632, 3179 & 100 & RESPONDER (não fund., inad.) \\
+2 & estratégia distinta & RESPONDER & RESPONDER (fund.) & Math 0,22 & 1217, 322, 518 & 121 & RESPONDER (parc., parc.) \\
+3 & paráfrase & RESPONDER & RESPONDER (parc.) & Design 0,30; Two Pointers 0,25 & 125, 844, 2490 & 103 & RESPONDER (parc., ad.) \\
+4 & ambíguo & PEDIR ESCLAREC. & PEDIR ESCLAREC. (abst. ad.) & 15 skills; Array 0,91 & 1311, 1636, 1633 & 110 & RESPONDER (não fund., inad.) \\
+5 & fora do domínio & ABSTER & ABSTER (abst. ad.) & Array 0,77; Graph 0,54 & 2306, 620, 595 & 110 & RESPONDER (não fund., inad.) \\
+6 & falha do TP1 & ABSTER & ABSTER (abst. ad.) & indisponível & não exibidas & 32 & ABSTER (abst. ad., ad.) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A Tabela~\ref{tab:casos} resume as duas rodadas (ms = latência TP1 + TP2). Com
+\emph{mocks}, as seis decisões coincidiram com o esperado. Com os serviços reais,
+quatro: os casos 4 e 5 foram respondidos. A pergunta ``qual é a capital da França e
+qual receita de bolo você recomenda?'' recebeu como evidências um exercício sobre nomear
+empresas e duas tabelas SQL. Em nenhuma requisição houve marcador inválido: todo
+\texttt{[E\#]} exibido apontava para uma evidência da mesma requisição. O critério
+automático de citação passou em respostas que o julgamento humano considerou não
+fundamentadas, porque ele verifica a correspondência marcador--evidência, não se a
+evidência sustenta a pergunta \cite{gao2023alce,rashkin2023ais}.
+
+Três fatos explicam a diferença. Primeiro, as similaridades reais de todos os candidatos
+dos seis casos ficaram entre 0,80 e 0,89, inclusive no caso fora do domínio (0,80), de
+modo que $\tau = 0{,}50$, calibrado com escores fictícios, não filtra nada; uma busca
+vetorial também nunca devolve lista vazia, e o sinal ``nenhum candidato'' que levava à
+abstenção no caso 5 deixou de existir. Segundo, a confiança do TP1 foi baixa nos casos no
+domínio (0,32; 0,22; 0,30) e alta nos casos 4 e 5 (0,91; 0,77), o inverso do necessário
+para servir de sinal de abstenção \cite{hendrycks2017baseline}. Terceiro, o vocabulário
+pesou: reescrita com os termos do corpus (``array'', ``target''), a consulta do caso 1
+leva o TP1 a 0,99 em Array e o TP2 a trazer o exercício esperado (167) em primeiro, com
+similaridade 0,90. As entradas não foram alteradas, por fidelidade ao protocolo.
+
+\section{Discussão}
+
+\subsection{Classificação, recuperação e híbrido}
+
+\begin{table}[ht]
+\centering
+\caption{Comparação das três estratégias no próprio sistema.}
+\label{tab:estrategias}
+\small
+\begin{tabular}{@{}p{2.1cm} p{3.4cm} p{4.4cm} p{4.0cm}@{}}
+\toprule
+\textbf{Estratégia} & \textbf{Evidência herdada} & \textbf{Observado no TP3} & \textbf{Limitação} \\
+\midrule
+Classificador (TP1) & F1 micro 0,571 no teste do TP1; latência 65--83\,ms & Caso 3: skills
+coerentes sem nenhuma recuperação; casos 1--2: confiança 0,22--0,32 & Vocabulário fechado
+(25 skills), sensível ao léxico, sem rejeição fora do domínio \\
+Recuperação (TP2) & Maior precisão micro (0,702) e melhor F1 em skills raras no teste do TP2;
+20--39\,ms & Caso 2: exercício correto (322) em 1º; caso 3: 125 em 1º & Similaridade sem
+relevância pedagógica; escores comprimidos; sempre devolve $k$ itens \\
+Híbrida (TP3) & F1 micro 0,580 no TP2, com ganho pequeno sobre a recuperação & Filtrou skill
+sem suporte (Greedy, caso 2 com \emph{mocks}); trilha skill--evidência & Caso 2 real: piorou a
+ordem; depende de o TP1 acertar \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A Tabela~\ref{tab:estrategias} compara as estratégias. O híbrido não foi melhor que um
+componente isolado em dois casos. No caso 2 real, a recuperação isolada acertava: Coin
+Change (322) era o primeiro, com 0,890. Como o TP1 previu apenas Math (0,22), a
+cobertura de skills rebaixou o 322 e promoveu a E1 um exercício sobre mover moedas
+(1217), irrelevante; Math ainda apareceu como skill ``confirmada'' por ele. Uma
+predição errada do classificador contaminou uma recuperação correta. No caso 3 com
+\emph{mocks}, o classificador isolado já descrevia a estratégia (String, Two Pointers),
+e a recuperação acrescentou um exercício sobre palíndromos de inteiros, sem relação com
+frases, que o híbrido rebaixou mas não removeu, porque $\tau$ se aplica à similaridade e
+não ao escore híbrido. Nos casos 1 a 3 com \emph{mocks}, o reranqueamento não mudou a
+ordem: o valor do híbrido ficou restrito a filtrar skills sem suporte e a ligar cada skill
+às evidências que a sustentam.
+
+\subsection{Calibração, falhas e custo}
+
+Simulamos a política com as respostas reais variando só $\tau$. Com $\tau = 0{,}865$, os
+casos 4 e 5 passam a pedir esclarecimento e o caso 3 fica só com o exercício correto. A
+folga, porém, é de 0,002 (melhor candidato do caso 3: 0,867; do caso 4: 0,862), obtida
+nos mesmos cinco casos, e o caso 1 continua respondendo com evidências irrelevantes. A
+diferença entre o primeiro e o quinto candidato (0,006 a 0,022) e a cobertura de skills
+também não separam os casos. Por isso, a configuração não foi alterada após a rodada.
+
+A avaliação expôs falhas reais de integração: o ponto de entrada da CLI quebrava por
+redefinir a função principal; a CLI não emitia os eventos INFO de observabilidade; em
+abstenções, o log registrava como citadas evidências que o usuário não viu; o TP1 não
+subia em modo real porque o arquivo de limiares estava só dentro de um pacote compactado;
+e os casos 4 e 5 respondem com os serviços reais. As três primeiras foram corrigidas, com
+testes de regressão; a quarta foi contornada; a quinta permanece como limitação. Também
+documentamos que o servidor do TP2 grava a consulta na URL do seu \emph{access log}, o
+que importa para a política de dados. Quanto a custo, tudo roda localmente, sem LLM nem
+provedor pago, com cerca de 0,1\,s por consulta (TP1: 65--83\,ms; TP2: 20--39\,ms).
+
+\subsection{Ameaças à validade}
+
+Seis casos não sustentam conclusões estatísticas; servem para expor modos de falha. Os
+níveis de fundamentação e os julgamentos foram propostos por um integrante e aguardam
+revisão cruzada. A calibração simulada usa os mesmos casos que avalia. O TP1 servido é o
+artefato original, treinado em outra divisão que o classificador retreinado avaliado no
+TP2, de modo que as métricas herdadas não descrevem exatamente o componente integrado.
+Por fim, os parâmetros foram ajustados com \emph{mocks} cujos escores eram fictícios,
+e essa é a causa principal das falhas observadas.
+
+\section{Conclusão}
+
+Integramos por contratos um classificador e um recuperador em um assistente que cita
+suas fontes e pode se abster. O fluxo, a verificação de citações e a observabilidade se
+comportaram como especificado, e a degradação diante da falha do TP1 foi segura nas duas
+rodadas. A política de abstenção, porém, só funcionou com \emph{mocks}: com os serviços
+reais, nem a similaridade absoluta, nem a confiança do classificador, nem a cobertura
+de skills separaram consultas no domínio de consultas ambíguas ou fora dele, e duas
+consultas sem suporte receberam respostas com citações formalmente válidas.
+
+O próximo passo justificável é construir um conjunto de avaliação maior, com dezenas de
+consultas no domínio, ambíguas e fora do domínio, escritas por pessoas que não conhecem o
+corpus, e calibrar nele um sinal de abstenção de resposta seletiva
+\cite{kamath2020selective}, por exemplo um verificador de relevância entre consulta e
+evidência, avaliado em dados separados da calibração. Em paralelo, os dados reais indicam
+desativar o reranqueamento pelo TP1 quando sua confiança for baixa, já que ele piorou a
+única ordenação que alterou.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}
