@@ -86,3 +86,4 @@ os clientes tratam como `ServiceRejected` e validam `k` (1..20) antes de chamar.
 mas esse arquivo **não está** na pasta `artifacts/` do zip (só `vectorizer.pkl`, `mlb.pkl`, `modelo_baseline.pkl`, `modelo_skills.keras`).
 Se o arquivo realmente faltar no repositório, o TP1 não sobe em modo `real` — é preciso rodar `src/export_artifacts.py` ou usar `MODEL_MODE=mock`.
 *Não confirmado em execução* (o container não foi subido aqui); conferir antes de citar como defeito.
+*Atualização (06/12/2026):* confirmado na avaliação (defeito D4 em `evaluation/RESULTADOS.md`) e corrigido no TP1 versionando `artifacts/thresholds.pkl` (merge `93f98ce` no `master` do TP1).

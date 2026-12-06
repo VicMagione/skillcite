@@ -205,12 +205,14 @@ Capturas feitas em 06/12/2026 com os serviços reais locais.
 
 Os repositórios do TP1 e do TP2 ficam ao lado deste, na pasta de downloads.
 
-**TP1 (porta 8001).** O `thresholds.pkl` só existe dentro de `artifacts/deploy_bundle.zip`. Extraiam o zip para uma pasta e apontem `ARTIFACTS_DIR` para ela:
+**TP1 (porta 8001).** Desde a correção do defeito D4 (merge `93f98ce` no `master` do TP1), o `artifacts/thresholds.pkl` está versionado e o TP1 sobe direto do repositório. Usem um clone atualizado do TP1, não a cópia antiga da pasta de downloads, que ainda não tem o arquivo:
 
 ```powershell
-$env:MODEL_MODE="real"; $env:ARTIFACTS_DIR="<pasta com o bundle extraído>"
+$env:MODEL_MODE="real"
 python -m uvicorn api.main:app --host 127.0.0.1 --port 8001
 ```
+
+Para conferir: `GET http://127.0.0.1:8001/health` deve responder `"mode": "real"`.
 
 **TP2 (porta 8002)**, no ambiente Python do TP2:
 
