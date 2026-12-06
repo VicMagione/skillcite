@@ -2,7 +2,7 @@
 
 Os slides (8, um por bloco do [roteiro](../ROTEIRO.md)) ficam em https://claude.ai/artifact/5PaRFfK1RNTcicX5vL69sQ, com as falas resumidas nas notas do apresentador.
 
-Para apresentar fora do navegador, exporte pela própria página dos slides para PowerPoint (`.pptx`) ou PDF e salve o arquivo nesta pasta (por exemplo, `apresentacao/slides/jornada-tp1-tp3.pdf`).
+Para apresentar fora do navegador, exporte pela própria página dos slides para PowerPoint (`.pptx`) ou PDF e salve o arquivo nesta pasta. O PDF exportado está em [`jornada-tp1-tp3.pdf`](jornada-tp1-tp3.pdf).
 
 ## Fonte
 
