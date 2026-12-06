@@ -55,3 +55,14 @@ def test_json_e_humano_nao_quebram(tmp_path, monkeypatch, capsys):
     run_query(CASES[1]["input_text"], as_json=False, settings=_settings())
     out = capsys.readouterr().out
     assert "decisão" in out and "[E1]" in out
+
+def test_python_m_app_usa_a_cli(tmp_path):
+    """Regressão: app/__main__.py redefinia main(argv) e `python -m app` quebrava com TypeError."""
+    import os
+    import subprocess
+    import sys
+    env = {**os.environ, "USE_MOCK_SERVICES": "true", "PYTHONPATH": str(ROOT), "PYTHONIOENCODING": "utf-8"}
+    proc = subprocess.run([sys.executable, "-m", "app", "--json", CASES[1]["input_text"]],
+                          cwd=tmp_path, env=env, capture_output=True, text=True, encoding="utf-8", timeout=60)
+    assert proc.returncode == 0, proc.stderr
+    assert '"decision": "RESPONDER"' in proc.stdout

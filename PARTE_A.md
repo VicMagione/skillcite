@@ -34,5 +34,5 @@ with request_context() as request_id:      # mesmo request_id em todos os logs d
 cp .env.example .env
 USE_MOCK_SERVICES=true pytest tests/      # sem rede (os testes já usam mocks)
 pytest -m live                            # contra TP1/TP2 reais (ajuste TP1_MODE/TP2_MODE/URLs no .env)
-python -m app "sua consulta"              # smoke test manual (exit 0 ok, 1 falha de serviço, 2 entrada/config inválida)
+python -m app "sua consulta"              # CLI do produto (Parte C): exit 0 RESPONDER, 1 ABSTER/esclarecimento/falha, 2 entrada/config inválida
 ```

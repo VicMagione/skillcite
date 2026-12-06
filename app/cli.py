@@ -97,6 +97,9 @@ def _print_human(es, draft, result) -> None:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    for stream in (sys.stdout, sys.stderr):   # console do Windows (cp1252) embaralha acentos
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(prog="app", description="Assistente RAG fundamentado (TP3)")
     parser.add_argument("query", nargs="?", help="consulta (ou via stdin)")
     parser.add_argument("--json", action="store_true", help="saída JSON")
