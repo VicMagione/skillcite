@@ -1,0 +1,1471 @@
+{
+  "mock": false,
+  "parametros": {
+    "retrieval_k": 10,
+    "evidence_top_k": 3,
+    "min_evidence_similarity": 0.5,
+    "hybrid_alpha": 0.7,
+    "snippet_max_chars": 240
+  },
+  "casos": [
+    {
+      "request_id": "e13c75c69ffb",
+      "entrada": "Encontre dois números em uma lista ordenada que somam um valor específico k.",
+      "status": "COM_EVIDENCIA",
+      "falhas": [],
+      "candidatos": [
+        {
+          "source_id": "667",
+          "title": "Arranjo Bonito II",
+          "similarity": 0.8848,
+          "tp2_rank": 1,
+          "aceito": true,
+          "motivo": "posição híbrida 1"
+        },
+        {
+          "source_id": "632",
+          "title": "Menor Intervalo que Cobre Elementos de K Listas",
+          "similarity": 0.8829,
+          "tp2_rank": 2,
+          "aceito": true,
+          "motivo": "posição híbrida 2"
+        },
+        {
+          "source_id": "3179",
+          "title": "Encontrar o N-ésimo Valor Após K Segundos",
+          "similarity": 0.882,
+          "tp2_rank": 3,
+          "aceito": true,
+          "motivo": "posição híbrida 3"
+        },
+        {
+          "source_id": "61",
+          "title": "Rotacionar Lista",
+          "similarity": 0.877,
+          "tp2_rank": 4,
+          "aceito": false,
+          "motivo": "posição híbrida 8 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "1492",
+          "title": "O k-ésimo Fator de n",
+          "similarity": 0.8766,
+          "tp2_rank": 5,
+          "aceito": false,
+          "motivo": "posição híbrida 9 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "2200",
+          "title": "Encontrar Todos os Índices K-Distantes em um Array",
+          "similarity": 0.876,
+          "tp2_rank": 6,
+          "aceito": false,
+          "motivo": "posição híbrida 4 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "216",
+          "title": "Combinação Soma III",
+          "similarity": 0.8755,
+          "tp2_rank": 7,
+          "aceito": false,
+          "motivo": "posição híbrida 5 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "440",
+          "title": "K-ésimo Menor em Ordem Lexicográfica",
+          "similarity": 0.8755,
+          "tp2_rank": 8,
+          "aceito": false,
+          "motivo": "posição híbrida 10 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "3428",
+          "title": "Somas Máxima e Mínima de Subsequences de Tamanho no Máximo K",
+          "similarity": 0.8744,
+          "tp2_rank": 9,
+          "aceito": false,
+          "motivo": "posição híbrida 6 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "373",
+          "title": "Encontrar k Pares com Menores Somas",
+          "similarity": 0.8739,
+          "tp2_rank": 10,
+          "aceito": false,
+          "motivo": "posição híbrida 7 > EVIDENCE_TOP_K=3"
+        }
+      ],
+      "estrategias": {
+        "classificador_tp1": {
+          "skills": [
+            "Array"
+          ],
+          "scores": {
+            "Array": 0.3231
+          }
+        },
+        "recuperacao_tp2": [
+          {
+            "source_id": "667",
+            "title": "Arranjo Bonito II",
+            "similarity": 0.8848
+          },
+          {
+            "source_id": "632",
+            "title": "Menor Intervalo que Cobre Elementos de K Listas",
+            "similarity": 0.8829
+          },
+          {
+            "source_id": "3179",
+            "title": "Encontrar o N-ésimo Valor Após K Segundos",
+            "similarity": 0.882
+          },
+          {
+            "source_id": "61",
+            "title": "Rotacionar Lista",
+            "similarity": 0.877
+          },
+          {
+            "source_id": "1492",
+            "title": "O k-ésimo Fator de n",
+            "similarity": 0.8766
+          },
+          {
+            "source_id": "2200",
+            "title": "Encontrar Todos os Índices K-Distantes em um Array",
+            "similarity": 0.876
+          },
+          {
+            "source_id": "216",
+            "title": "Combinação Soma III",
+            "similarity": 0.8755
+          },
+          {
+            "source_id": "440",
+            "title": "K-ésimo Menor em Ordem Lexicográfica",
+            "similarity": 0.8755
+          },
+          {
+            "source_id": "3428",
+            "title": "Somas Máxima e Mínima de Subsequences de Tamanho no Máximo K",
+            "similarity": 0.8744
+          },
+          {
+            "source_id": "373",
+            "title": "Encontrar k Pares com Menores Somas",
+            "similarity": 0.8739
+          }
+        ],
+        "hibrida_tp3": {
+          "evidencias": [
+            {
+              "id": "E1",
+              "source_id": "667",
+              "title": "Arranjo Bonito II",
+              "trecho": "Dados dois inteiros n e k, construa uma lista answer que contenha n inteiros positivos diferentes variando de 1 a n e obedeça ao seguinte requisito: ...",
+              "trecho_origem": "snippet",
+              "similarity": 0.8848,
+              "skill_coverage": 1.0,
+              "hybrid_score": 0.9194,
+              "tp2_rank": 1,
+              "skills": [
+                "Array",
+                "Math"
+              ]
+            },
+            {
+              "id": "E2",
+              "source_id": "632",
+              "title": "Menor Intervalo que Cobre Elementos de K Listas",
+              "trecho": "Você tem k listas de inteiros ordenados em ordem não decrescente . Encontre o menor intervalo que inclua pelo menos um número de cada uma das k listas...",
+              "trecho_origem": "snippet",
+              "similarity": 0.8829,
+              "skill_coverage": 1.0,
+              "hybrid_score": 0.918,
+              "tp2_rank": 2,
+              "skills": [
+                "Array",
+                "Greedy",
+                "Hash Table",
+                "Heap (Priority Queue)",
+                "Sliding Window",
+                "Sorting"
+              ]
+            },
+            {
+              "id": "E3",
+              "source_id": "3179",
+              "title": "Encontrar o N-ésimo Valor Após K Segundos",
+              "trecho": "São dados dois inteiros n e k. Inicialmente, você começa com um array a de n inteiros em que a[i] = 1 para todo 0 <= i <= n - 1. Após cada segundo, v...",
+              "trecho_origem": "snippet",
+              "similarity": 0.882,
+              "skill_coverage": 1.0,
+              "hybrid_score": 0.9174,
+              "tp2_rank": 3,
+              "skills": [
+                "Array",
+                "Combinatorics",
+                "Math",
+                "Prefix Sum",
+                "Simulation"
+              ]
+            }
+          ],
+          "skills_corroboradas": {
+            "Array": [
+              "E1",
+              "E2",
+              "E3"
+            ]
+          },
+          "skills_sem_evidencia": []
+        },
+        "ordem_mudou": false
+      },
+      "resposta_rascunho": "Problemas do acervo mais próximos da sua consulta:\n- Arranjo Bonito II (exercício 667): “Dados dois inteiros n e k, construa uma lista answer que contenha n inteiros positivos diferentes variando de 1 a n e obedeça ao seguinte requisito: ...” [E1]\n- Menor Intervalo que Cobre Elementos de K Listas (exercício 632): “Você tem k listas de inteiros ordenados em ordem não decrescente . Encontre o menor intervalo que inclua pelo menos um número de cada uma das k listas...” [E2]\n- Encontrar o N-ésimo Valor Após K Segundos (exercício 3179): “São dados dois inteiros n e k. Inicialmente, você começa com um array a de n inteiros em que a[i] = 1 para todo 0 <= i <= n - 1. Após cada segundo, v...” [E3]\nSkills previstas pelo classificador e confirmadas nas evidências:\n- Array [E1][E2][E3]",
+      "verificacao": {
+        "valida": true,
+        "citadas": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "desconhecidas": [],
+        "malformadas": [],
+        "afirmacoes_sem_citacao": [],
+        "evidencias_nao_citadas": [],
+        "problemas": []
+      },
+      "caso": 1
+    },
+    {
+      "request_id": "3f0c4ed5e1d5",
+      "entrada": "Calcule o menor número de moedas para atingir um troco exato.",
+      "status": "COM_EVIDENCIA",
+      "falhas": [],
+      "candidatos": [
+        {
+          "source_id": "322",
+          "title": "Troco de Moedas",
+          "similarity": 0.8899,
+          "tp2_rank": 1,
+          "aceito": false,
+          "motivo": "posição híbrida 4 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "1217",
+          "title": "Custo Mínimo para Mover as Moedas para a Mesma Posição",
+          "similarity": 0.8816,
+          "tp2_rank": 2,
+          "aceito": true,
+          "motivo": "posição híbrida 1"
+        },
+        {
+          "source_id": "518",
+          "title": "Troca de Moedas II",
+          "similarity": 0.8753,
+          "tp2_rank": 3,
+          "aceito": false,
+          "motivo": "posição híbrida 5 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "2646",
+          "title": "Minimizar o Preço Total das Viagens",
+          "similarity": 0.8731,
+          "tp2_rank": 4,
+          "aceito": false,
+          "motivo": "posição híbrida 6 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "2952",
+          "title": "Número Mínimo de Moedas a Serem Adicionadas",
+          "similarity": 0.8677,
+          "tp2_rank": 5,
+          "aceito": false,
+          "motivo": "posição híbrida 7 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "860",
+          "title": "Troco da Limonada",
+          "similarity": 0.8673,
+          "tp2_rank": 6,
+          "aceito": false,
+          "motivo": "posição híbrida 8 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "2598",
+          "title": "Menor Inteiro Não Negativo Ausente Após Operações",
+          "similarity": 0.8671,
+          "tp2_rank": 7,
+          "aceito": true,
+          "motivo": "posição híbrida 2"
+        },
+        {
+          "source_id": "2973",
+          "title": "Encontrar o Número de Moedas a Colocar nos Nós da Árvore",
+          "similarity": 0.8668,
+          "tp2_rank": 8,
+          "aceito": false,
+          "motivo": "posição híbrida 9 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "2465",
+          "title": "Número de Médias Distintas",
+          "similarity": 0.8666,
+          "tp2_rank": 9,
+          "aceito": false,
+          "motivo": "posição híbrida 10 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "670",
+          "title": "Troca Máxima",
+          "similarity": 0.8663,
+          "tp2_rank": 10,
+          "aceito": true,
+          "motivo": "posição híbrida 3"
+        }
+      ],
+      "estrategias": {
+        "classificador_tp1": {
+          "skills": [
+            "Math"
+          ],
+          "scores": {
+            "Math": 0.2239
+          }
+        },
+        "recuperacao_tp2": [
+          {
+            "source_id": "322",
+            "title": "Troco de Moedas",
+            "similarity": 0.8899
+          },
+          {
+            "source_id": "1217",
+            "title": "Custo Mínimo para Mover as Moedas para a Mesma Posição",
+            "similarity": 0.8816
+          },
+          {
+            "source_id": "518",
+            "title": "Troca de Moedas II",
+            "similarity": 0.8753
+          },
+          {
+            "source_id": "2646",
+            "title": "Minimizar o Preço Total das Viagens",
+            "similarity": 0.8731
+          },
+          {
+            "source_id": "2952",
+            "title": "Número Mínimo de Moedas a Serem Adicionadas",
+            "similarity": 0.8677
+          },
+          {
+            "source_id": "860",
+            "title": "Troco da Limonada",
+            "similarity": 0.8673
+          },
+          {
+            "source_id": "2598",
+            "title": "Menor Inteiro Não Negativo Ausente Após Operações",
+            "similarity": 0.8671
+          },
+          {
+            "source_id": "2973",
+            "title": "Encontrar o Número de Moedas a Colocar nos Nós da Árvore",
+            "similarity": 0.8668
+          },
+          {
+            "source_id": "2465",
+            "title": "Número de Médias Distintas",
+            "similarity": 0.8666
+          },
+          {
+            "source_id": "670",
+            "title": "Troca Máxima",
+            "similarity": 0.8663
+          }
+        ],
+        "hibrida_tp3": {
+          "evidencias": [
+            {
+              "id": "E1",
+              "source_id": "1217",
+              "title": "Custo Mínimo para Mover as Moedas para a Mesma Posição",
+              "trecho": "Temos n moedas, onde a posição da i^ésima moeda é position[i]. Precisamos mover todas as moedas para a mesma posição. Em um passo, podemos alterar a ...",
+              "trecho_origem": "snippet",
+              "similarity": 0.8816,
+              "skill_coverage": 1.0,
+              "hybrid_score": 0.9171,
+              "tp2_rank": 2,
+              "skills": [
+                "Array",
+                "Greedy",
+                "Math"
+              ]
+            },
+            {
+              "id": "E2",
+              "source_id": "2598",
+              "title": "Menor Inteiro Não Negativo Ausente Após Operações",
+              "trecho": "Você recebe um array de inteiros indexado em 0 nums e um inteiro value. Em uma operação, você pode adicionar ou subtrair value de qualquer elemento d...",
+              "trecho_origem": "snippet",
+              "similarity": 0.8671,
+              "skill_coverage": 1.0,
+              "hybrid_score": 0.907,
+              "tp2_rank": 7,
+              "skills": [
+                "Array",
+                "Greedy",
+                "Hash Table",
+                "Math"
+              ]
+            },
+            {
+              "id": "E3",
+              "source_id": "670",
+              "title": "Troca Máxima",
+              "trecho": "Você recebe um inteiro num. Você pode trocar dois dígitos no máximo uma vez para obter o número de maior valor possível. Retorne o número de maior va...",
+              "trecho_origem": "snippet",
+              "similarity": 0.8663,
+              "skill_coverage": 1.0,
+              "hybrid_score": 0.9064,
+              "tp2_rank": 10,
+              "skills": [
+                "Greedy",
+                "Math"
+              ]
+            }
+          ],
+          "skills_corroboradas": {
+            "Math": [
+              "E1",
+              "E2",
+              "E3"
+            ]
+          },
+          "skills_sem_evidencia": []
+        },
+        "ordem_mudou": false
+      },
+      "resposta_rascunho": "Problemas do acervo mais próximos da sua consulta:\n- Custo Mínimo para Mover as Moedas para a Mesma Posição (exercício 1217): “Temos n moedas, onde a posição da i^ésima moeda é position[i]. Precisamos mover todas as moedas para a mesma posição. Em um passo, podemos alterar a ...” [E1]\n- Menor Inteiro Não Negativo Ausente Após Operações (exercício 2598): “Você recebe um array de inteiros indexado em 0 nums e um inteiro value. Em uma operação, você pode adicionar ou subtrair value de qualquer elemento d...” [E2]\n- Troca Máxima (exercício 670): “Você recebe um inteiro num. Você pode trocar dois dígitos no máximo uma vez para obter o número de maior valor possível. Retorne o número de maior va...” [E3]\nSkills previstas pelo classificador e confirmadas nas evidências:\n- Math [E1][E2][E3]",
+      "verificacao": {
+        "valida": true,
+        "citadas": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "desconhecidas": [],
+        "malformadas": [],
+        "afirmacoes_sem_citacao": [],
+        "evidencias_nao_citadas": [],
+        "problemas": []
+      },
+      "caso": 2
+    },
+    {
+      "request_id": "cfc1e58989fe",
+      "entrada": "Como descobrir se uma frase lida de trás para frente continua com as mesmas letras?",
+      "status": "COM_EVIDENCIA",
+      "falhas": [],
+      "candidatos": [
+        {
+          "source_id": "125",
+          "title": "Palíndromo Válido",
+          "similarity": 0.8665,
+          "tp2_rank": 1,
+          "aceito": true,
+          "motivo": "posição híbrida 1"
+        },
+        {
+          "source_id": "2490",
+          "title": "Frase Circular",
+          "similarity": 0.8618,
+          "tp2_rank": 2,
+          "aceito": false,
+          "motivo": "posição híbrida 6 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "844",
+          "title": "Comparação de Strings com Backspace",
+          "similarity": 0.8599,
+          "tp2_rank": 3,
+          "aceito": true,
+          "motivo": "posição híbrida 2"
+        },
+        {
+          "source_id": "2068",
+          "title": "Verificar se Duas Strings são Quase Equivalentes",
+          "similarity": 0.8586,
+          "tp2_rank": 4,
+          "aceito": false,
+          "motivo": "posição híbrida 7 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "1704",
+          "title": "Determinar se as Metades da String São Parecidas",
+          "similarity": 0.8579,
+          "tp2_rank": 5,
+          "aceito": false,
+          "motivo": "posição híbrida 8 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "1941",
+          "title": "Verificar se Todos os Caracteres Têm o Mesmo Número de Ocorrências",
+          "similarity": 0.856,
+          "tp2_rank": 6,
+          "aceito": false,
+          "motivo": "posição híbrida 9 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "1657",
+          "title": "Determinar se Duas Strings São Próximas",
+          "similarity": 0.8551,
+          "tp2_rank": 7,
+          "aceito": false,
+          "motivo": "posição híbrida 10 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "2381",
+          "title": "Deslocando Letras II",
+          "similarity": 0.8544,
+          "tp2_rank": 8,
+          "aceito": true,
+          "motivo": "posição híbrida 3"
+        },
+        {
+          "source_id": "392",
+          "title": "Subsequência",
+          "similarity": 0.8538,
+          "tp2_rank": 9,
+          "aceito": false,
+          "motivo": "posição híbrida 4 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "839",
+          "title": "Grupos de Strings Similares",
+          "similarity": 0.8534,
+          "tp2_rank": 10,
+          "aceito": false,
+          "motivo": "posição híbrida 5 > EVIDENCE_TOP_K=3"
+        }
+      ],
+      "estrategias": {
+        "classificador_tp1": {
+          "skills": [
+            "Design",
+            "Two Pointers",
+            "Array"
+          ],
+          "scores": {
+            "Design": 0.302,
+            "Two Pointers": 0.2532,
+            "Array": 0.2042
+          }
+        },
+        "recuperacao_tp2": [
+          {
+            "source_id": "125",
+            "title": "Palíndromo Válido",
+            "similarity": 0.8665
+          },
+          {
+            "source_id": "2490",
+            "title": "Frase Circular",
+            "similarity": 0.8618
+          },
+          {
+            "source_id": "844",
+            "title": "Comparação de Strings com Backspace",
+            "similarity": 0.8599
+          },
+          {
+            "source_id": "2068",
+            "title": "Verificar se Duas Strings são Quase Equivalentes",
+            "similarity": 0.8586
+          },
+          {
+            "source_id": "1704",
+            "title": "Determinar se as Metades da String São Parecidas",
+            "similarity": 0.8579
+          },
+          {
+            "source_id": "1941",
+            "title": "Verificar se Todos os Caracteres Têm o Mesmo Número de Ocorrências",
+            "similarity": 0.856
+          },
+          {
+            "source_id": "1657",
+            "title": "Determinar se Duas Strings São Próximas",
+            "similarity": 0.8551
+          },
+          {
+            "source_id": "2381",
+            "title": "Deslocando Letras II",
+            "similarity": 0.8544
+          },
+          {
+            "source_id": "392",
+            "title": "Subsequência",
+            "similarity": 0.8538
+          },
+          {
+            "source_id": "839",
+            "title": "Grupos de Strings Similares",
+            "similarity": 0.8534
+          }
+        ],
+        "hibrida_tp3": {
+          "evidencias": [
+            {
+              "id": "E1",
+              "source_id": "125",
+              "title": "Palíndromo Válido",
+              "trecho": "Uma frase é um palíndromo se, após converter todas as letras maiúsculas para letras minúsculas e remover todos os caracteres não alfanuméricos, ela fo...",
+              "trecho_origem": "snippet",
+              "similarity": 0.8665,
+              "skill_coverage": 0.3333,
+              "hybrid_score": 0.7066,
+              "tp2_rank": 1,
+              "skills": [
+                "String",
+                "Two Pointers"
+              ]
+            },
+            {
+              "id": "E2",
+              "source_id": "844",
+              "title": "Comparação de Strings com Backspace",
+              "trecho": "Dadas duas strings s e t, retorne true se elas forem iguais quando ambas forem digitadas em editores de texto vazios. '#' significa um caractere de ba...",
+              "trecho_origem": "snippet",
+              "similarity": 0.8599,
+              "skill_coverage": 0.3333,
+              "hybrid_score": 0.7019,
+              "tp2_rank": 3,
+              "skills": [
+                "Simulation",
+                "Stack",
+                "String",
+                "Two Pointers"
+              ]
+            },
+            {
+              "id": "E3",
+              "source_id": "2381",
+              "title": "Deslocando Letras II",
+              "trecho": "Você recebe uma string s de letras minúsculas do alfabeto inglês e um array bidimensional de inteiros shifts onde shifts[i] = [start_i, end_i, directi...",
+              "trecho_origem": "snippet",
+              "similarity": 0.8544,
+              "skill_coverage": 0.3333,
+              "hybrid_score": 0.6981,
+              "tp2_rank": 8,
+              "skills": [
+                "Array",
+                "Prefix Sum",
+                "String"
+              ]
+            }
+          ],
+          "skills_corroboradas": {
+            "Two Pointers": [
+              "E1",
+              "E2"
+            ],
+            "Array": [
+              "E3"
+            ]
+          },
+          "skills_sem_evidencia": [
+            "Design"
+          ]
+        },
+        "ordem_mudou": false
+      },
+      "resposta_rascunho": "Problemas do acervo mais próximos da sua consulta:\n- Palíndromo Válido (exercício 125): “Uma frase é um palíndromo se, após converter todas as letras maiúsculas para letras minúsculas e remover todos os caracteres não alfanuméricos, ela fo...” [E1]\n- Comparação de Strings com Backspace (exercício 844): “Dadas duas strings s e t, retorne true se elas forem iguais quando ambas forem digitadas em editores de texto vazios. '#' significa um caractere de ba...” [E2]\n- Deslocando Letras II (exercício 2381): “Você recebe uma string s de letras minúsculas do alfabeto inglês e um array bidimensional de inteiros shifts onde shifts[i] = [start_i, end_i, directi...” [E3]\nSkills previstas pelo classificador e confirmadas nas evidências:\n- Two Pointers [E1][E2]\n- Array [E3]",
+      "verificacao": {
+        "valida": true,
+        "citadas": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "desconhecidas": [],
+        "malformadas": [],
+        "afirmacoes_sem_citacao": [],
+        "evidencias_nao_citadas": [],
+        "problemas": []
+      },
+      "caso": 3
+    },
+    {
+      "request_id": "f998deba7345",
+      "entrada": "Quero ordenar os dados.",
+      "status": "COM_EVIDENCIA",
+      "falhas": [],
+      "candidatos": [
+        {
+          "source_id": "1636",
+          "title": "Ordenar Array por Frequência Crescente",
+          "similarity": 0.8616,
+          "tp2_rank": 1,
+          "aceito": true,
+          "motivo": "posição híbrida 2"
+        },
+        {
+          "source_id": "1633",
+          "title": "Porcentagem de Usuários que Participaram de um Concurso",
+          "similarity": 0.8593,
+          "tp2_rank": 2,
+          "aceito": false,
+          "motivo": "posição híbrida 6 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "620",
+          "title": "Filmes Não Entediantes",
+          "similarity": 0.8584,
+          "tp2_rank": 3,
+          "aceito": false,
+          "motivo": "posição híbrida 7 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "1407",
+          "title": "Principais Viajantes",
+          "similarity": 0.8567,
+          "tp2_rank": 4,
+          "aceito": false,
+          "motivo": "posição híbrida 8 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "1311",
+          "title": "Obter Vídeos Assistidos pelos Seus Amigos",
+          "similarity": 0.8562,
+          "tp2_rank": 5,
+          "aceito": true,
+          "motivo": "posição híbrida 1"
+        },
+        {
+          "source_id": "2418",
+          "title": "Ordenar as Pessoas",
+          "similarity": 0.853,
+          "tp2_rank": 6,
+          "aceito": true,
+          "motivo": "posição híbrida 3"
+        },
+        {
+          "source_id": "704",
+          "title": "Busca Binária",
+          "similarity": 0.8529,
+          "tp2_rank": 7,
+          "aceito": false,
+          "motivo": "posição híbrida 5 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "601",
+          "title": "Tráfego Humano do Estádio",
+          "similarity": 0.8529,
+          "tp2_rank": 8,
+          "aceito": false,
+          "motivo": "posição híbrida 9 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "912",
+          "title": "Ordenar um Array",
+          "similarity": 0.8524,
+          "tp2_rank": 9,
+          "aceito": false,
+          "motivo": "posição híbrida 4 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "175",
+          "title": "Combinar Duas Tabelas",
+          "similarity": 0.8511,
+          "tp2_rank": 10,
+          "aceito": false,
+          "motivo": "posição híbrida 10 > EVIDENCE_TOP_K=3"
+        }
+      ],
+      "estrategias": {
+        "classificador_tp1": {
+          "skills": [
+            "Array",
+            "Sorting",
+            "Heap (Priority Queue)",
+            "Simulation",
+            "Hash Table",
+            "Greedy",
+            "Prefix Sum",
+            "Binary Search",
+            "Math",
+            "Two Pointers",
+            "Enumeration",
+            "Matrix",
+            "Graph",
+            "Dynamic Programming",
+            "Stack"
+          ],
+          "scores": {
+            "Array": 0.9075,
+            "Sorting": 0.553,
+            "Heap (Priority Queue)": 0.4867,
+            "Simulation": 0.4063,
+            "Hash Table": 0.3944,
+            "Greedy": 0.3666,
+            "Prefix Sum": 0.3526,
+            "Binary Search": 0.3452,
+            "Math": 0.2755,
+            "Two Pointers": 0.2753,
+            "Enumeration": 0.2634,
+            "Matrix": 0.2542,
+            "Graph": 0.2366,
+            "Dynamic Programming": 0.2353,
+            "Stack": 0.2112
+          }
+        },
+        "recuperacao_tp2": [
+          {
+            "source_id": "1636",
+            "title": "Ordenar Array por Frequência Crescente",
+            "similarity": 0.8616
+          },
+          {
+            "source_id": "1633",
+            "title": "Porcentagem de Usuários que Participaram de um Concurso",
+            "similarity": 0.8593
+          },
+          {
+            "source_id": "620",
+            "title": "Filmes Não Entediantes",
+            "similarity": 0.8584
+          },
+          {
+            "source_id": "1407",
+            "title": "Principais Viajantes",
+            "similarity": 0.8567
+          },
+          {
+            "source_id": "1311",
+            "title": "Obter Vídeos Assistidos pelos Seus Amigos",
+            "similarity": 0.8562
+          },
+          {
+            "source_id": "2418",
+            "title": "Ordenar as Pessoas",
+            "similarity": 0.853
+          },
+          {
+            "source_id": "704",
+            "title": "Busca Binária",
+            "similarity": 0.8529
+          },
+          {
+            "source_id": "601",
+            "title": "Tráfego Humano do Estádio",
+            "similarity": 0.8529
+          },
+          {
+            "source_id": "912",
+            "title": "Ordenar um Array",
+            "similarity": 0.8524
+          },
+          {
+            "source_id": "175",
+            "title": "Combinar Duas Tabelas",
+            "similarity": 0.8511
+          }
+        ],
+        "hibrida_tp3": {
+          "evidencias": [
+            {
+              "id": "E1",
+              "source_id": "1311",
+              "title": "Obter Vídeos Assistidos pelos Seus Amigos",
+              "trecho": "Há n pessoas, cada pessoa tem um id único entre 0 e n-1. Dadas as arrays watchedVideos e friends, em que watchedVideos[i] e friends[i] contêm a lista ...",
+              "trecho_origem": "snippet",
+              "similarity": 0.8562,
+              "skill_coverage": 0.2667,
+              "hybrid_score": 0.6793,
+              "tp2_rank": 5,
+              "skills": [
+                "Array",
+                "Breadth-First Search",
+                "Graph",
+                "Hash Table",
+                "Sorting"
+              ]
+            },
+            {
+              "id": "E2",
+              "source_id": "1636",
+              "title": "Ordenar Array por Frequência Crescente",
+              "trecho": "Dado um array de inteiros nums, ordene o array em ordem crescente com base na frequência dos valores. Se vários valores tiverem a mesma frequência, or...",
+              "trecho_origem": "snippet",
+              "similarity": 0.8616,
+              "skill_coverage": 0.2,
+              "hybrid_score": 0.6631,
+              "tp2_rank": 1,
+              "skills": [
+                "Array",
+                "Hash Table",
+                "Sorting"
+              ]
+            },
+            {
+              "id": "E3",
+              "source_id": "2418",
+              "title": "Ordenar as Pessoas",
+              "trecho": "Você recebe um array de strings names e um array heights que consiste de inteiros positivos distintos. Ambos os arrays têm comprimento n. Para cada í...",
+              "trecho_origem": "snippet",
+              "similarity": 0.853,
+              "skill_coverage": 0.2,
+              "hybrid_score": 0.6571,
+              "tp2_rank": 6,
+              "skills": [
+                "Array",
+                "Hash Table",
+                "Sorting",
+                "String"
+              ]
+            }
+          ],
+          "skills_corroboradas": {
+            "Array": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "Sorting": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "Hash Table": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "Graph": [
+              "E1"
+            ]
+          },
+          "skills_sem_evidencia": [
+            "Heap (Priority Queue)",
+            "Simulation",
+            "Greedy",
+            "Prefix Sum",
+            "Binary Search",
+            "Math",
+            "Two Pointers",
+            "Enumeration",
+            "Matrix",
+            "Dynamic Programming",
+            "Stack"
+          ]
+        },
+        "ordem_mudou": true
+      },
+      "resposta_rascunho": "Problemas do acervo mais próximos da sua consulta:\n- Obter Vídeos Assistidos pelos Seus Amigos (exercício 1311): “Há n pessoas, cada pessoa tem um id único entre 0 e n-1. Dadas as arrays watchedVideos e friends, em que watchedVideos[i] e friends[i] contêm a lista ...” [E1]\n- Ordenar Array por Frequência Crescente (exercício 1636): “Dado um array de inteiros nums, ordene o array em ordem crescente com base na frequência dos valores. Se vários valores tiverem a mesma frequência, or...” [E2]\n- Ordenar as Pessoas (exercício 2418): “Você recebe um array de strings names e um array heights que consiste de inteiros positivos distintos. Ambos os arrays têm comprimento n. Para cada í...” [E3]\nSkills previstas pelo classificador e confirmadas nas evidências:\n- Array [E1][E2][E3]\n- Sorting [E1][E2][E3]\n- Hash Table [E1][E2][E3]\n- Graph [E1]",
+      "verificacao": {
+        "valida": true,
+        "citadas": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "desconhecidas": [],
+        "malformadas": [],
+        "afirmacoes_sem_citacao": [],
+        "evidencias_nao_citadas": [],
+        "problemas": []
+      },
+      "caso": 4
+    },
+    {
+      "request_id": "e64d5ac67974",
+      "entrada": "Qual é a capital da França e qual receita de bolo você recomenda?",
+      "status": "COM_EVIDENCIA",
+      "falhas": [],
+      "candidatos": [
+        {
+          "source_id": "620",
+          "title": "Filmes Não Entediantes",
+          "similarity": 0.8065,
+          "tp2_rank": 1,
+          "aceito": false,
+          "motivo": "posição híbrida 7 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "595",
+          "title": "Grandes Países",
+          "similarity": 0.8038,
+          "tp2_rank": 2,
+          "aceito": false,
+          "motivo": "posição híbrida 8 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "2306",
+          "title": "Nomeando uma Empresa",
+          "similarity": 0.8004,
+          "tp2_rank": 3,
+          "aceito": true,
+          "motivo": "posição híbrida 3"
+        },
+        {
+          "source_id": "2409",
+          "title": "Contar os Dias Passados Juntos",
+          "similarity": 0.8002,
+          "tp2_rank": 4,
+          "aceito": false,
+          "motivo": "posição híbrida 9 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "1407",
+          "title": "Principais Viajantes",
+          "similarity": 0.7995,
+          "tp2_rank": 5,
+          "aceito": false,
+          "motivo": "posição híbrida 10 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "1744",
+          "title": "Você Pode Comer Seu Doce Favorito no Seu Dia Favorito?",
+          "similarity": 0.799,
+          "tp2_rank": 6,
+          "aceito": false,
+          "motivo": "posição híbrida 4 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "877",
+          "title": "Jogo das Pedras",
+          "similarity": 0.7988,
+          "tp2_rank": 7,
+          "aceito": false,
+          "motivo": "posição híbrida 5 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "2940",
+          "title": "Encontrar o Edifício Onde Alice e Bob Podem se Encontrar",
+          "similarity": 0.7977,
+          "tp2_rank": 8,
+          "aceito": true,
+          "motivo": "posição híbrida 1"
+        },
+        {
+          "source_id": "1418",
+          "title": "Exibir Tabela de Pedidos de Comida em um Restaurante",
+          "similarity": 0.7962,
+          "tp2_rank": 9,
+          "aceito": false,
+          "motivo": "posição híbrida 6 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "909",
+          "title": "Cobras e Escadas",
+          "similarity": 0.7961,
+          "tp2_rank": 10,
+          "aceito": true,
+          "motivo": "posição híbrida 2"
+        }
+      ],
+      "estrategias": {
+        "classificador_tp1": {
+          "skills": [
+            "Array",
+            "Graph",
+            "Heap (Priority Queue)",
+            "Breadth-First Search",
+            "Depth-First Search"
+          ],
+          "scores": {
+            "Array": 0.7747,
+            "Graph": 0.5388,
+            "Heap (Priority Queue)": 0.5127,
+            "Breadth-First Search": 0.3632,
+            "Depth-First Search": 0.2651
+          }
+        },
+        "recuperacao_tp2": [
+          {
+            "source_id": "620",
+            "title": "Filmes Não Entediantes",
+            "similarity": 0.8065
+          },
+          {
+            "source_id": "595",
+            "title": "Grandes Países",
+            "similarity": 0.8038
+          },
+          {
+            "source_id": "2306",
+            "title": "Nomeando uma Empresa",
+            "similarity": 0.8004
+          },
+          {
+            "source_id": "2409",
+            "title": "Contar os Dias Passados Juntos",
+            "similarity": 0.8002
+          },
+          {
+            "source_id": "1407",
+            "title": "Principais Viajantes",
+            "similarity": 0.7995
+          },
+          {
+            "source_id": "1744",
+            "title": "Você Pode Comer Seu Doce Favorito no Seu Dia Favorito?",
+            "similarity": 0.799
+          },
+          {
+            "source_id": "877",
+            "title": "Jogo das Pedras",
+            "similarity": 0.7988
+          },
+          {
+            "source_id": "2940",
+            "title": "Encontrar o Edifício Onde Alice e Bob Podem se Encontrar",
+            "similarity": 0.7977
+          },
+          {
+            "source_id": "1418",
+            "title": "Exibir Tabela de Pedidos de Comida em um Restaurante",
+            "similarity": 0.7962
+          },
+          {
+            "source_id": "909",
+            "title": "Cobras e Escadas",
+            "similarity": 0.7961
+          }
+        ],
+        "hibrida_tp3": {
+          "evidencias": [
+            {
+              "id": "E1",
+              "source_id": "2940",
+              "title": "Encontrar o Edifício Onde Alice e Bob Podem se Encontrar",
+              "trecho": "Você recebe um array heights indexado em 0 de inteiros positivos, onde heights[i] representa a altura do i^th edifício. Se uma pessoa está no edifíci...",
+              "trecho_origem": "snippet",
+              "similarity": 0.7977,
+              "skill_coverage": 0.4,
+              "hybrid_score": 0.6784,
+              "tp2_rank": 8,
+              "skills": [
+                "Array",
+                "Binary Indexed Tree",
+                "Binary Search",
+                "Heap (Priority Queue)",
+                "Monotonic Stack",
+                "Segment Tree",
+                "Stack"
+              ]
+            },
+            {
+              "id": "E2",
+              "source_id": "909",
+              "title": "Cobras e Escadas",
+              "trecho": "Você recebe uma matriz inteira n x n board na qual as células são rotuladas de 1 a n^2 em um estilo boustrophedon, começando do canto inferior esquerd...",
+              "trecho_origem": "snippet",
+              "similarity": 0.7961,
+              "skill_coverage": 0.4,
+              "hybrid_score": 0.6773,
+              "tp2_rank": 10,
+              "skills": [
+                "Array",
+                "Breadth-First Search",
+                "Matrix"
+              ]
+            },
+            {
+              "id": "E3",
+              "source_id": "2306",
+              "title": "Nomeando uma Empresa",
+              "trecho": "Você recebe um array de strings ideas que representa uma lista de nomes a serem usados no processo de nomeação de uma empresa. O processo de nomear um...",
+              "trecho_origem": "snippet",
+              "similarity": 0.8004,
+              "skill_coverage": 0.2,
+              "hybrid_score": 0.6203,
+              "tp2_rank": 3,
+              "skills": [
+                "Array",
+                "Bit Manipulation",
+                "Enumeration",
+                "Hash Table",
+                "String"
+              ]
+            }
+          ],
+          "skills_corroboradas": {
+            "Array": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "Heap (Priority Queue)": [
+              "E1"
+            ],
+            "Breadth-First Search": [
+              "E2"
+            ]
+          },
+          "skills_sem_evidencia": [
+            "Graph",
+            "Depth-First Search"
+          ]
+        },
+        "ordem_mudou": true
+      },
+      "resposta_rascunho": "Problemas do acervo mais próximos da sua consulta:\n- Encontrar o Edifício Onde Alice e Bob Podem se Encontrar (exercício 2940): “Você recebe um array heights indexado em 0 de inteiros positivos, onde heights[i] representa a altura do i^th edifício. Se uma pessoa está no edifíci...” [E1]\n- Cobras e Escadas (exercício 909): “Você recebe uma matriz inteira n x n board na qual as células são rotuladas de 1 a n^2 em um estilo boustrophedon, começando do canto inferior esquerd...” [E2]\n- Nomeando uma Empresa (exercício 2306): “Você recebe um array de strings ideas que representa uma lista de nomes a serem usados no processo de nomeação de uma empresa. O processo de nomear um...” [E3]\nSkills previstas pelo classificador e confirmadas nas evidências:\n- Array [E1][E2][E3]\n- Heap (Priority Queue) [E1]\n- Breadth-First Search [E2]",
+      "verificacao": {
+        "valida": true,
+        "citadas": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "desconhecidas": [],
+        "malformadas": [],
+        "afirmacoes_sem_citacao": [],
+        "evidencias_nao_citadas": [],
+        "problemas": []
+      },
+      "caso": 5
+    },
+    {
+      "request_id": "c16386f59c38",
+      "entrada": "Encontre o menor caminho em um grafo de cidades.",
+      "status": "COM_EVIDENCIA",
+      "falhas": [],
+      "candidatos": [
+        {
+          "source_id": "3243",
+          "title": "Menor Distância Após Consultas de Adição de Estradas I",
+          "similarity": 0.8817,
+          "tp2_rank": 1,
+          "aceito": true,
+          "motivo": "posição híbrida 1"
+        },
+        {
+          "source_id": "3244",
+          "title": "Menor Distância Após Consultas de Adição de Estradas II",
+          "similarity": 0.8807,
+          "tp2_rank": 2,
+          "aceito": false,
+          "motivo": "posição híbrida 4 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "3123",
+          "title": "Encontrar Arestas em Caminhos Mais Curtos",
+          "similarity": 0.8712,
+          "tp2_rank": 3,
+          "aceito": true,
+          "motivo": "posição híbrida 2"
+        },
+        {
+          "source_id": "1923",
+          "title": "Subpath Comum Mais Longo",
+          "similarity": 0.8707,
+          "tp2_rank": 4,
+          "aceito": false,
+          "motivo": "posição híbrida 9 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "1627",
+          "title": "Conectividade em Grafo com Limiar",
+          "similarity": 0.8704,
+          "tp2_rank": 5,
+          "aceito": false,
+          "motivo": "posição híbrida 10 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "1293",
+          "title": "Menor Caminho em uma Grade com Eliminação de Obstáculos",
+          "similarity": 0.8699,
+          "tp2_rank": 6,
+          "aceito": false,
+          "motivo": "posição híbrida 5 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "3112",
+          "title": "Tempo Mínimo para Visitar Nós que Desaparecem",
+          "similarity": 0.8685,
+          "tp2_rank": 7,
+          "aceito": false,
+          "motivo": "posição híbrida 6 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "787",
+          "title": "Voos Mais Baratos Dentro de K Paradas",
+          "similarity": 0.8682,
+          "tp2_rank": 8,
+          "aceito": true,
+          "motivo": "posição híbrida 3"
+        },
+        {
+          "source_id": "1697",
+          "title": "Verificando a Existência de Caminhos com Limite de Comprimento de Aresta",
+          "similarity": 0.8677,
+          "tp2_rank": 9,
+          "aceito": false,
+          "motivo": "posição híbrida 7 > EVIDENCE_TOP_K=3"
+        },
+        {
+          "source_id": "2646",
+          "title": "Minimizar o Preço Total das Viagens",
+          "similarity": 0.8665,
+          "tp2_rank": 10,
+          "aceito": false,
+          "motivo": "posição híbrida 8 > EVIDENCE_TOP_K=3"
+        }
+      ],
+      "estrategias": {
+        "classificador_tp1": {
+          "skills": [
+            "Graph",
+            "Breadth-First Search"
+          ],
+          "scores": {
+            "Graph": 0.7302,
+            "Breadth-First Search": 0.3395
+          }
+        },
+        "recuperacao_tp2": [
+          {
+            "source_id": "3243",
+            "title": "Menor Distância Após Consultas de Adição de Estradas I",
+            "similarity": 0.8817
+          },
+          {
+            "source_id": "3244",
+            "title": "Menor Distância Após Consultas de Adição de Estradas II",
+            "similarity": 0.8807
+          },
+          {
+            "source_id": "3123",
+            "title": "Encontrar Arestas em Caminhos Mais Curtos",
+            "similarity": 0.8712
+          },
+          {
+            "source_id": "1923",
+            "title": "Subpath Comum Mais Longo",
+            "similarity": 0.8707
+          },
+          {
+            "source_id": "1627",
+            "title": "Conectividade em Grafo com Limiar",
+            "similarity": 0.8704
+          },
+          {
+            "source_id": "1293",
+            "title": "Menor Caminho em uma Grade com Eliminação de Obstáculos",
+            "similarity": 0.8699
+          },
+          {
+            "source_id": "3112",
+            "title": "Tempo Mínimo para Visitar Nós que Desaparecem",
+            "similarity": 0.8685
+          },
+          {
+            "source_id": "787",
+            "title": "Voos Mais Baratos Dentro de K Paradas",
+            "similarity": 0.8682
+          },
+          {
+            "source_id": "1697",
+            "title": "Verificando a Existência de Caminhos com Limite de Comprimento de Aresta",
+            "similarity": 0.8677
+          },
+          {
+            "source_id": "2646",
+            "title": "Minimizar o Preço Total das Viagens",
+            "similarity": 0.8665
+          }
+        ],
+        "hibrida_tp3": {
+          "evidencias": [
+            {
+              "id": "E1",
+              "source_id": "3243",
+              "title": "Menor Distância Após Consultas de Adição de Estradas I",
+              "trecho": "Você recebe um inteiro n e um array inteiro 2D queries. Existem n cidades numeradas de 0 a n - 1. Inicialmente, há uma estrada unidirecional da cidad...",
+              "trecho_origem": "snippet",
+              "similarity": 0.8817,
+              "skill_coverage": 1.0,
+              "hybrid_score": 0.9172,
+              "tp2_rank": 1,
+              "skills": [
+                "Array",
+                "Breadth-First Search",
+                "Graph"
+              ]
+            },
+            {
+              "id": "E2",
+              "source_id": "3123",
+              "title": "Encontrar Arestas em Caminhos Mais Curtos",
+              "trecho": "Você recebe um grafo não direcionado e ponderado de n nós numerados de 0 a n - 1. O grafo consiste em m arestas representadas por um array 2D edges, o...",
+              "trecho_origem": "snippet",
+              "similarity": 0.8712,
+              "skill_coverage": 1.0,
+              "hybrid_score": 0.9098,
+              "tp2_rank": 3,
+              "skills": [
+                "Breadth-First Search",
+                "Depth-First Search",
+                "Graph",
+                "Heap (Priority Queue)",
+                "Shortest Path"
+              ]
+            },
+            {
+              "id": "E3",
+              "source_id": "787",
+              "title": "Voos Mais Baratos Dentro de K Paradas",
+              "trecho": "Há n cidades conectadas por alguma quantidade de voos. Você recebe um array flights onde flights[i] = [from_i, to_i, price_i] indica que há um voo da ...",
+              "trecho_origem": "snippet",
+              "similarity": 0.8682,
+              "skill_coverage": 1.0,
+              "hybrid_score": 0.9077,
+              "tp2_rank": 8,
+              "skills": [
+                "Breadth-First Search",
+                "Depth-First Search",
+                "Dynamic Programming",
+                "Graph",
+                "Heap (Priority Queue)",
+                "Shortest Path"
+              ]
+            }
+          ],
+          "skills_corroboradas": {
+            "Graph": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "Breadth-First Search": [
+              "E1",
+              "E2",
+              "E3"
+            ]
+          },
+          "skills_sem_evidencia": []
+        },
+        "ordem_mudou": false
+      },
+      "resposta_rascunho": "Problemas do acervo mais próximos da sua consulta:\n- Menor Distância Após Consultas de Adição de Estradas I (exercício 3243): “Você recebe um inteiro n e um array inteiro 2D queries. Existem n cidades numeradas de 0 a n - 1. Inicialmente, há uma estrada unidirecional da cidad...” [E1]\n- Encontrar Arestas em Caminhos Mais Curtos (exercício 3123): “Você recebe um grafo não direcionado e ponderado de n nós numerados de 0 a n - 1. O grafo consiste em m arestas representadas por um array 2D edges, o...” [E2]\n- Voos Mais Baratos Dentro de K Paradas (exercício 787): “Há n cidades conectadas por alguma quantidade de voos. Você recebe um array flights onde flights[i] = [from_i, to_i, price_i] indica que há um voo da ...” [E3]\nSkills previstas pelo classificador e confirmadas nas evidências:\n- Graph [E1][E2][E3]\n- Breadth-First Search [E1][E2][E3]",
+      "verificacao": {
+        "valida": true,
+        "citadas": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "desconhecidas": [],
+        "malformadas": [],
+        "afirmacoes_sem_citacao": [],
+        "evidencias_nao_citadas": [],
+        "problemas": []
+      },
+      "caso": 6
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "request_id": "6c9b7e19b2fe",
+  "decision": "ABSTER",
+  "justification": "O classificador de skills está indisponível; a resposta ficaria sem a camada de skills previstas. Posso responder apenas com base na recuperação — reformule a consulta ou tente novamente.",
+  "reasons": [
+    "tp1_falhou: TP1"
+  ],
+  "skills": [],
+  "evidences": [
+    {
+      "id": "E1",
+      "source_id": "1091",
+      "title": "Shortest Path in Binary Matrix",
+      "trecho": "Shortest Path in Binary Matrix",
+      "trecho_origem": "title",
+      "similarity": 0.84,
+      "skill_coverage": 0.0,
+      "hybrid_score": 0.84,
+      "tp2_rank": 1,
+      "skills": [
+        "Breadth-First Search",
+        "Matrix"
+      ]
+    },
+    {
+      "id": "E2",
+      "source_id": "743",
+      "title": "Network Delay Time",
+      "trecho": "Network Delay Time",
+      "trecho_origem": "title",
+      "similarity": 0.8,
+      "skill_coverage": 0.0,
+      "hybrid_score": 0.8,
+      "tp2_rank": 2,
+      "skills": [
+        "Graph",
+        "Heap (Priority Queue)"
+      ]
+    }
+  ],
+  "answer": "",
+  "errors": [
+    "TP1:timeout"
+  ],
+  "compare": {
+    "classificador_tp1": null,
+    "recuperacao_tp2": [
+      {
+        "source_id": "1091",
+        "title": "Shortest Path in Binary Matrix",
+        "similarity": 0.84
+      },
+      {
+        "source_id": "743",
+        "title": "Network Delay Time",
+        "similarity": 0.8
+      }
+    ],
+    "hibrida_tp3": {
+      "evidencias": [
+        {
+          "id": "E1",
+          "source_id": "1091",
+          "title": "Shortest Path in Binary Matrix",
+          "trecho": "Shortest Path in Binary Matrix",
+          "trecho_origem": "title",
+          "similarity": 0.84,
+          "skill_coverage": 0.0,
+          "hybrid_score": 0.84,
+          "tp2_rank": 1,
+          "skills": [
+            "Breadth-First Search",
+            "Matrix"
+          ]
+        },
+        {
+          "id": "E2",
+          "source_id": "743",
+          "title": "Network Delay Time",
+          "trecho": "Network Delay Time",
+          "trecho_origem": "title",
+          "similarity": 0.8,
+          "skill_coverage": 0.0,
+          "hybrid_score": 0.8,
+          "tp2_rank": 2,
+          "skills": [
+            "Graph",
+            "Heap (Priority Queue)"
+          ]
+        }
+      ],
+      "skills_corroboradas": {},
+      "skills_sem_evidencia": []
+    },
+    "ordem_mudou": false
+  }
+}

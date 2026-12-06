@@ -1,0 +1,172 @@
+{
+  "request_id": "566cc62aeae0",
+  "decision": "RESPONDER",
+  "justification": "Resposta fundamentada nas evidências recuperadas desta requisição.",
+  "reasons": [
+    "fundamentada: todas as afirmações citam evidências da requisição"
+  ],
+  "skills": [
+    "Array",
+    "Graph",
+    "Heap (Priority Queue)",
+    "Breadth-First Search",
+    "Depth-First Search"
+  ],
+  "evidences": [
+    {
+      "id": "E1",
+      "source_id": "2306",
+      "title": "Nomeando uma Empresa",
+      "trecho": "Você recebe um array de strings ideas que representa uma lista de nomes a serem usados no processo de nomeação de uma empresa. O processo de nomear um...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8004,
+      "skill_coverage": 0.2,
+      "hybrid_score": 0.6203,
+      "tp2_rank": 3,
+      "skills": [
+        "Array",
+        "Bit Manipulation",
+        "Enumeration",
+        "Hash Table",
+        "String"
+      ]
+    },
+    {
+      "id": "E2",
+      "source_id": "620",
+      "title": "Filmes Não Entediantes",
+      "trecho": "Tabela: Cinema +----------------+----------+ | Nome da Coluna | Tipo | +----------------+----------+ | id | int | | movie | varchar | | description |...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8065,
+      "skill_coverage": 0.0,
+      "hybrid_score": 0.5645,
+      "tp2_rank": 1,
+      "skills": [
+        "Database"
+      ]
+    },
+    {
+      "id": "E3",
+      "source_id": "595",
+      "title": "Grandes Países",
+      "trecho": "Tabela: World +-------------+---------+ | Column Name | Type | +-------------+---------+ | name | varchar | | continent | varchar | | area | int | | ...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8038,
+      "skill_coverage": 0.0,
+      "hybrid_score": 0.5627,
+      "tp2_rank": 2,
+      "skills": [
+        "Database"
+      ]
+    }
+  ],
+  "answer": "Problemas do acervo mais próximos da sua consulta:\n- Nomeando uma Empresa (exercício 2306): “Você recebe um array de strings ideas que representa uma lista de nomes a serem usados no processo de nomeação de uma empresa. O processo de nomear um...” [E1]\n- Filmes Não Entediantes (exercício 620): “Tabela: Cinema +----------------+----------+ | Nome da Coluna | Tipo | +----------------+----------+ | id | int | | movie | varchar | | description |...” [E2]\n- Grandes Países (exercício 595): “Tabela: World +-------------+---------+ | Column Name | Type | +-------------+---------+ | name | varchar | | continent | varchar | | area | int | | ...” [E3]\nSkills previstas pelo classificador e confirmadas nas evidências:\n- Array [E1]",
+  "errors": [],
+  "compare": {
+    "classificador_tp1": {
+      "skills": [
+        "Array",
+        "Graph",
+        "Heap (Priority Queue)",
+        "Breadth-First Search",
+        "Depth-First Search"
+      ],
+      "scores": {
+        "Array": 0.7747,
+        "Graph": 0.5388,
+        "Heap (Priority Queue)": 0.5127,
+        "Breadth-First Search": 0.3632,
+        "Depth-First Search": 0.2651
+      }
+    },
+    "recuperacao_tp2": [
+      {
+        "source_id": "620",
+        "title": "Filmes Não Entediantes",
+        "similarity": 0.8065
+      },
+      {
+        "source_id": "595",
+        "title": "Grandes Países",
+        "similarity": 0.8038
+      },
+      {
+        "source_id": "2306",
+        "title": "Nomeando uma Empresa",
+        "similarity": 0.8004
+      },
+      {
+        "source_id": "2409",
+        "title": "Contar os Dias Passados Juntos",
+        "similarity": 0.8002
+      },
+      {
+        "source_id": "1407",
+        "title": "Principais Viajantes",
+        "similarity": 0.7995
+      }
+    ],
+    "hibrida_tp3": {
+      "evidencias": [
+        {
+          "id": "E1",
+          "source_id": "2306",
+          "title": "Nomeando uma Empresa",
+          "trecho": "Você recebe um array de strings ideas que representa uma lista de nomes a serem usados no processo de nomeação de uma empresa. O processo de nomear um...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8004,
+          "skill_coverage": 0.2,
+          "hybrid_score": 0.6203,
+          "tp2_rank": 3,
+          "skills": [
+            "Array",
+            "Bit Manipulation",
+            "Enumeration",
+            "Hash Table",
+            "String"
+          ]
+        },
+        {
+          "id": "E2",
+          "source_id": "620",
+          "title": "Filmes Não Entediantes",
+          "trecho": "Tabela: Cinema +----------------+----------+ | Nome da Coluna | Tipo | +----------------+----------+ | id | int | | movie | varchar | | description |...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8065,
+          "skill_coverage": 0.0,
+          "hybrid_score": 0.5645,
+          "tp2_rank": 1,
+          "skills": [
+            "Database"
+          ]
+        },
+        {
+          "id": "E3",
+          "source_id": "595",
+          "title": "Grandes Países",
+          "trecho": "Tabela: World +-------------+---------+ | Column Name | Type | +-------------+---------+ | name | varchar | | continent | varchar | | area | int | | ...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8038,
+          "skill_coverage": 0.0,
+          "hybrid_score": 0.5627,
+          "tp2_rank": 2,
+          "skills": [
+            "Database"
+          ]
+        }
+      ],
+      "skills_corroboradas": {
+        "Array": [
+          "E1"
+        ]
+      },
+      "skills_sem_evidencia": [
+        "Graph",
+        "Heap (Priority Queue)",
+        "Breadth-First Search",
+        "Depth-First Search"
+      ]
+    },
+    "ordem_mudou": true
+  }
+}

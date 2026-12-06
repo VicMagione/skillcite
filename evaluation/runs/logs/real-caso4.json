@@ -1,0 +1,225 @@
+{
+  "request_id": "bd61825bdd70",
+  "decision": "RESPONDER",
+  "justification": "Resposta fundamentada nas evidências recuperadas desta requisição.",
+  "reasons": [
+    "fundamentada: todas as afirmações citam evidências da requisição"
+  ],
+  "skills": [
+    "Array",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Simulation",
+    "Hash Table",
+    "Greedy",
+    "Prefix Sum",
+    "Binary Search",
+    "Math",
+    "Two Pointers",
+    "Enumeration",
+    "Matrix",
+    "Graph",
+    "Dynamic Programming",
+    "Stack"
+  ],
+  "evidences": [
+    {
+      "id": "E1",
+      "source_id": "1311",
+      "title": "Obter Vídeos Assistidos pelos Seus Amigos",
+      "trecho": "Há n pessoas, cada pessoa tem um id único entre 0 e n-1. Dadas as arrays watchedVideos e friends, em que watchedVideos[i] e friends[i] contêm a lista ...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8562,
+      "skill_coverage": 0.2667,
+      "hybrid_score": 0.6793,
+      "tp2_rank": 5,
+      "skills": [
+        "Array",
+        "Breadth-First Search",
+        "Graph",
+        "Hash Table",
+        "Sorting"
+      ]
+    },
+    {
+      "id": "E2",
+      "source_id": "1636",
+      "title": "Ordenar Array por Frequência Crescente",
+      "trecho": "Dado um array de inteiros nums, ordene o array em ordem crescente com base na frequência dos valores. Se vários valores tiverem a mesma frequência, or...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8616,
+      "skill_coverage": 0.2,
+      "hybrid_score": 0.6631,
+      "tp2_rank": 1,
+      "skills": [
+        "Array",
+        "Hash Table",
+        "Sorting"
+      ]
+    },
+    {
+      "id": "E3",
+      "source_id": "1633",
+      "title": "Porcentagem de Usuários que Participaram de um Concurso",
+      "trecho": "Table: Users +-------------+---------+ | Column Name | Type | +-------------+---------+ | user_id | int | | user_name | varchar | +-------------+----...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8593,
+      "skill_coverage": 0.0,
+      "hybrid_score": 0.6015,
+      "tp2_rank": 2,
+      "skills": [
+        "Database"
+      ]
+    }
+  ],
+  "answer": "Problemas do acervo mais próximos da sua consulta:\n- Obter Vídeos Assistidos pelos Seus Amigos (exercício 1311): “Há n pessoas, cada pessoa tem um id único entre 0 e n-1. Dadas as arrays watchedVideos e friends, em que watchedVideos[i] e friends[i] contêm a lista ...” [E1]\n- Ordenar Array por Frequência Crescente (exercício 1636): “Dado um array de inteiros nums, ordene o array em ordem crescente com base na frequência dos valores. Se vários valores tiverem a mesma frequência, or...” [E2]\n- Porcentagem de Usuários que Participaram de um Concurso (exercício 1633): “Table: Users +-------------+---------+ | Column Name | Type | +-------------+---------+ | user_id | int | | user_name | varchar | +-------------+----...” [E3]\nSkills previstas pelo classificador e confirmadas nas evidências:\n- Array [E1][E2]\n- Sorting [E1][E2]\n- Hash Table [E1][E2]\n- Graph [E1]",
+  "errors": [],
+  "compare": {
+    "classificador_tp1": {
+      "skills": [
+        "Array",
+        "Sorting",
+        "Heap (Priority Queue)",
+        "Simulation",
+        "Hash Table",
+        "Greedy",
+        "Prefix Sum",
+        "Binary Search",
+        "Math",
+        "Two Pointers",
+        "Enumeration",
+        "Matrix",
+        "Graph",
+        "Dynamic Programming",
+        "Stack"
+      ],
+      "scores": {
+        "Array": 0.9075,
+        "Sorting": 0.553,
+        "Heap (Priority Queue)": 0.4867,
+        "Simulation": 0.4063,
+        "Hash Table": 0.3944,
+        "Greedy": 0.3666,
+        "Prefix Sum": 0.3526,
+        "Binary Search": 0.3452,
+        "Math": 0.2755,
+        "Two Pointers": 0.2753,
+        "Enumeration": 0.2634,
+        "Matrix": 0.2542,
+        "Graph": 0.2366,
+        "Dynamic Programming": 0.2353,
+        "Stack": 0.2112
+      }
+    },
+    "recuperacao_tp2": [
+      {
+        "source_id": "1636",
+        "title": "Ordenar Array por Frequência Crescente",
+        "similarity": 0.8616
+      },
+      {
+        "source_id": "1633",
+        "title": "Porcentagem de Usuários que Participaram de um Concurso",
+        "similarity": 0.8593
+      },
+      {
+        "source_id": "620",
+        "title": "Filmes Não Entediantes",
+        "similarity": 0.8584
+      },
+      {
+        "source_id": "1407",
+        "title": "Principais Viajantes",
+        "similarity": 0.8567
+      },
+      {
+        "source_id": "1311",
+        "title": "Obter Vídeos Assistidos pelos Seus Amigos",
+        "similarity": 0.8562
+      }
+    ],
+    "hibrida_tp3": {
+      "evidencias": [
+        {
+          "id": "E1",
+          "source_id": "1311",
+          "title": "Obter Vídeos Assistidos pelos Seus Amigos",
+          "trecho": "Há n pessoas, cada pessoa tem um id único entre 0 e n-1. Dadas as arrays watchedVideos e friends, em que watchedVideos[i] e friends[i] contêm a lista ...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8562,
+          "skill_coverage": 0.2667,
+          "hybrid_score": 0.6793,
+          "tp2_rank": 5,
+          "skills": [
+            "Array",
+            "Breadth-First Search",
+            "Graph",
+            "Hash Table",
+            "Sorting"
+          ]
+        },
+        {
+          "id": "E2",
+          "source_id": "1636",
+          "title": "Ordenar Array por Frequência Crescente",
+          "trecho": "Dado um array de inteiros nums, ordene o array em ordem crescente com base na frequência dos valores. Se vários valores tiverem a mesma frequência, or...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8616,
+          "skill_coverage": 0.2,
+          "hybrid_score": 0.6631,
+          "tp2_rank": 1,
+          "skills": [
+            "Array",
+            "Hash Table",
+            "Sorting"
+          ]
+        },
+        {
+          "id": "E3",
+          "source_id": "1633",
+          "title": "Porcentagem de Usuários que Participaram de um Concurso",
+          "trecho": "Table: Users +-------------+---------+ | Column Name | Type | +-------------+---------+ | user_id | int | | user_name | varchar | +-------------+----...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8593,
+          "skill_coverage": 0.0,
+          "hybrid_score": 0.6015,
+          "tp2_rank": 2,
+          "skills": [
+            "Database"
+          ]
+        }
+      ],
+      "skills_corroboradas": {
+        "Array": [
+          "E1",
+          "E2"
+        ],
+        "Sorting": [
+          "E1",
+          "E2"
+        ],
+        "Hash Table": [
+          "E1",
+          "E2"
+        ],
+        "Graph": [
+          "E1"
+        ]
+      },
+      "skills_sem_evidencia": [
+        "Heap (Priority Queue)",
+        "Simulation",
+        "Greedy",
+        "Prefix Sum",
+        "Binary Search",
+        "Math",
+        "Two Pointers",
+        "Enumeration",
+        "Matrix",
+        "Dynamic Programming",
+        "Stack"
+      ]
+    },
+    "ordem_mudou": true
+  }
+}

@@ -9,7 +9,7 @@
   },
   "casos": [
     {
-      "request_id": "e844e0d0e6db",
+      "request_id": "cb4b7a76f786",
       "entrada": "Encontre dois números em uma lista ordenada que somam um valor específico k.",
       "status": "COM_EVIDENCIA",
       "falhas": [],
@@ -152,7 +152,7 @@
       "caso": 1
     },
     {
-      "request_id": "e98c96ac2d4f",
+      "request_id": "87dbec2f4407",
       "entrada": "Calcule o menor número de moedas para atingir um troco exato.",
       "status": "COM_EVIDENCIA",
       "falhas": [],
@@ -257,7 +257,7 @@
       "caso": 2
     },
     {
-      "request_id": "dad8c27e6e30",
+      "request_id": "e21c631feb64",
       "entrada": "Como descobrir se uma frase lida de trás para frente continua com as mesmas letras?",
       "status": "COM_EVIDENCIA",
       "falhas": [],
@@ -362,7 +362,7 @@
       "caso": 3
     },
     {
-      "request_id": "10a8e51c49e6",
+      "request_id": "72d9dc7ec840",
       "entrada": "Quero ordenar os dados.",
       "status": "SEM_EVIDENCIA_SUFICIENTE",
       "falhas": [],
@@ -422,7 +422,7 @@
       "caso": 4
     },
     {
-      "request_id": "e955a33c3f45",
+      "request_id": "03d0f79e005b",
       "entrada": "Qual é a capital da França e qual receita de bolo você recomenda?",
       "status": "SEM_CANDIDATOS",
       "falhas": [],
@@ -445,7 +445,7 @@
       "caso": 5
     },
     {
-      "request_id": "6f643f47da1f",
+      "request_id": "b77044032605",
       "entrada": "Encontre o menor caminho em um grafo de cidades.",
       "status": "COM_EVIDENCIA",
       "falhas": [

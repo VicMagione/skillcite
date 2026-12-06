@@ -1,0 +1,157 @@
+{
+  "request_id": "3bb224134909",
+  "decision": "RESPONDER",
+  "justification": "Resposta fundamentada nas evidências recuperadas desta requisição.",
+  "reasons": [
+    "fundamentada: todas as afirmações citam evidências da requisição"
+  ],
+  "skills": [
+    "Math"
+  ],
+  "evidences": [
+    {
+      "id": "E1",
+      "source_id": "1217",
+      "title": "Custo Mínimo para Mover as Moedas para a Mesma Posição",
+      "trecho": "Temos n moedas, onde a posição da i^ésima moeda é position[i]. Precisamos mover todas as moedas para a mesma posição. Em um passo, podemos alterar a ...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8816,
+      "skill_coverage": 1.0,
+      "hybrid_score": 0.9171,
+      "tp2_rank": 2,
+      "skills": [
+        "Array",
+        "Greedy",
+        "Math"
+      ]
+    },
+    {
+      "id": "E2",
+      "source_id": "322",
+      "title": "Troco de Moedas",
+      "trecho": "Você recebe um array de inteiros coins representando moedas de diferentes denominações e um inteiro amount representando um valor total de dinheiro. ...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8899,
+      "skill_coverage": 0.0,
+      "hybrid_score": 0.6229,
+      "tp2_rank": 1,
+      "skills": [
+        "Array",
+        "Breadth-First Search",
+        "Dynamic Programming"
+      ]
+    },
+    {
+      "id": "E3",
+      "source_id": "518",
+      "title": "Troca de Moedas II",
+      "trecho": "Você recebe um array de inteiros coins representando moedas de diferentes denominações e um inteiro amount representando um valor total em dinheiro. ...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8753,
+      "skill_coverage": 0.0,
+      "hybrid_score": 0.6127,
+      "tp2_rank": 3,
+      "skills": [
+        "Array",
+        "Dynamic Programming"
+      ]
+    }
+  ],
+  "answer": "Problemas do acervo mais próximos da sua consulta:\n- Custo Mínimo para Mover as Moedas para a Mesma Posição (exercício 1217): “Temos n moedas, onde a posição da i^ésima moeda é position[i]. Precisamos mover todas as moedas para a mesma posição. Em um passo, podemos alterar a ...” [E1]\n- Troco de Moedas (exercício 322): “Você recebe um array de inteiros coins representando moedas de diferentes denominações e um inteiro amount representando um valor total de dinheiro. ...” [E2]\n- Troca de Moedas II (exercício 518): “Você recebe um array de inteiros coins representando moedas de diferentes denominações e um inteiro amount representando um valor total em dinheiro. ...” [E3]\nSkills previstas pelo classificador e confirmadas nas evidências:\n- Math [E1]",
+  "errors": [],
+  "compare": {
+    "classificador_tp1": {
+      "skills": [
+        "Math"
+      ],
+      "scores": {
+        "Math": 0.2239
+      }
+    },
+    "recuperacao_tp2": [
+      {
+        "source_id": "322",
+        "title": "Troco de Moedas",
+        "similarity": 0.8899
+      },
+      {
+        "source_id": "1217",
+        "title": "Custo Mínimo para Mover as Moedas para a Mesma Posição",
+        "similarity": 0.8816
+      },
+      {
+        "source_id": "518",
+        "title": "Troca de Moedas II",
+        "similarity": 0.8753
+      },
+      {
+        "source_id": "2646",
+        "title": "Minimizar o Preço Total das Viagens",
+        "similarity": 0.8731
+      },
+      {
+        "source_id": "2952",
+        "title": "Número Mínimo de Moedas a Serem Adicionadas",
+        "similarity": 0.8677
+      }
+    ],
+    "hibrida_tp3": {
+      "evidencias": [
+        {
+          "id": "E1",
+          "source_id": "1217",
+          "title": "Custo Mínimo para Mover as Moedas para a Mesma Posição",
+          "trecho": "Temos n moedas, onde a posição da i^ésima moeda é position[i]. Precisamos mover todas as moedas para a mesma posição. Em um passo, podemos alterar a ...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8816,
+          "skill_coverage": 1.0,
+          "hybrid_score": 0.9171,
+          "tp2_rank": 2,
+          "skills": [
+            "Array",
+            "Greedy",
+            "Math"
+          ]
+        },
+        {
+          "id": "E2",
+          "source_id": "322",
+          "title": "Troco de Moedas",
+          "trecho": "Você recebe um array de inteiros coins representando moedas de diferentes denominações e um inteiro amount representando um valor total de dinheiro. ...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8899,
+          "skill_coverage": 0.0,
+          "hybrid_score": 0.6229,
+          "tp2_rank": 1,
+          "skills": [
+            "Array",
+            "Breadth-First Search",
+            "Dynamic Programming"
+          ]
+        },
+        {
+          "id": "E3",
+          "source_id": "518",
+          "title": "Troca de Moedas II",
+          "trecho": "Você recebe um array de inteiros coins representando moedas de diferentes denominações e um inteiro amount representando um valor total em dinheiro. ...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8753,
+          "skill_coverage": 0.0,
+          "hybrid_score": 0.6127,
+          "tp2_rank": 3,
+          "skills": [
+            "Array",
+            "Dynamic Programming"
+          ]
+        }
+      ],
+      "skills_corroboradas": {
+        "Math": [
+          "E1"
+        ]
+      },
+      "skills_sem_evidencia": []
+    },
+    "ordem_mudou": true
+  }
+}

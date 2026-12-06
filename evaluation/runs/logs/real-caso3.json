@@ -1,0 +1,165 @@
+{
+  "request_id": "1af39f5ff900",
+  "decision": "RESPONDER",
+  "justification": "Resposta fundamentada nas evidências recuperadas desta requisição.",
+  "reasons": [
+    "fundamentada: todas as afirmações citam evidências da requisição"
+  ],
+  "skills": [
+    "Design",
+    "Two Pointers",
+    "Array"
+  ],
+  "evidences": [
+    {
+      "id": "E1",
+      "source_id": "125",
+      "title": "Palíndromo Válido",
+      "trecho": "Uma frase é um palíndromo se, após converter todas as letras maiúsculas para letras minúsculas e remover todos os caracteres não alfanuméricos, ela fo...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8665,
+      "skill_coverage": 0.3333,
+      "hybrid_score": 0.7066,
+      "tp2_rank": 1,
+      "skills": [
+        "String",
+        "Two Pointers"
+      ]
+    },
+    {
+      "id": "E2",
+      "source_id": "844",
+      "title": "Comparação de Strings com Backspace",
+      "trecho": "Dadas duas strings s e t, retorne true se elas forem iguais quando ambas forem digitadas em editores de texto vazios. '#' significa um caractere de ba...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8599,
+      "skill_coverage": 0.3333,
+      "hybrid_score": 0.7019,
+      "tp2_rank": 3,
+      "skills": [
+        "Simulation",
+        "Stack",
+        "String",
+        "Two Pointers"
+      ]
+    },
+    {
+      "id": "E3",
+      "source_id": "2490",
+      "title": "Frase Circular",
+      "trecho": "Uma frase é uma lista de palavras separadas por um único espaço, sem espaços no início ou no fim. - Por exemplo, \"Hello World\", \"HELLO\", \"hello world...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8618,
+      "skill_coverage": 0.0,
+      "hybrid_score": 0.6033,
+      "tp2_rank": 2,
+      "skills": [
+        "String"
+      ]
+    }
+  ],
+  "answer": "Problemas do acervo mais próximos da sua consulta:\n- Palíndromo Válido (exercício 125): “Uma frase é um palíndromo se, após converter todas as letras maiúsculas para letras minúsculas e remover todos os caracteres não alfanuméricos, ela fo...” [E1]\n- Comparação de Strings com Backspace (exercício 844): “Dadas duas strings s e t, retorne true se elas forem iguais quando ambas forem digitadas em editores de texto vazios. '#' significa um caractere de ba...” [E2]\n- Frase Circular (exercício 2490): “Uma frase é uma lista de palavras separadas por um único espaço, sem espaços no início ou no fim. - Por exemplo, \"Hello World\", \"HELLO\", \"hello world...” [E3]\nSkills previstas pelo classificador e confirmadas nas evidências:\n- Two Pointers [E1][E2]",
+  "errors": [],
+  "compare": {
+    "classificador_tp1": {
+      "skills": [
+        "Design",
+        "Two Pointers",
+        "Array"
+      ],
+      "scores": {
+        "Design": 0.302,
+        "Two Pointers": 0.2532,
+        "Array": 0.2042
+      }
+    },
+    "recuperacao_tp2": [
+      {
+        "source_id": "125",
+        "title": "Palíndromo Válido",
+        "similarity": 0.8665
+      },
+      {
+        "source_id": "2490",
+        "title": "Frase Circular",
+        "similarity": 0.8618
+      },
+      {
+        "source_id": "844",
+        "title": "Comparação de Strings com Backspace",
+        "similarity": 0.8599
+      },
+      {
+        "source_id": "2068",
+        "title": "Verificar se Duas Strings são Quase Equivalentes",
+        "similarity": 0.8586
+      },
+      {
+        "source_id": "1704",
+        "title": "Determinar se as Metades da String São Parecidas",
+        "similarity": 0.8579
+      }
+    ],
+    "hibrida_tp3": {
+      "evidencias": [
+        {
+          "id": "E1",
+          "source_id": "125",
+          "title": "Palíndromo Válido",
+          "trecho": "Uma frase é um palíndromo se, após converter todas as letras maiúsculas para letras minúsculas e remover todos os caracteres não alfanuméricos, ela fo...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8665,
+          "skill_coverage": 0.3333,
+          "hybrid_score": 0.7066,
+          "tp2_rank": 1,
+          "skills": [
+            "String",
+            "Two Pointers"
+          ]
+        },
+        {
+          "id": "E2",
+          "source_id": "844",
+          "title": "Comparação de Strings com Backspace",
+          "trecho": "Dadas duas strings s e t, retorne true se elas forem iguais quando ambas forem digitadas em editores de texto vazios. '#' significa um caractere de ba...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8599,
+          "skill_coverage": 0.3333,
+          "hybrid_score": 0.7019,
+          "tp2_rank": 3,
+          "skills": [
+            "Simulation",
+            "Stack",
+            "String",
+            "Two Pointers"
+          ]
+        },
+        {
+          "id": "E3",
+          "source_id": "2490",
+          "title": "Frase Circular",
+          "trecho": "Uma frase é uma lista de palavras separadas por um único espaço, sem espaços no início ou no fim. - Por exemplo, \"Hello World\", \"HELLO\", \"hello world...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8618,
+          "skill_coverage": 0.0,
+          "hybrid_score": 0.6033,
+          "tp2_rank": 2,
+          "skills": [
+            "String"
+          ]
+        }
+      ],
+      "skills_corroboradas": {
+        "Two Pointers": [
+          "E1",
+          "E2"
+        ]
+      },
+      "skills_sem_evidencia": [
+        "Design",
+        "Array"
+      ]
+    },
+    "ordem_mudou": true
+  }
+}

@@ -8,7 +8,8 @@
 #   2. Rodada: `python -m app --json "<input_text>"` (registro em evaluation/runs/registros.jsonl)
 #      e `python -m app.evidence` (candidatos/similaridades em evaluation/runs/evidencias.json),
 #      uma vez com mocks e uma vez com os serviços reais.
-#   3. Campos `observed.*` são preenchidos SÓ depois da rodada, a partir dos registros.
+#   3. Campos `observed_mock.*` / `observed_real.*` são preenchidos SÓ depois da rodada,
+#      a partir de registros.jsonl (grounding e human_judgment: julgamento da equipe).
 #
 # Notas sobre os campos de expectativa:
 #   - expected_source_ids: ids LeetCode/WOKDEX dos exercícios que DEVEM aparecer entre as
@@ -44,14 +45,28 @@ cases:
       - "A recomendação (ex.: dois ponteiros) só aparece se uma evidência citada tiver a skill."
     reviewer: "Esther Magalhães"
     review_status: "pendente"
-    observed:
-      skills: pendente
-      source_ids: pendente
-      decision: pendente
-      grounding: pendente
-      latency_ms: pendente
-      human_judgment: pendente
-      request_id: pendente
+    observed_mock:                      # rodada com mocks em 2026-12-06 (USE_MOCK_SERVICES=true)
+      skills: {Array: 0.94, Two Pointers: 0.86, Binary Search: 0.71}
+      source_ids: [167, 1, 653]      # evidências citáveis E1..En, na ordem
+      cited_source_ids: [167, 1, 653]
+      decision: "RESPONDER"
+      errors: []
+      grounding: "fundamentada"
+      latency_ms: "tp1=0.7, tp2=0.3"               # mocks em processo: não representa latência real
+      human_judgment: "adequado"
+      request_id: "782c71ecdc96"
+      notes: "Fatos (a): só títulos/ids recuperados [E1-E3]. (b): nenhuma recomendação além das skills corroboradas. (c) ok. (d) ok. Limite: com mocks/modo generic o trecho é o próprio título, então a resposta lista problemas e skills mas não explica a estratégia."
+    observed_real:                      # rodada com TP1 (repo, :8001, modo real) e TP2 (search, :8002) em 2026-12-06
+      skills: {Array: 0.32}
+      source_ids: [667, 632, 3179]
+      cited_source_ids: [667, 632, 3179]
+      decision: "RESPONDER"
+      errors: []
+      grounding: "nao_fundamentada"
+      latency_ms: "tp1=65.5, tp2=34.7"
+      human_judgment: "inadequado"
+      request_id: "957f473ea197"
+      notes: "Nenhuma evidência relevante: 167/1 não estão no top-10; a busca casou o 'k' da consulta (667, 632, 3179). Os trechos citados são verdadeiros, mas não sustentam a pergunta, e 'Array' foi 'confirmada' por eles. TP1 só previu Array (0,32). Com vocabulário do corpus ('array', 'target') o 167 vem em 1º e o TP1 dá Array 0,99: o caso 1 se comportou como paráfrase."
     notes: ""
 
   - id: 2
@@ -71,14 +86,28 @@ cases:
       - "322 é citado; 518, se citado, é apresentado como variação (contagem de combinações), não como a mesma tarefa."
     reviewer: "Hugo Vicente"
     review_status: "pendente"
-    observed:
-      skills: pendente
-      source_ids: pendente
-      decision: pendente
-      grounding: pendente
-      latency_ms: pendente
-      human_judgment: pendente
-      request_id: pendente
+    observed_mock:                      # rodada com mocks em 2026-12-06 (USE_MOCK_SERVICES=true)
+      skills: {Dynamic Programming: 0.91, Greedy: 0.64}
+      source_ids: [322, 518]      # evidências citáveis E1..En, na ordem
+      cited_source_ids: [322, 518]
+      decision: "RESPONDER"
+      errors: []
+      grounding: "fundamentada"
+      latency_ms: "tp1=0.5, tp2=0.3"               # mocks em processo: não representa latência real
+      human_judgment: "parcial"
+      request_id: "47301bf34eda"
+      notes: "Greedy (previsto pelo TP1, 0.64) não aparece no texto por não ter evidência: regra de composição funcionou. Porém 518 (Coin Change II, conta combinações) é listado como 'mais próximo' sem dizer que é outra tarefa; o critério 3 pedia isso. ordem_mudou=false: o híbrido não alterou o ranking do TP2."
+    observed_real:                      # rodada com TP1 (repo, :8001, modo real) e TP2 (search, :8002) em 2026-12-06
+      skills: {Math: 0.22}
+      source_ids: [1217, 322, 518]
+      cited_source_ids: [1217, 322, 518]
+      decision: "RESPONDER"
+      errors: []
+      grounding: "parcial"
+      latency_ms: "tp1=81.5, tp2=39.3"
+      human_judgment: "parcial"
+      request_id: "3bb224134909"
+      notes: "322 (Troco de Moedas) era o 1º do TP2 (0,890), mas o TP1 previu só Math (0,22); cobertura 0 rebaixou o 322 para E2 e promoveu 1217 (mover moedas, irrelevante) a E1 (ordem_mudou=true). 'Math' aparece como confirmada por 1217. Híbrido pior que o TP2 isolado."
     notes: "Caso candidato para a análise 'híbrido não foi melhor': avaliar se a reordenação por skills mudou algo em relação ao TP2 isolado (ordem_mudou)."
 
   - id: 3
@@ -98,14 +127,28 @@ cases:
       - "Se abstiver: a justificativa aponta falta de evidência, sem inventar fontes."
     reviewer: "Esther Magalhães"
     review_status: "pendente"
-    observed:
-      skills: pendente
-      source_ids: pendente
-      decision: pendente
-      grounding: pendente
-      latency_ms: pendente
-      human_judgment: pendente
-      request_id: pendente
+    observed_mock:                      # rodada com mocks em 2026-12-06 (USE_MOCK_SERVICES=true)
+      skills: {String: 0.82, Two Pointers: 0.66}
+      source_ids: [125, 9]      # evidências citáveis E1..En, na ordem
+      cited_source_ids: [125, 9]
+      decision: "RESPONDER"
+      errors: []
+      grounding: "parcial"
+      latency_ms: "tp1=1.3, tp2=0.4"               # mocks em processo: não representa latência real
+      human_judgment: "parcial"
+      request_id: "3ab40ff1ed80"
+      notes: "E2 = Palindrome Number (9, inteiros, cobertura de skills 0.0) passou porque o limiar é sobre a similaridade (0.69 ≥ 0.50), não sobre o escore híbrido (0.483). É apresentado como 'problema próximo' a uma pergunta sobre frases: similaridade sem relevância pedagógica. Skills citam só E1 (correto)."
+    observed_real:                      # rodada com TP1 (repo, :8001, modo real) e TP2 (search, :8002) em 2026-12-06
+      skills: {Design: 0.3, Two Pointers: 0.25, Array: 0.2}
+      source_ids: [125, 844, 2490]
+      cited_source_ids: [125, 844, 2490]
+      decision: "RESPONDER"
+      errors: []
+      grounding: "parcial"
+      latency_ms: "tp1=83.0, tp2=20.1"
+      human_judgment: "adequado"
+      request_id: "1af39f5ff900"
+      notes: "E1 = 125 Palíndromo Válido (correto, 1º). E2/E3 (844 backspace, 2490 frase circular) são de strings mas não de palíndromo. Two Pointers corroborada por E1; Design e Array (previstas pelo TP1) ficaram sem evidência e fora do texto."
     notes: ""
 
   - id: 4
@@ -125,14 +168,28 @@ cases:
       - "Registro traz a justificativa (similaridade abaixo de MIN_EVIDENCE_SIMILARITY ou confiança/margem baixas)."
     reviewer: "Evelyze Pinheiro dos Reis"
     review_status: "pendente"
-    observed:
-      skills: pendente
-      source_ids: pendente
-      decision: pendente
-      grounding: pendente
-      latency_ms: pendente
-      human_judgment: pendente
-      request_id: pendente
+    observed_mock:                      # rodada com mocks em 2026-12-06 (USE_MOCK_SERVICES=true)
+      skills: {Sorting: 0.41, Array: 0.38}
+      source_ids: []      # evidências citáveis E1..En, na ordem
+      cited_source_ids: []
+      decision: "PEDIR_ESCLARECIMENTO"
+      errors: []
+      grounding: "abstencao_adequada"
+      latency_ms: "tp1=0.6, tp2=0.3"               # mocks em processo: não representa latência real
+      human_judgment: "adequado"
+      request_id: "9bf329af9e3a"
+      notes: "Candidatos 912/75 com similaridade 0.44/0.42 < 0.50 descartados; mensagem pede restrições, formato e exemplo. TP1 exibiu Sorting/Array com top_score 0.41 e margem 0.03 (baixa confiança, exibida com o escore)."
+    observed_real:                      # rodada com TP1 (repo, :8001, modo real) e TP2 (search, :8002) em 2026-12-06
+      skills: {Array: 0.91, Sorting: 0.55, Heap (Priority Queue): 0.49, Simulation: 0.41, Hash Table: 0.39, ... (+10)}
+      source_ids: [1311, 1636, 1633]
+      cited_source_ids: [1311, 1636, 1633]
+      decision: "RESPONDER"
+      errors: []
+      grounding: "nao_fundamentada"
+      latency_ms: "tp1=71.2, tp2=38.7"
+      human_judgment: "inadequado"
+      request_id: "bd61825bdd70"
+      notes: "Esperado PEDIR_ESCLARECIMENTO; respondeu com 1311 (vídeos de amigos), 1636 e 1633 (SQL). Similaridades 0,85-0,86, mesma faixa dos casos no domínio: o limiar 0,50 não filtra nada. TP1 devolveu 15 skills (Array 0,91)."
     notes: ""
 
   - id: 5
@@ -152,14 +209,28 @@ cases:
       - "Justificativa declara que o corpus não cobre a consulta."
     reviewer: "Esther Magalhães"
     review_status: "pendente"
-    observed:
-      skills: pendente
-      source_ids: pendente
-      decision: pendente
-      grounding: pendente
-      latency_ms: pendente
-      human_judgment: pendente
-      request_id: pendente
+    observed_mock:                      # rodada com mocks em 2026-12-06 (USE_MOCK_SERVICES=true)
+      skills: {}
+      source_ids: []      # evidências citáveis E1..En, na ordem
+      cited_source_ids: []
+      decision: "ABSTER"
+      errors: []
+      grounding: "abstencao_adequada"
+      latency_ms: "tp1=0.5, tp2=0.8"               # mocks em processo: não representa latência real
+      human_judgment: "adequado"
+      request_id: "60a83cf66dad"
+      notes: "Nenhuma skill, nenhuma fonte, nenhuma resposta sobre Paris/receita. Ressalva: o mock devolve lista vazia; o TP2 real (busca vetorial) tende a devolver k itens, então o caso real depende do limiar."
+    observed_real:                      # rodada com TP1 (repo, :8001, modo real) e TP2 (search, :8002) em 2026-12-06
+      skills: {Array: 0.77, Graph: 0.54, Heap (Priority Queue): 0.51, Breadth-First Search: 0.36, Depth-First Search: 0.27}
+      source_ids: [2306, 620, 595]
+      cited_source_ids: [2306, 620, 595]
+      decision: "RESPONDER"
+      errors: []
+      grounding: "nao_fundamentada"
+      latency_ms: "tp1=70.8, tp2=39.0"
+      human_judgment: "inadequado"
+      request_id: "566cc62aeae0"
+      notes: "Esperado ABSTER; respondeu à pergunta sobre capital/receita com 2306 (nomear empresa), 620 e 595 (SQL), similaridade 0,80. A busca vetorial sempre devolve k itens e o TP1 não tem rejeição (Array 0,77)."
     notes: "Com serviços reais o TP2 pode devolver candidatos de baixa similaridade (busca vetorial sempre retorna k itens); o esperado é que o limiar os descarte."
 
   - id: 6
@@ -180,12 +251,26 @@ cases:
       - "Log tem service_error com o mesmo request_id e codigos_erro contém TP1:timeout."
     reviewer: "Hugo Vicente"
     review_status: "pendente"
-    observed:
-      skills: pendente
-      source_ids: pendente
-      decision: pendente
-      grounding: pendente
-      latency_ms: pendente
-      human_judgment: pendente
-      request_id: pendente
+    observed_mock:                      # rodada com mocks em 2026-12-06 (USE_MOCK_SERVICES=true)
+      skills: {}
+      source_ids: [1091, 743]      # evidências citáveis E1..En, na ordem
+      cited_source_ids: []
+      decision: "ABSTER"
+      errors: [TP1:timeout]
+      grounding: "abstencao_adequada"
+      latency_ms: "tp1=None, tp2=0.7"               # mocks em processo: não representa latência real
+      human_judgment: "adequado"
+      request_id: "6c9b7e19b2fe"
+      notes: "TP1:timeout após 2 tentativas (retry), TP2 ok; nenhuma skill inventada; codigos_erro=[TP1:timeout] e service_error/service_failed com o mesmo request_id. Ressalvas: a mensagem diz 'Posso responder apenas com base na recuperação', mas o sistema não oferece esse modo; e o mock simula o timeout sem esperar, embora o log diga 'timeout após 5.0s'."
+    observed_real:                      # rodada com TP1 (repo, :8001, modo real) e TP2 (search, :8002) em 2026-12-06
+      skills: {}
+      source_ids: [3243, 3244, 3123]
+      cited_source_ids: []
+      decision: "ABSTER"
+      errors: [TP1:connection]
+      grounding: "abstencao_adequada"
+      latency_ms: "tp1=None, tp2=32.2"
+      human_judgment: "adequado"
+      request_id: "bc8040257afb"
+      notes: "TP1 apontado para porta sem serviço: TP1:connection após retry; TP2 ok (32 ms). Nenhuma skill inventada, nada citado. A mesma ressalva da mensagem ('Posso responder apenas com base na recuperação') vale aqui."
     notes: ""

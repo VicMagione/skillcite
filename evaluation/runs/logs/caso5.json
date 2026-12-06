@@ -1,0 +1,13 @@
+{
+  "request_id": "60a83cf66dad",
+  "decision": "ABSTER",
+  "justification": "Não encontrei nenhum exercício ou estratégia no corpus que corresponda a esta consulta. O assistente cobre exercícios, skills e estratégias de resolução presentes no acervo.",
+  "reasons": [
+    "sem_candidatos: recuperação não retornou itens"
+  ],
+  "skills": [],
+  "evidences": [],
+  "answer": "",
+  "errors": [],
+  "compare": {}
+}

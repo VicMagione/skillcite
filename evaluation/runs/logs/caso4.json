@@ -1,0 +1,16 @@
+{
+  "request_id": "9bf329af9e3a",
+  "decision": "PEDIR_ESCLARECIMENTO",
+  "justification": "Não encontrei evidência suficiente no corpus para recomendar uma estratégia. Informe as restrições, o formato de entrada e um exemplo do problema.",
+  "reasons": [
+    "sem_evidencia_suficiente: candidatos abaixo do limiar de similaridade"
+  ],
+  "skills": [
+    "Sorting",
+    "Array"
+  ],
+  "evidences": [],
+  "answer": "",
+  "errors": [],
+  "compare": {}
+}

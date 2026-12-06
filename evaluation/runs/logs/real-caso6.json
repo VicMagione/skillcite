@@ -1,0 +1,154 @@
+{
+  "request_id": "bc8040257afb",
+  "decision": "ABSTER",
+  "justification": "O classificador de skills está indisponível; a resposta ficaria sem a camada de skills previstas. Posso responder apenas com base na recuperação — reformule a consulta ou tente novamente.",
+  "reasons": [
+    "tp1_falhou: TP1"
+  ],
+  "skills": [],
+  "evidences": [
+    {
+      "id": "E1",
+      "source_id": "3243",
+      "title": "Menor Distância Após Consultas de Adição de Estradas I",
+      "trecho": "Você recebe um inteiro n e um array inteiro 2D queries. Existem n cidades numeradas de 0 a n - 1. Inicialmente, há uma estrada unidirecional da cidad...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8817,
+      "skill_coverage": 0.0,
+      "hybrid_score": 0.8817,
+      "tp2_rank": 1,
+      "skills": [
+        "Array",
+        "Breadth-First Search",
+        "Graph"
+      ]
+    },
+    {
+      "id": "E2",
+      "source_id": "3244",
+      "title": "Menor Distância Após Consultas de Adição de Estradas II",
+      "trecho": "Você recebe um inteiro n e um array 2D de inteiros queries. Existem n cidades numeradas de 0 a n - 1. Inicialmente, há uma estrada unidirecional da c...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8807,
+      "skill_coverage": 0.0,
+      "hybrid_score": 0.8807,
+      "tp2_rank": 2,
+      "skills": [
+        "Array",
+        "Graph",
+        "Greedy",
+        "Ordered Set"
+      ]
+    },
+    {
+      "id": "E3",
+      "source_id": "3123",
+      "title": "Encontrar Arestas em Caminhos Mais Curtos",
+      "trecho": "Você recebe um grafo não direcionado e ponderado de n nós numerados de 0 a n - 1. O grafo consiste em m arestas representadas por um array 2D edges, o...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8712,
+      "skill_coverage": 0.0,
+      "hybrid_score": 0.8712,
+      "tp2_rank": 3,
+      "skills": [
+        "Breadth-First Search",
+        "Depth-First Search",
+        "Graph",
+        "Heap (Priority Queue)",
+        "Shortest Path"
+      ]
+    }
+  ],
+  "answer": "",
+  "errors": [
+    "TP1:connection"
+  ],
+  "compare": {
+    "classificador_tp1": null,
+    "recuperacao_tp2": [
+      {
+        "source_id": "3243",
+        "title": "Menor Distância Após Consultas de Adição de Estradas I",
+        "similarity": 0.8817
+      },
+      {
+        "source_id": "3244",
+        "title": "Menor Distância Após Consultas de Adição de Estradas II",
+        "similarity": 0.8807
+      },
+      {
+        "source_id": "3123",
+        "title": "Encontrar Arestas em Caminhos Mais Curtos",
+        "similarity": 0.8712
+      },
+      {
+        "source_id": "1923",
+        "title": "Subpath Comum Mais Longo",
+        "similarity": 0.8707
+      },
+      {
+        "source_id": "1627",
+        "title": "Conectividade em Grafo com Limiar",
+        "similarity": 0.8704
+      }
+    ],
+    "hibrida_tp3": {
+      "evidencias": [
+        {
+          "id": "E1",
+          "source_id": "3243",
+          "title": "Menor Distância Após Consultas de Adição de Estradas I",
+          "trecho": "Você recebe um inteiro n e um array inteiro 2D queries. Existem n cidades numeradas de 0 a n - 1. Inicialmente, há uma estrada unidirecional da cidad...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8817,
+          "skill_coverage": 0.0,
+          "hybrid_score": 0.8817,
+          "tp2_rank": 1,
+          "skills": [
+            "Array",
+            "Breadth-First Search",
+            "Graph"
+          ]
+        },
+        {
+          "id": "E2",
+          "source_id": "3244",
+          "title": "Menor Distância Após Consultas de Adição de Estradas II",
+          "trecho": "Você recebe um inteiro n e um array 2D de inteiros queries. Existem n cidades numeradas de 0 a n - 1. Inicialmente, há uma estrada unidirecional da c...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8807,
+          "skill_coverage": 0.0,
+          "hybrid_score": 0.8807,
+          "tp2_rank": 2,
+          "skills": [
+            "Array",
+            "Graph",
+            "Greedy",
+            "Ordered Set"
+          ]
+        },
+        {
+          "id": "E3",
+          "source_id": "3123",
+          "title": "Encontrar Arestas em Caminhos Mais Curtos",
+          "trecho": "Você recebe um grafo não direcionado e ponderado de n nós numerados de 0 a n - 1. O grafo consiste em m arestas representadas por um array 2D edges, o...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8712,
+          "skill_coverage": 0.0,
+          "hybrid_score": 0.8712,
+          "tp2_rank": 3,
+          "skills": [
+            "Breadth-First Search",
+            "Depth-First Search",
+            "Graph",
+            "Heap (Priority Queue)",
+            "Shortest Path"
+          ]
+        }
+      ],
+      "skills_corroboradas": {},
+      "skills_sem_evidencia": []
+    },
+    "ordem_mudou": false
+  }
+}

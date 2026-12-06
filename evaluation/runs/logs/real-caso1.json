@@ -1,0 +1,169 @@
+{
+  "request_id": "957f473ea197",
+  "decision": "RESPONDER",
+  "justification": "Resposta fundamentada nas evidências recuperadas desta requisição.",
+  "reasons": [
+    "fundamentada: todas as afirmações citam evidências da requisição"
+  ],
+  "skills": [
+    "Array"
+  ],
+  "evidences": [
+    {
+      "id": "E1",
+      "source_id": "667",
+      "title": "Arranjo Bonito II",
+      "trecho": "Dados dois inteiros n e k, construa uma lista answer que contenha n inteiros positivos diferentes variando de 1 a n e obedeça ao seguinte requisito: ...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8848,
+      "skill_coverage": 1.0,
+      "hybrid_score": 0.9194,
+      "tp2_rank": 1,
+      "skills": [
+        "Array",
+        "Math"
+      ]
+    },
+    {
+      "id": "E2",
+      "source_id": "632",
+      "title": "Menor Intervalo que Cobre Elementos de K Listas",
+      "trecho": "Você tem k listas de inteiros ordenados em ordem não decrescente . Encontre o menor intervalo que inclua pelo menos um número de cada uma das k listas...",
+      "trecho_origem": "snippet",
+      "similarity": 0.8829,
+      "skill_coverage": 1.0,
+      "hybrid_score": 0.918,
+      "tp2_rank": 2,
+      "skills": [
+        "Array",
+        "Greedy",
+        "Hash Table",
+        "Heap (Priority Queue)",
+        "Sliding Window",
+        "Sorting"
+      ]
+    },
+    {
+      "id": "E3",
+      "source_id": "3179",
+      "title": "Encontrar o N-ésimo Valor Após K Segundos",
+      "trecho": "São dados dois inteiros n e k. Inicialmente, você começa com um array a de n inteiros em que a[i] = 1 para todo 0 <= i <= n - 1. Após cada segundo, v...",
+      "trecho_origem": "snippet",
+      "similarity": 0.882,
+      "skill_coverage": 1.0,
+      "hybrid_score": 0.9174,
+      "tp2_rank": 3,
+      "skills": [
+        "Array",
+        "Combinatorics",
+        "Math",
+        "Prefix Sum",
+        "Simulation"
+      ]
+    }
+  ],
+  "answer": "Problemas do acervo mais próximos da sua consulta:\n- Arranjo Bonito II (exercício 667): “Dados dois inteiros n e k, construa uma lista answer que contenha n inteiros positivos diferentes variando de 1 a n e obedeça ao seguinte requisito: ...” [E1]\n- Menor Intervalo que Cobre Elementos de K Listas (exercício 632): “Você tem k listas de inteiros ordenados em ordem não decrescente . Encontre o menor intervalo que inclua pelo menos um número de cada uma das k listas...” [E2]\n- Encontrar o N-ésimo Valor Após K Segundos (exercício 3179): “São dados dois inteiros n e k. Inicialmente, você começa com um array a de n inteiros em que a[i] = 1 para todo 0 <= i <= n - 1. Após cada segundo, v...” [E3]\nSkills previstas pelo classificador e confirmadas nas evidências:\n- Array [E1][E2][E3]",
+  "errors": [],
+  "compare": {
+    "classificador_tp1": {
+      "skills": [
+        "Array"
+      ],
+      "scores": {
+        "Array": 0.3231
+      }
+    },
+    "recuperacao_tp2": [
+      {
+        "source_id": "667",
+        "title": "Arranjo Bonito II",
+        "similarity": 0.8848
+      },
+      {
+        "source_id": "632",
+        "title": "Menor Intervalo que Cobre Elementos de K Listas",
+        "similarity": 0.8829
+      },
+      {
+        "source_id": "3179",
+        "title": "Encontrar o N-ésimo Valor Após K Segundos",
+        "similarity": 0.882
+      },
+      {
+        "source_id": "61",
+        "title": "Rotacionar Lista",
+        "similarity": 0.877
+      },
+      {
+        "source_id": "1492",
+        "title": "O k-ésimo Fator de n",
+        "similarity": 0.8766
+      }
+    ],
+    "hibrida_tp3": {
+      "evidencias": [
+        {
+          "id": "E1",
+          "source_id": "667",
+          "title": "Arranjo Bonito II",
+          "trecho": "Dados dois inteiros n e k, construa uma lista answer que contenha n inteiros positivos diferentes variando de 1 a n e obedeça ao seguinte requisito: ...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8848,
+          "skill_coverage": 1.0,
+          "hybrid_score": 0.9194,
+          "tp2_rank": 1,
+          "skills": [
+            "Array",
+            "Math"
+          ]
+        },
+        {
+          "id": "E2",
+          "source_id": "632",
+          "title": "Menor Intervalo que Cobre Elementos de K Listas",
+          "trecho": "Você tem k listas de inteiros ordenados em ordem não decrescente . Encontre o menor intervalo que inclua pelo menos um número de cada uma das k listas...",
+          "trecho_origem": "snippet",
+          "similarity": 0.8829,
+          "skill_coverage": 1.0,
+          "hybrid_score": 0.918,
+          "tp2_rank": 2,
+          "skills": [
+            "Array",
+            "Greedy",
+            "Hash Table",
+            "Heap (Priority Queue)",
+            "Sliding Window",
+            "Sorting"
+          ]
+        },
+        {
+          "id": "E3",
+          "source_id": "3179",
+          "title": "Encontrar o N-ésimo Valor Após K Segundos",
+          "trecho": "São dados dois inteiros n e k. Inicialmente, você começa com um array a de n inteiros em que a[i] = 1 para todo 0 <= i <= n - 1. Após cada segundo, v...",
+          "trecho_origem": "snippet",
+          "similarity": 0.882,
+          "skill_coverage": 1.0,
+          "hybrid_score": 0.9174,
+          "tp2_rank": 3,
+          "skills": [
+            "Array",
+            "Combinatorics",
+            "Math",
+            "Prefix Sum",
+            "Simulation"
+          ]
+        }
+      ],
+      "skills_corroboradas": {
+        "Array": [
+          "E1",
+          "E2",
+          "E3"
+        ]
+      },
+      "skills_sem_evidencia": []
+    },
+    "ordem_mudou": false
+  }
+}

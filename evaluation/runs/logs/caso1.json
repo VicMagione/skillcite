@@ -1,0 +1,159 @@
+{
+  "request_id": "782c71ecdc96",
+  "decision": "RESPONDER",
+  "justification": "Resposta fundamentada nas evidências recuperadas desta requisição.",
+  "reasons": [
+    "fundamentada: todas as afirmações citam evidências da requisição"
+  ],
+  "skills": [
+    "Array",
+    "Two Pointers",
+    "Binary Search"
+  ],
+  "evidences": [
+    {
+      "id": "E1",
+      "source_id": "167",
+      "title": "Two Sum II - Input Array Is Sorted",
+      "trecho": "Two Sum II - Input Array Is Sorted",
+      "trecho_origem": "title",
+      "similarity": 0.93,
+      "skill_coverage": 1.0,
+      "hybrid_score": 0.951,
+      "tp2_rank": 1,
+      "skills": [
+        "Array",
+        "Two Pointers",
+        "Binary Search"
+      ]
+    },
+    {
+      "id": "E2",
+      "source_id": "1",
+      "title": "Two Sum",
+      "trecho": "Two Sum",
+      "trecho_origem": "title",
+      "similarity": 0.89,
+      "skill_coverage": 0.3333,
+      "hybrid_score": 0.723,
+      "tp2_rank": 2,
+      "skills": [
+        "Array",
+        "Hash Table"
+      ]
+    },
+    {
+      "id": "E3",
+      "source_id": "653",
+      "title": "Two Sum IV - Input is a BST",
+      "trecho": "Two Sum IV - Input is a BST",
+      "trecho_origem": "title",
+      "similarity": 0.74,
+      "skill_coverage": 0.3333,
+      "hybrid_score": 0.618,
+      "tp2_rank": 3,
+      "skills": [
+        "Tree",
+        "Two Pointers"
+      ]
+    }
+  ],
+  "answer": "Problemas do acervo mais próximos da sua consulta:\n- Two Sum II - Input Array Is Sorted (exercício 167): “Two Sum II - Input Array Is Sorted” [E1]\n- Two Sum (exercício 1): “Two Sum” [E2]\n- Two Sum IV - Input is a BST (exercício 653): “Two Sum IV - Input is a BST” [E3]\nSkills previstas pelo classificador e confirmadas nas evidências:\n- Array [E1][E2]\n- Two Pointers [E1][E3]\n- Binary Search [E1]",
+  "errors": [],
+  "compare": {
+    "classificador_tp1": {
+      "skills": [
+        "Array",
+        "Two Pointers",
+        "Binary Search"
+      ],
+      "scores": {
+        "Array": 0.94,
+        "Two Pointers": 0.86,
+        "Binary Search": 0.71
+      }
+    },
+    "recuperacao_tp2": [
+      {
+        "source_id": "167",
+        "title": "Two Sum II - Input Array Is Sorted",
+        "similarity": 0.93
+      },
+      {
+        "source_id": "1",
+        "title": "Two Sum",
+        "similarity": 0.89
+      },
+      {
+        "source_id": "653",
+        "title": "Two Sum IV - Input is a BST",
+        "similarity": 0.74
+      }
+    ],
+    "hibrida_tp3": {
+      "evidencias": [
+        {
+          "id": "E1",
+          "source_id": "167",
+          "title": "Two Sum II - Input Array Is Sorted",
+          "trecho": "Two Sum II - Input Array Is Sorted",
+          "trecho_origem": "title",
+          "similarity": 0.93,
+          "skill_coverage": 1.0,
+          "hybrid_score": 0.951,
+          "tp2_rank": 1,
+          "skills": [
+            "Array",
+            "Two Pointers",
+            "Binary Search"
+          ]
+        },
+        {
+          "id": "E2",
+          "source_id": "1",
+          "title": "Two Sum",
+          "trecho": "Two Sum",
+          "trecho_origem": "title",
+          "similarity": 0.89,
+          "skill_coverage": 0.3333,
+          "hybrid_score": 0.723,
+          "tp2_rank": 2,
+          "skills": [
+            "Array",
+            "Hash Table"
+          ]
+        },
+        {
+          "id": "E3",
+          "source_id": "653",
+          "title": "Two Sum IV - Input is a BST",
+          "trecho": "Two Sum IV - Input is a BST",
+          "trecho_origem": "title",
+          "similarity": 0.74,
+          "skill_coverage": 0.3333,
+          "hybrid_score": 0.618,
+          "tp2_rank": 3,
+          "skills": [
+            "Tree",
+            "Two Pointers"
+          ]
+        }
+      ],
+      "skills_corroboradas": {
+        "Array": [
+          "E1",
+          "E2"
+        ],
+        "Two Pointers": [
+          "E1",
+          "E3"
+        ],
+        "Binary Search": [
+          "E1"
+        ]
+      },
+      "skills_sem_evidencia": []
+    },
+    "ordem_mudou": false
+  }
+}

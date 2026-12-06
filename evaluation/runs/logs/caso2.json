@@ -1,0 +1,112 @@
+{
+  "request_id": "47301bf34eda",
+  "decision": "RESPONDER",
+  "justification": "Resposta fundamentada nas evidências recuperadas desta requisição.",
+  "reasons": [
+    "fundamentada: todas as afirmações citam evidências da requisição"
+  ],
+  "skills": [
+    "Dynamic Programming",
+    "Greedy"
+  ],
+  "evidences": [
+    {
+      "id": "E1",
+      "source_id": "322",
+      "title": "Coin Change",
+      "trecho": "Coin Change",
+      "trecho_origem": "title",
+      "similarity": 0.95,
+      "skill_coverage": 0.5,
+      "hybrid_score": 0.815,
+      "tp2_rank": 1,
+      "skills": [
+        "Dynamic Programming",
+        "Breadth-First Search"
+      ]
+    },
+    {
+      "id": "E2",
+      "source_id": "518",
+      "title": "Coin Change II",
+      "trecho": "Coin Change II",
+      "trecho_origem": "title",
+      "similarity": 0.81,
+      "skill_coverage": 0.5,
+      "hybrid_score": 0.717,
+      "tp2_rank": 2,
+      "skills": [
+        "Dynamic Programming"
+      ]
+    }
+  ],
+  "answer": "Problemas do acervo mais próximos da sua consulta:\n- Coin Change (exercício 322): “Coin Change” [E1]\n- Coin Change II (exercício 518): “Coin Change II” [E2]\nSkills previstas pelo classificador e confirmadas nas evidências:\n- Dynamic Programming [E1][E2]",
+  "errors": [],
+  "compare": {
+    "classificador_tp1": {
+      "skills": [
+        "Dynamic Programming",
+        "Greedy"
+      ],
+      "scores": {
+        "Dynamic Programming": 0.91,
+        "Greedy": 0.64
+      }
+    },
+    "recuperacao_tp2": [
+      {
+        "source_id": "322",
+        "title": "Coin Change",
+        "similarity": 0.95
+      },
+      {
+        "source_id": "518",
+        "title": "Coin Change II",
+        "similarity": 0.81
+      }
+    ],
+    "hibrida_tp3": {
+      "evidencias": [
+        {
+          "id": "E1",
+          "source_id": "322",
+          "title": "Coin Change",
+          "trecho": "Coin Change",
+          "trecho_origem": "title",
+          "similarity": 0.95,
+          "skill_coverage": 0.5,
+          "hybrid_score": 0.815,
+          "tp2_rank": 1,
+          "skills": [
+            "Dynamic Programming",
+            "Breadth-First Search"
+          ]
+        },
+        {
+          "id": "E2",
+          "source_id": "518",
+          "title": "Coin Change II",
+          "trecho": "Coin Change II",
+          "trecho_origem": "title",
+          "similarity": 0.81,
+          "skill_coverage": 0.5,
+          "hybrid_score": 0.717,
+          "tp2_rank": 2,
+          "skills": [
+            "Dynamic Programming"
+          ]
+        }
+      ],
+      "skills_corroboradas": {
+        "Dynamic Programming": [
+          "E1",
+          "E2"
+        ]
+      },
+      "skills_sem_evidencia": [
+        "Greedy"
+      ]
+    },
+    "ordem_mudou": false
+  }
+}

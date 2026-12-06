@@ -1,0 +1,112 @@
+{
+  "request_id": "3ab40ff1ed80",
+  "decision": "RESPONDER",
+  "justification": "Resposta fundamentada nas evidências recuperadas desta requisição.",
+  "reasons": [
+    "fundamentada: todas as afirmações citam evidências da requisição"
+  ],
+  "skills": [
+    "String",
+    "Two Pointers"
+  ],
+  "evidences": [
+    {
+      "id": "E1",
+      "source_id": "125",
+      "title": "Valid Palindrome",
+      "trecho": "Valid Palindrome",
+      "trecho_origem": "title",
+      "similarity": 0.78,
+      "skill_coverage": 1.0,
+      "hybrid_score": 0.846,
+      "tp2_rank": 1,
+      "skills": [
+        "Two Pointers",
+        "String"
+      ]
+    },
+    {
+      "id": "E2",
+      "source_id": "9",
+      "title": "Palindrome Number",
+      "trecho": "Palindrome Number",
+      "trecho_origem": "title",
+      "similarity": 0.69,
+      "skill_coverage": 0.0,
+      "hybrid_score": 0.483,
+      "tp2_rank": 2,
+      "skills": [
+        "Math"
+      ]
+    }
+  ],
+  "answer": "Problemas do acervo mais próximos da sua consulta:\n- Valid Palindrome (exercício 125): “Valid Palindrome” [E1]\n- Palindrome Number (exercício 9): “Palindrome Number” [E2]\nSkills previstas pelo classificador e confirmadas nas evidências:\n- String [E1]\n- Two Pointers [E1]",
+  "errors": [],
+  "compare": {
+    "classificador_tp1": {
+      "skills": [
+        "String",
+        "Two Pointers"
+      ],
+      "scores": {
+        "String": 0.82,
+        "Two Pointers": 0.66
+      }
+    },
+    "recuperacao_tp2": [
+      {
+        "source_id": "125",
+        "title": "Valid Palindrome",
+        "similarity": 0.78
+      },
+      {
+        "source_id": "9",
+        "title": "Palindrome Number",
+        "similarity": 0.69
+      }
+    ],
+    "hibrida_tp3": {
+      "evidencias": [
+        {
+          "id": "E1",
+          "source_id": "125",
+          "title": "Valid Palindrome",
+          "trecho": "Valid Palindrome",
+          "trecho_origem": "title",
+          "similarity": 0.78,
+          "skill_coverage": 1.0,
+          "hybrid_score": 0.846,
+          "tp2_rank": 1,
+          "skills": [
+            "Two Pointers",
+            "String"
+          ]
+        },
+        {
+          "id": "E2",
+          "source_id": "9",
+          "title": "Palindrome Number",
+          "trecho": "Palindrome Number",
+          "trecho_origem": "title",
+          "similarity": 0.69,
+          "skill_coverage": 0.0,
+          "hybrid_score": 0.483,
+          "tp2_rank": 2,
+          "skills": [
+            "Math"
+          ]
+        }
+      ],
+      "skills_corroboradas": {
+        "String": [
+          "E1"
+        ],
+        "Two Pointers": [
+          "E1"
+        ]
+      },
+      "skills_sem_evidencia": []
+    },
+    "ordem_mudou": false
+  }
+}
