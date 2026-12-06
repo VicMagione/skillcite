@@ -1,0 +1,25 @@
+<section id="tp2-faixas" data-transition="fade">
+<div class="head">
+<p class="eyebrow">TP2 · EMBEDDINGS E RECUPERAÇÃO</p>
+<h2>Nas skills frequentes os métodos empatam; nas raras, não</h2>
+</div>
+<div class="row" style="gap:64px">
+<div class="pts" style="width:560px">
+<div class="pt"><p class="k">PROTOCOLO REFEITO</p><p>Divisão antes de indexar: semente fixa, quase-duplicatas juntas</p></div>
+<div class="pt"><p class="k">ÍNDICE</p><p>Só os 1.939 exercícios de treino; validação e teste entram apenas como consulta</p></div>
+<div class="pt"><p class="k">CLASSIFICADOR</p><p>TP1 retreinado na divisão nova, para não vazar o teste</p></div>
+</div>
+<div style="flex:1">
+<table class="tbl">
+<tr><th style="width:31%">F1 micro no teste</th><th style="width:23%">Supervis.</th><th style="width:24%">Recuperação</th><th style="width:22%">Híbrido</th></tr>
+<tr><td>Frequentes (≥ 100)</td><td>0,600</td><td>0,611</td><td>0,615</td></tr>
+<tr><td>Médias (20–99)</td><td>0,310</td><td>0,400</td><td>0,420</td></tr>
+<tr><td>Raras (≤ 19)</td><td>0,000</td><td class="hl">0,217 (maior)</td><td>0,140</td></tr>
+<tr><td>Geral</td><td>0,548</td><td>0,570</td><td>0,580</td></tr>
+</table>
+<p class="src">Nas raras, o supervisionado zera porque elas não estão entre as suas 25 skills.</p>
+</div>
+</div>
+<div class="footer"><p>Fonte: docs/artigo.md do TP2 · 414 consultas de teste fora do índice · experimento final-001</p><p>4</p></div>
+<aside>Hugo (~1 min): primeiro corrigimos o protocolo — divisão antes de indexar, semente fixa, quase-duplicatas agrupadas; índice ChromaDB só com o treino, com teste automatizado anti-vazamento; TP1 retreinado nessa divisão porque o artefato original tinha visto boa parte do teste e o TF-IDF fora ajustado no corpus inteiro. Modelo multilingual-e5-small [confirmar o motivo da escolha]. Resultado: empate nas frequentes; nas raras, supervisionado 0 e recuperação 0,22.</aside>
+</section>

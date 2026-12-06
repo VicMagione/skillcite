@@ -1,0 +1,20 @@
+<section id="tp1-modelo" data-transition="fade">
+<div class="head">
+<p class="eyebrow">TP1 · COMO CHEGAMOS AO MODELO</p>
+<h2>Calibrar o limiar trocou precisão por skills raras</h2>
+</div>
+<table class="tbl">
+<tr><th style="width:28%">Teste do TP1 (283 enunciados)</th><th style="width:26%">Baseline TF-IDF + regressão logística</th><th style="width:20%">Rede, limiar 0,5</th><th style="width:26%">Rede, limiar 0,20 (calibrado)</th></tr>
+<tr><td>F1 macro</td><td>0,233</td><td>0,352</td><td class="hl">0,468 (maior)</td></tr>
+<tr><td>F1 micro</td><td>0,507</td><td class="hl">0,585 (maior)</td><td>0,571</td></tr>
+<tr><td>Revocação macro</td><td>0,192</td><td>0,319</td><td class="hl">0,554 (maior)</td></tr>
+<tr><td>Skills com F1 = 0</td><td>14 de 25</td><td>não registrado</td><td>1 de 25 (Enumeration)</td></tr>
+</table>
+<div class="row" style="margin-top:40px">
+<div class="note"><p><span class="k">Comparação controlada:</span> só o limiar muda entre as duas colunas da rede. Do baseline para a rede mudaram várias coisas ao mesmo tempo.</p></div>
+<div class="note"><p><span class="k">Generalização:</span> limiar escolhido por F1 macro na validação; parada antecipada pela perda na validação (época 21); teste lido só no fim.</p></div>
+</div>
+<div class="footer"><p>Fonte: artifacts/avaliacao_final.json e neural_metrics.json do TP1</p><p>2</p></div>
+<aside>Evelyze (~50 s): dados — enunciados do LeetCode em português, várias skills por exercício; 25 skills mais frequentes; TF-IDF de uni e bigramas; divisão estratificada iterativa 2.264/283/283. Problema central: desbalanceamento.
+Hugo (~1 min 30 s): baseline linear com F1 micro 0,51 mas macro 0,23 — F1 zero em 14 das 25 skills. Mudanças: rede densa com pesos por classe; limiar calibrado na validação (0,20). F1 macro foi a 0,47; o micro caiu de 0,585 para 0,571: trocamos precisão por revocação de propósito. Parada antecipada na época 21. Erro que ficou: skills de técnica, como Greedy e Heap, com F1 baixo.</aside>
+</section>

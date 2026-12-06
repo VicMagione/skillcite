@@ -1,0 +1,21 @@
+<section id="tp2-exemplo" data-transition="fade">
+<div class="head">
+<p class="eyebrow">TP2 · DUAS CONSULTAS DO TESTE</p>
+<h2>Cada abordagem acerta onde a outra falha</h2>
+</div>
+<div class="cards">
+<div class="card">
+<h3>#1045 · Clientes que Compraram Todos os Produtos (SQL)</h3>
+<div class="pt"><p class="k">SUPERVISIONADO</p><p>Nenhuma skill: Database não está entre as 25 do TP1</p></div>
+<div class="pt"><p class="k">RECUPERAÇÃO · ACERTA</p><p>Cinco vizinhos de SQL → Database; acertou as 13 consultas de SQL do teste</p></div>
+</div>
+<div class="card">
+<h3>#1487 · Tornando Nomes de Arquivos Únicos</h3>
+<div class="pt"><p class="k">SUPERVISIONADO · ACERTA</p><p>String, Array e Hash Table, o conjunto exato, por “nomes” e “únicos”</p></div>
+<div class="pt"><p class="k">RECUPERAÇÃO</p><p>Vizinhos só com vocabulário genérico; String e Hash Table abaixo do limiar</p></div>
+</div>
+</div>
+<div class="strip"><p><b>Híbrido:</b> maior F1 geral (0,580 contra 0,570), mas só +0,01, numa divisão, sem intervalo de confiança; nas raras, abaixo da recuperação.</p></div>
+<div class="footer"><p>Fonte: evaluation/report/discordancia.md do TP2 (casos 1 e 3)</p><p>5</p></div>
+<aside>Esther (~1 min): no problema de SQL, o supervisionado não diz nada porque Database não está entre as 25 skills; a recuperação traz cinco exercícios de SQL e acerta — isso aconteceu nas 13 consultas de SQL do teste. No de nomes de arquivos é o contrário: o supervisionado acerta pelas palavras, e a recuperação traz vizinhos que só compartilham vocabulário genérico. O híbrido, que eu montei, combina os escores com peso ajustado na validação: maior F1, mas só 0,01 acima da recuperação, e abaixo dela nas raras. Ajuda quando os erros são complementares, atrapalha quando são correlacionados. Nenhum método foi superior em tudo.</aside>
+</section>

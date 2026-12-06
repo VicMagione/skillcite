@@ -1,0 +1,18 @@
+<section id="tp3-integracao" data-transition="fade">
+<div class="head">
+<p class="eyebrow">TP3 · INTEGRAÇÃO</p>
+<h2>Dois serviços, só por HTTP, e uma decisão que pode ser não responder</h2>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start">
+<img src="/_blob/ff2f0474687518ef142bf1c7df1050d9" alt="Arquitetura: a CLI chama o TP1 (POST /predict) e o TP2 (GET /search); as evidências passam por ordenação híbrida, verificação de citações e política de decisão" style="width:1000px; height:510px; object-fit:contain; background:#FBFAF7; border-radius:12px">
+<div class="pts" style="flex:1">
+<div class="pt"><p class="k">DIFICULDADE</p><p>O TP1 não subia em modo real: o mesmo arquivo de limiares do laudo</p></div>
+<div class="pt"><p class="k">RESPOSTA SEM LLM</p><p>Montada por template: cada citação [E#] é verificável por programa</p></div>
+<div class="term"><p class="lbl">Demo ao vivo · serviços reais</p><p>python -m app "Como descobrir se uma frase lida de trás para frente continua com as mesmas letras?"</p></div>
+</div>
+</div>
+<div class="footer"><p>Figura 1 do artigo · captura de reserva em apresentacao/contingencia/</p><p>6</p></div>
+<aside>Esther (~30 s): integramos só por HTTP; os clientes transformam qualquer problema em erro tipado (timeout, indisponível, rejeição, fora do contrato). Primeira dificuldade: o TP1 não subia em modo real pelo mesmo arquivo de limiares do laudo; contornamos extraindo o pacote, mas no repositório do TP1 continua pendente.
+Evelyze (~50 s, DEMO — dizer "serviços reais, rodando localmente"): consulta sem jargão; TP1 prevê Two Pointers; TP2 traz Palíndromo Válido em primeiro. Marcadores E1–E3 valem só nesta requisição; o verificador rejeita marcador inexistente ou afirmação sem citação. Resposta por template, sem LLM: citação verificável e a consulta não sai da máquina. Só aparece Two Pointers porque é a única skill prevista que alguma evidência confirma.
+Se a demo travar: mostrar apresentacao/contingencia/demo1-caso3-real.txt e dizer que é saída registrada.</aside>
+</section>

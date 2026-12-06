@@ -1,0 +1,30 @@
+<section id="tp3-casos" data-transition="fade">
+<div class="head">
+<p class="eyebrow">TP3 · SEIS CASOS, DUAS RODADAS</p>
+<h2>Mocks: seis decisões certas. Serviços reais: quatro</h2>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start">
+<div style="flex:1">
+<table class="tbl-sm">
+<tr><th style="width:6%">#</th><th style="width:34%">Caso</th><th style="width:18%">Esperado</th><th style="width:18%">Mocks</th><th style="width:24%">Serviços reais</th></tr>
+<tr><td>1</td><td>no domínio, direto</td><td>RESP</td><td>RESP</td><td>RESP</td></tr>
+<tr><td>2</td><td>estratégias diferentes</td><td>RESP</td><td>RESP</td><td>RESP</td></tr>
+<tr><td>3</td><td>paráfrase sem jargão</td><td>RESP</td><td>RESP</td><td>RESP</td></tr>
+<tr><td>4</td><td>ambíguo</td><td>ESCL</td><td>ESCL</td><td class="hl">RESP · errou</td></tr>
+<tr><td>5</td><td>fora do domínio</td><td>ABST</td><td>ABST</td><td class="hl">RESP · errou</td></tr>
+<tr><td>6</td><td>TP1 fora do ar</td><td>ABST</td><td>ABST</td><td>ABST</td></tr>
+</table>
+<p class="src">RESP = responder · ESCL = pedir esclarecimento · ABST = abster</p>
+</div>
+<div class="term" style="width:560px">
+<p class="lbl">Saída registrada · caso 6, TP1 fora do ar</p>
+<p><span class="dim">skills    :</span> &lt;indisponível&gt;</p>
+<p><span class="dim">evidências:</span> 3</p>
+<p>[ABSTER] O classificador de skills está indisponível; a resposta ficaria sem a camada de skills previstas.</p>
+<p><span class="dim">decisão   :</span> ABSTER</p>
+</div>
+</div>
+<div class="strip"><p><b>Por quê:</b> as similaridades reais ficaram todas entre 0,80 e 0,89, então o limiar de 0,50, calibrado nos mocks, não filtra nada. E todos os marcadores eram válidos: citação válida não é resposta fundamentada.</p></div>
+<div class="footer"><p>Fonte: evaluation/six-cases.yaml e evaluation/RESULTADOS.md</p><p>7</p></div>
+<aside>Hugo (~40 s): quando o TP1 cai, o sistema não inventa skills — mostra "indisponível" e se abstém, explicando o motivo (apontar a captura). O resultado que mais ensinou: fixamos seis casos antes de rodar. Com mocks, seis decisões certas; com os serviços reais, quatro. "Quero ordenar os dados" e "capital da França e receita de bolo" foram respondidos, com tabelas SQL como evidência. Similaridades reais entre 0,80 e 0,89: o limiar de 0,50, calibrado com escores fictícios dos mocks, não filtra nada. E os marcadores eram todos válidos: citação válida não é resposta fundamentada.</aside>
+</section>

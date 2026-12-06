@@ -78,8 +78,8 @@ def _as_choice(env: Mapping[str, str], key: str, default: str, options: tuple[st
 
 @dataclass(frozen=True)
 class Settings:
-    tp1_url: str = "http://localhost:8001"
-    tp2_url: str = "http://localhost:8002"
+    tp1_url: str = "http://127.0.0.1:8001"
+    tp2_url: str = "http://127.0.0.1:8002"
     tp1_mode: str = "standalone"
     tp2_mode: str = "generic"
     tp1_path: Optional[str] = None  # None = padrão do modo (ver DEFAULT_PATHS)

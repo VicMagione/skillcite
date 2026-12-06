@@ -5,8 +5,8 @@ from app.config import Settings, load_dotenv
 
 def test_defaults_match_readme():
     s = Settings.from_env({})
-    assert s.tp1_url == "http://localhost:8001" and s.tp1_path == "/predict"
-    assert s.tp2_url == "http://localhost:8002" and s.tp2_path == "/skills/recommend"
+    assert s.tp1_url == "http://127.0.0.1:8001" and s.tp1_path == "/predict"
+    assert s.tp2_url == "http://127.0.0.1:8002" and s.tp2_path == "/skills/recommend"
     assert s.timeout_seconds == 5.0 and s.use_mock_services is False
     assert s.min_confidence_threshold == 0.60 and s.min_margin_threshold == 0.15
 

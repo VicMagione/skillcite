@@ -1,0 +1,27 @@
+<section id="fechamento">
+<div class="head">
+<p class="eyebrow">FECHAMENTO</p>
+<h2>O que aprendemos, e quem fez o quê</h2>
+</div>
+<div class="row" style="gap:64px; align-items:flex-start">
+<div class="pts" style="width:780px">
+<div class="pt"><p class="k">O QUE MUDOU NO NOSSO ENTENDIMENTO</p><p>Métrica de rótulo não mede a resposta; só se avalia com os componentes reais</p></div>
+<div class="pt"><p class="k">O QUE FARÍAMOS DIFERENTE</p><p>Calibrar com os serviços reais desde o início; TF-IDF ajustado só no treino</p></div>
+<div class="pt"><p class="k">O QUE IMPEDE O USO REAL</p><p>Perguntas ambíguas e fora do domínio recebem resposta com evidência irrelevante</p></div>
+<div class="pt"><p class="k">PRÓXIMO EXPERIMENTO</p><p>Dezenas de consultas novas para calibrar um verificador de relevância</p></div>
+</div>
+<div style="flex:1">
+<table class="tbl-sm">
+<tr><th style="width:22%">Integrante</th><th style="width:24%">TP1</th><th style="width:27%">TP2</th><th style="width:27%">TP3</th></tr>
+<tr><td>Evelyze</td><td>Dados e NLP</td><td>Dados e protocolo</td><td>Evidências e citações</td></tr>
+<tr><td>Hugo</td><td>Modelagem e avaliação</td><td>Índice e busca</td><td>CLI e abstenção</td></tr>
+<tr><td>Esther</td><td>DevOps e testes</td><td>TP1 e híbrido</td><td>Contratos e mocks</td></tr>
+<tr><td>Victor</td><td>API e contratos</td><td>Qualidade e experimento</td><td>Avaliação e artigo</td></tr>
+</table>
+<p class="src">Cada um diz, em uma frase, o que fez e como isso entrou no resultado.</p>
+</div>
+</div>
+<div class="footer"><p>Papéis: laudo do TP1 e READMEs do TP2 e do TP3</p><p>8</p></div>
+<aside>Victor (~1 min): métrica de rótulo não mede a qualidade da resposta, e um sistema só está avaliado quando roda com os componentes reais. No TP1 confiamos no número sem olhar o protocolo; no TP3 confiamos nos mocks sem olhar os escores reais — o mesmo erro em outra escala. De novo: API do TP1 testada em modo real, TF-IDF só no treino, limiares calibrados com os serviços reais. Impede o uso real: responde a perguntas ambíguas e fora do domínio. Testamos limiar 0,865: corrigiria os dois casos, mas com folga de 0,002, nos próprios casos — não mudamos. Próximo experimento: dezenas de consultas no domínio, ambíguas e fora dele, escritas por quem não conhece o corpus, para calibrar um verificador de relevância; hoje nem a similaridade nem a confiança do TP1 (mais alta justamente fora do domínio) separam esses casos.
+Papéis (~1 min): cada um ~15 s, dizendo o que fez e como entrou no resultado coletivo.</aside>
+</section>

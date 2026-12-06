@@ -2,6 +2,8 @@
 
 Segue a orientação do professor: cerca de 10 minutos, contando a **trajetória** do grupo (o que tentamos, o que deu errado, o que mudamos e como o entendimento mudou), com 6 a 8 slides e todos falando. Não é para explicar teoria nem ler slides.
 
+**Slides:** https://claude.ai/artifact/5PaRFfK1RNTcicX5vL69sQ (8 slides, com as falas resumidas nas notas do apresentador; exporta para PowerPoint ou PDF).
+
 **Mensagem central:** começamos achando que bastava medir bem um modelo; o laudo do TP1 mostrou que o protocolo importava mais que a métrica; no TP2 refizemos o protocolo e vimos que nenhum método domina; no TP3, os *mocks* passaram em tudo e os serviços reais mostraram que a política de abstenção não funciona com escores reais.
 
 | Tempo | Parte | Slide | Quem fala |
