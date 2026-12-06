@@ -10,6 +10,7 @@ from app.clients import build_clients
 from app.config import get_settings
 from app.errors import ServiceError
 from app.logging_utils import request_context
+from app.cli import main
 
 
 def main(argv: list[str]) -> int:
@@ -38,4 +39,4 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
+    raise SystemExit(main()) # Remocao dos parâmetros
