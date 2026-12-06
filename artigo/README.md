@@ -4,16 +4,17 @@
 |---|---|
 | `artigo.tex` | texto do artigo (modelo SBC, 12pt) |
 | `referencias.bib` | referências citadas (estilo `sbc.bst`) |
+| `sbc-template.sty`, `sbc.bst` | modelo oficial da SBC (estilo do documento e das referências) |
 | `figuras/arquitetura.png` | Figura 1, arquitetura e fluxo de dados |
 | `figuras/gerar_arquitetura.py` | gera a Figura 1 (`python artigo/figuras/gerar_arquitetura.py artigo/figuras/arquitetura.png`) |
 
 ## Compilar
 
-O artigo usa os arquivos do modelo oficial da SBC (`sbc-template.sty` e `sbc.bst`), que não estão versionados aqui.
+O artigo usa os arquivos do modelo oficial da SBC (`sbc-template.sty` e `sbc.bst`), versionados nesta pasta. A área de texto do modelo tem 15 cm de largura (margens laterais de 3 cm).
 
-**Overleaf:** crie um projeto a partir do template "SBC Conferences Template", envie `artigo.tex`, `referencias.bib` e a pasta `figuras/`, e defina `artigo.tex` como documento principal.
+**Overleaf:** crie um projeto em branco, envie o conteúdo de `artigo/` (inclusive `figuras/`, `sbc-template.sty` e `sbc.bst`) e defina `artigo.tex` como documento principal.
 
-**Local:** copie `sbc-template.sty` e `sbc.bst` do pacote do modelo SBC para esta pasta e rode:
+**Local** (com LaTeX instalado), dentro de `artigo/`:
 
 ```bash
 pdflatex artigo && bibtex artigo && pdflatex artigo && pdflatex artigo
