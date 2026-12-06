@@ -35,6 +35,10 @@ def build_record(es: EvidenceSet, draft: DraftAnswer | None, decision: str, just
 
     cls, ret = es.classification, es.retrieval
     now = time.time()
+    # Só RESPONDER exibe o texto; em ABSTER/PEDIR_ESCLARECIMENTO o rascunho fica no registro para revisão,
+    # mas suas citações NÃO contam como citadas (senão o log afirmaria fontes que o usuário nunca viu).
+    shown = decision == "RESPONDER"
+    cited = report.cited if (report and shown) else []
     tp1_err = next((e for e in es.errors if e.service == "TP1"), None)
     tp2_err = next((e for e in es.errors if e.service == "TP2"), None)
     # Bloco de observabilidade: sem texto da consulta, chaves ou raciocínio de LLM. Vai também para o log.
@@ -51,8 +55,8 @@ def build_record(es: EvidenceSet, draft: DraftAnswer | None, decision: str, just
         "decisao": decision,
         "codigos_erro": [f"{e.service}:{e.kind}" + (f":{e.status_code}" if e.status_code else "")
                          for e in es.errors],
-        "evidencias_citadas": report.cited if report else [],
-        "fontes_citadas": [es.by_marker(m).source_id for m in (report.cited if report else [])],
+        "evidencias_citadas": cited,
+        "fontes_citadas": [es.by_marker(m).source_id for m in cited],
         "status_evidencia": es.status(),
         "origem_resposta": draft.origin if draft else None,
         "tp1_ok": tp1_err is None and cls is not None,
@@ -79,7 +83,7 @@ def build_record(es: EvidenceSet, draft: DraftAnswer | None, decision: str, just
             "latencia_ms": round(ret.latency_ms, 1) if ret else None,
         },
         "parametros": es.params.as_dict(),
-        "resposta": {"texto": text, "origem": draft.origin if draft else None,
+        "resposta": {"texto": text, "exibida": shown and bool(text), "origem": draft.origin if draft else None,
                      "verificacao_citacoes": report.as_dict() if report else None,
                      "prompt_gerador": draft.prompt if draft else None},
         "decisao": decision,

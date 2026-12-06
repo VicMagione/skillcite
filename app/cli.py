@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
+import os
 import sys
 from typing import Optional, Sequence
 
@@ -96,10 +98,29 @@ def _print_human(es, draft, result) -> None:
     print("=" * 60)
 
 
+def configure_logging() -> None:
+    """Eventos estruturados do logger `tp3` (uma linha JSON por evento) em stderr, e opcionalmente
+    em LOG_FILE (append). stdout fica só com a saída ao usuário (humana ou --json)."""
+    logger = logging.getLogger("tp3")
+    if getattr(logger, "_tp3_configured", False):
+        return
+    logger.setLevel(os.environ.get("LOG_LEVEL", "INFO").upper())
+    logger.propagate = False
+    handlers: list[logging.Handler] = [logging.StreamHandler(sys.stderr)]
+    if log_file := os.environ.get("LOG_FILE", "").strip():
+        os.makedirs(os.path.dirname(os.path.abspath(log_file)), exist_ok=True)
+        handlers.append(logging.FileHandler(log_file, encoding="utf-8"))
+    for h in handlers:
+        h.setFormatter(logging.Formatter("%(message)s"))
+        logger.addHandler(h)
+    logger._tp3_configured = True
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     for stream in (sys.stdout, sys.stderr):   # console do Windows (cp1252) embaralha acentos
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
+    configure_logging()
     parser = argparse.ArgumentParser(prog="app", description="Assistente RAG fundamentado (TP3)")
     parser.add_argument("query", nargs="?", help="consulta (ou via stdin)")
     parser.add_argument("--json", action="store_true", help="saída JSON")
