@@ -183,4 +183,4 @@ Riscos/limitações já registrados pela Parte A: [`contracts/contratos_tp1_tp2.
 ## Pendências
 
 - ~~Decisão da equipe sobre o limiar e a política (seção "Calibração").~~ Decidido: manter a configuração atual (τ = 0,50, α = 0,7). A folga de 0,865 (0,002, medida nos próprios casos) não justifica a mudança; o encaminhamento é o conjunto de avaliação maior descrito na conclusão do artigo.
-- Revisores (`review_status` em `six-cases.yaml`) confirmarem expectativas e julgamentos.
+- ~~Revisores (`review_status` em `six-cases.yaml`) confirmarem expectativas e julgamentos.~~ Feito em 06/12/2026: os seis casos aprovados sem alterações (1, 3 e 5 por Esther; 2 e 6 por Hugo; 4 por Evelyze), com as justificativas em `review_note`.

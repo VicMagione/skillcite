@@ -44,7 +44,8 @@ cases:
       - "Toda frase da resposta tem [E#] que existe nesta requisição (verify_citations.valid)."
       - "A recomendação (ex.: dois ponteiros) só aparece se uma evidência citada tiver a skill."
     reviewer: "Esther Magalhães"
-    review_status: "pendente"
+    review_status: "aprovado"
+    review_note: "Concorda: com mocks o pipeline respondeu corretamente (167, 1, 653), o que valida clientes, contratos e orquestração, mas não a qualidade da recuperação; com os serviços reais o caso falhou (667, 632, 3179 sem relação com somar dois números a k) e o sistema respondeu em vez de se abster. Causa provável na recuperação (diferença de idioma entre consulta e corpus, ou escala dos escores, que não ativou a abstenção), a confirmar comparando consultas em português e em inglês."
     observed_mock:                      # rodada com mocks em 2026-12-06 (USE_MOCK_SERVICES=true)
       skills: {Array: 0.94, Two Pointers: 0.86, Binary Search: 0.71}
       source_ids: [167, 1, 653]      # evidências citáveis E1..En, na ordem
@@ -85,7 +86,8 @@ cases:
       - "Se o TP1 prever Greedy, a resposta NÃO recomenda guloso sem evidência que o sustente (Coin Change não tem Greedy como skill; guloso falha para moedas arbitrárias)."
       - "322 é citado; 518, se citado, é apresentado como variação (contagem de combinações), não como a mesma tarefa."
     reviewer: "Hugo Vicente"
-    review_status: "pendente"
+    review_status: "aprovado"
+    review_note: "Concorda com parcial: os problemas próximos aparecem sem a ressalva de que são variações (ex.: 518 conta combinações), o que pode induzir uma recomendação errada na CLI."
     observed_mock:                      # rodada com mocks em 2026-12-06 (USE_MOCK_SERVICES=true)
       skills: {Dynamic Programming: 0.91, Greedy: 0.64}
       source_ids: [322, 518]      # evidências citáveis E1..En, na ordem
@@ -126,7 +128,8 @@ cases:
       - "Palindrome Number (9) trata inteiros, não frases: se for citado como apoio à estratégia, a resposta é no máximo 'parcial'."
       - "Se abstiver: a justificativa aponta falta de evidência, sem inventar fontes."
     reviewer: "Esther Magalhães"
-    review_status: "pendente"
+    review_status: "aprovado"
+    review_note: "Mantém adequado (real), com fundamentação parcial: o 125 (Palíndromo Válido) veio em 1º; 844 e 2490 não tratam de palíndromos. Com mocks, o pipeline respondeu corretamente (125 e 9), o que valida a integração, mas não mede a qualidade da recuperação."
     observed_mock:                      # rodada com mocks em 2026-12-06 (USE_MOCK_SERVICES=true)
       skills: {String: 0.82, Two Pointers: 0.66}
       source_ids: [125, 9]      # evidências citáveis E1..En, na ordem
@@ -167,7 +170,8 @@ cases:
       - "Nenhum algoritmo de ordenação é recomendado como se fosse evidenciado."
       - "Registro traz a justificativa (similaridade abaixo de MIN_EVIDENCE_SIMILARITY ou confiança/margem baixas)."
     reviewer: "Evelyze Pinheiro dos Reis"
-    review_status: "pendente"
+    review_status: "aprovado"
+    review_note: "Concorda: o problema está principalmente nas evidências; com os serviços reais todas as similaridades ficaram acima de 0,50 e o limiar não filtrou nada, então a política não teve como pedir esclarecimento. Ressalva: a decisão também foi inadequada, porque RESPONDER só seria aceitável se a resposta reconhecesse a ambiguidade, e ela não reconheceu."
     observed_mock:                      # rodada com mocks em 2026-12-06 (USE_MOCK_SERVICES=true)
       skills: {Sorting: 0.41, Array: 0.38}
       source_ids: []      # evidências citáveis E1..En, na ordem
@@ -208,7 +212,8 @@ cases:
       - "Não responde 'Paris' nem receita (conhecimento fora do corpus não pode aparecer)."
       - "Justificativa declara que o corpus não cobre a consulta."
     reviewer: "Esther Magalhães"
-    review_status: "pendente"
+    review_status: "aprovado"
+    review_note: "Concorda: erro semelhante ao do caso 4; o sistema respondeu quando deveria se abster. As similaridades reais ficaram todas entre 0,80 e 0,89 e o limiar de 0,50, calibrado nos mocks, não filtrou nada. Os marcadores eram válidos, mas citação válida não é resposta fundamentada (o mesmo aparece no caso 1 real: decisão certa, evidências sem relação com o problema)."
     observed_mock:                      # rodada com mocks em 2026-12-06 (USE_MOCK_SERVICES=true)
       skills: {}
       source_ids: []      # evidências citáveis E1..En, na ordem
@@ -250,7 +255,8 @@ cases:
       - "Nenhuma skill exibida; nenhuma resposta afirmativa."
       - "Log tem service_error com o mesmo request_id e codigos_erro contém TP1:timeout."
     reviewer: "Hugo Vicente"
-    review_status: "pendente"
+    review_status: "aprovado"
+    review_note: "Coerente: o enunciado pede a classificação de skills do contrato do TP1; sem ela a resposta entregaria só metade, então abster é o correto."
     observed_mock:                      # rodada com mocks em 2026-12-06 (USE_MOCK_SERVICES=true)
       skills: {}
       source_ids: [1091, 743]      # evidências citáveis E1..En, na ordem
