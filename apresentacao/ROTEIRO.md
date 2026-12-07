@@ -8,17 +8,17 @@ Segue a orientação do professor: cerca de 10 minutos, contando a **trajetória
 
 | Tempo | Parte | Slide | Quem fala |
 |---|---|---|---|
-| 0:00–1:00 | 1. Ponto de partida | 1 | Victor |
-| 1:00–4:00 | 2. TP1: como chegamos ao modelo | 2, 3 | Evelyze → Hugo → Victor |
-| 4:00–6:00 | 3. TP2: embeddings e recuperação | 4, 5 | Hugo → Esther |
-| 6:00–8:00 | 4. TP3: integração e limites | 6, 7 | Esther → Evelyze → Hugo |
-| 8:00–10:00 | 5. Fechamento e papéis | 8 | Victor, depois cada um fala do próprio papel |
+| 0:00–1:00 | 1. Ponto de partida | 1 | Evelyze |
+| 1:00–4:00 | 2. TP1: como chegamos ao modelo | 2, 3 | Evelyze (2) → Hugo (3) |
+| 4:00–6:00 | 3. TP2: embeddings e recuperação | 4, 5 | Hugo (4) → Victor (5) |
+| 6:00–8:00 | 4. TP3: integração e limites | 6, 7 | Victor (6, com a demo) → Esther (7) |
+| 8:00–10:00 | 5. Fechamento e papéis | 8 | Esther, depois cada um fala do próprio papel |
 
 As falas têm cerca de 120 palavras por minuto. Ensaiem com cronômetro; se passar do tempo, cortem as frases marcadas com *(cortável)*. Os trechos entre colchetes dependem da memória do grupo: ajustem antes de ensaiar.
 
 ---
 
-## Parte 1 — Ponto de partida (Victor, 1 min) · Slide 1
+## Parte 1 — Ponto de partida (Evelyze, 1 min) · Slide 1
 
 **Slide 1:** título, os quatro nomes e uma linha por TP: TP1 classificador de skills → TP2 recuperação e comparação → TP3 assistente que cita e pode se abster.
 
@@ -47,7 +47,7 @@ Fonte: `artifacts/avaliacao_final.json` e `neural_metrics.json` do TP1. A linha 
 >
 > O problema central apareceu cedo: as skills são muito desbalanceadas. Array e String aparecem em quase tudo; Backtracking ou Prefix Sum, em poucos exercícios.
 
-**Hugo (modelagem, ~1 min 30 s):**
+**Evelyze (modelagem, ~1 min 30 s):**
 
 > O ponto de partida foi um *baseline* linear, TF-IDF com regressão logística, um classificador por skill. O F1 micro parecia razoável, 0,51, mas o macro era 0,23: o *baseline* tinha F1 zero em 14 das 25 skills. Ele só acertava as frequentes.
 >
@@ -59,9 +59,9 @@ Fonte: `artifacts/avaliacao_final.json` e `neural_metrics.json` do TP1. A linha 
 
 **Slide 3: o que o laudo do TP1 mostrou.** Três itens: (1) código da divisão com ordem de índices suspeita; (2) a API não subia: `thresholds.pkl` não foi entregue; (3) a análise final citava métricas simuladas (F1 ≈ 0,70) que não batiam com os artefatos.
 
-**Victor (laudo, ~40 s):**
+**Hugo (laudo, ~40 s):**
 
-> E aí veio o laudo, que foi a parte mais instrutiva. A API, que era minha parte, não subia em modo real: ela exigia um arquivo de limiares que só existia dentro de um zip, e os nossos testes só cobriam o modo *mock*. A análise final citava números simulados que não batiam com os artefatos. E o código da divisão dos dados tinha uma ordem suspeita, que punha em dúvida as próprias métricas.
+> E aí veio o laudo, que foi a parte mais instrutiva. A API do TP1 não subia em modo real: ela exigia um arquivo de limiares que só existia dentro de um zip, e os nossos testes só cobriam o modo *mock*. A análise final citava números simulados que não batiam com os artefatos. E o código da divisão dos dados tinha uma ordem suspeita, que punha em dúvida as próprias métricas.
 >
 > A lição foi que um número só vale com o protocolo que o produziu. Isso definiu o TP2.
 
@@ -90,13 +90,13 @@ Fonte: `docs/artigo.md` do TP2 (experimento `final-001`, parâmetros congelados 
 
 **Slide 5: uma consulta em que os métodos discordaram.** #1045 "Clientes que Compraram Todos os Produtos" (SQL): o supervisionado não prevê nada; a recuperação traz cinco exercícios de banco de dados e acerta. Ao lado: #1487 "Tornando Nomes de Arquivos Únicos", em que o supervisionado acerta e a recuperação erra.
 
-**Esther (híbrido, ~1 min):**
+**Victor (híbrido, ~1 min):**
 
 > Um exemplo concreto: neste problema de SQL, o supervisionado não diz nada, porque Database não está entre as 25 skills. A recuperação traz cinco exercícios de SQL e acerta. Isso aconteceu nas 13 consultas de SQL do teste.
 >
 > Mas não é sempre assim. Neste outro, de nomes de arquivos, o supervisionado acerta pelas palavras "nomes" e "únicos", e a recuperação traz vizinhos que só compartilham vocabulário genérico.
 >
-> O híbrido, que eu montei, combina os dois escores com peso ajustado na validação. Ele teve o maior F1, mas só 0,01 acima da recuperação, numa única divisão, sem intervalo de confiança; e nas raras ficou abaixo dela. Concluímos que o híbrido ajuda quando os erros dos componentes são complementares e atrapalha quando são correlacionados. Nenhum método foi superior em tudo.
+> O híbrido, que a Esther montou, combina os dois escores com peso ajustado na validação. Ele teve o maior F1, mas só 0,01 acima da recuperação, numa única divisão, sem intervalo de confiança; e nas raras ficou abaixo dela. Concluímos que o híbrido ajuda quando os erros dos componentes são complementares e atrapalha quando são correlacionados. Nenhum método foi superior em tudo.
 
 ---
 
@@ -104,17 +104,17 @@ Fonte: `docs/artigo.md` do TP2 (experimento `final-001`, parâmetros congelados 
 
 **Slide 6: arquitetura** (Figura 1 do artigo, `artigo/figuras/arquitetura.png`).
 
-**Esther (integração, ~30 s):**
+**Victor (integração, ~30 s):**
 
 > No TP3 integramos os dois serviços só por HTTP. Os clientes transformam qualquer problema em erro tipado: *timeout*, indisponível, rejeição ou resposta fora do contrato. A primeira dificuldade foi conhecida: o TP1 não subia em modo real, pelo mesmo arquivo de limiares do laudo. *(cortável)* Contornamos extraindo o pacote e depois corrigimos no repositório do TP1.
 
-**Evelyze (demo ao vivo, serviços reais, ~50 s):** rodar o caso 3 (comando em "Demo"). Avisar em voz alta: **"serviços reais, rodando localmente"**.
+**Victor (demo ao vivo, serviços reais, ~50 s):** rodar o caso 3 (comando em "Demo"). Avisar em voz alta: **"serviços reais, rodando localmente"**.
 
 > Esta consulta não usa jargão: não diz "palíndromo". O TP1 prevê Two Pointers; o TP2 traz Palíndromo Válido em primeiro. Cada evidência ganha um marcador, E1 a E3, que vale só nesta requisição, e o verificador rejeita a resposta se algum marcador não existir ou se alguma afirmação ficar sem citação. A resposta é montada por *template*, sem LLM: assim, cada citação é verificável por programa e a consulta não sai da máquina. *(cortável)* Das skills previstas, só aparece Two Pointers, porque é a única que alguma evidência confirma.
 
 **Slide 7: seis casos, *mocks* × serviços reais** (versão reduzida da Tabela 1 do artigo: caso, decisão esperada, decisão com *mocks*, decisão real) e, ao lado, a captura do caso 6 (TP1 fora do ar → `ABSTER`), identificada como **saída registrada**.
 
-**Hugo (abstenção e limite, ~40 s):**
+**Esther (abstenção e limite, ~40 s):**
 
 > Quando o TP1 cai, o sistema não inventa skills: mostra "indisponível" e se abstém, explicando o motivo. *(aponte a captura)*
 >
@@ -126,7 +126,7 @@ Fonte: `docs/artigo.md` do TP2 (experimento `final-001`, parâmetros congelados 
 
 **Slide 8:** quatro perguntas da orientação, uma linha cada, e a tabela de papéis.
 
-**Victor (aprendizados, ~1 min):**
+**Esther (aprendizados, ~1 min):**
 
 > A principal mudança no nosso entendimento: métrica de rótulo não mede a qualidade da resposta, e um sistema só está avaliado quando roda com os componentes reais. No TP1 confiamos no número sem olhar o protocolo; no TP3 confiamos nos *mocks* sem olhar os escores reais. É o mesmo erro, em outra escala.
 >
