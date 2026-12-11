@@ -10,8 +10,8 @@ Segue a orientação do professor: cerca de 10 minutos, contando a **trajetória
 |---|---|---|---|
 | 0:00–1:00 | 1. Ponto de partida | 1 | Evelyze |
 | 1:00–4:00 | 2. TP1: como chegamos ao modelo | 2, 3 | Evelyze (2) → Hugo (3) |
-| 4:00–6:00 | 3. TP2: embeddings e recuperação | 4, 5 | Hugo (4) → Victor (5) |
-| 6:00–8:00 | 4. TP3: integração e limites | 6, 7 | Victor (6, com a demo) → Esther (7) |
+| 4:00–6:00 | 3. TP2: embeddings e recuperação | 4, 5 | Hugo (4) → Victoria (5) |
+| 6:00–8:00 | 4. TP3: integração e limites | 6, 7 | Victoria (6, com a demo) → Esther (7) |
 | 8:00–10:00 | 5. Fechamento e papéis | 8 | Esther, depois cada um fala do próprio papel |
 
 As falas têm cerca de 120 palavras por minuto. Ensaiem com cronômetro; se passar do tempo, cortem as frases marcadas com *(cortável)*. Os trechos entre colchetes dependem da memória do grupo: ajustem antes de ensaiar.
@@ -90,7 +90,7 @@ Fonte: `docs/artigo.md` do TP2 (experimento `final-001`, parâmetros congelados 
 
 **Slide 5: uma consulta em que os métodos discordaram.** #1045 "Clientes que Compraram Todos os Produtos" (SQL): o supervisionado não prevê nada; a recuperação traz cinco exercícios de banco de dados e acerta. Ao lado: #1487 "Tornando Nomes de Arquivos Únicos", em que o supervisionado acerta e a recuperação erra.
 
-**Victor (híbrido, ~1 min):**
+**Victoria (híbrido, ~1 min):**
 
 > Um exemplo concreto: neste problema de SQL, o supervisionado não diz nada, porque Database não está entre as 25 skills. A recuperação traz cinco exercícios de SQL e acerta. Isso aconteceu nas 13 consultas de SQL do teste.
 >
@@ -104,11 +104,11 @@ Fonte: `docs/artigo.md` do TP2 (experimento `final-001`, parâmetros congelados 
 
 **Slide 6: arquitetura** (Figura 1 do artigo, `artigo/figuras/arquitetura.png`).
 
-**Victor (integração, ~30 s):**
+**Victoria (integração, ~30 s):**
 
 > No TP3 integramos os dois serviços só por HTTP. Os clientes transformam qualquer problema em erro tipado: *timeout*, indisponível, rejeição ou resposta fora do contrato. A primeira dificuldade foi conhecida: o TP1 não subia em modo real, pelo mesmo arquivo de limiares do laudo. *(cortável)* Contornamos extraindo o pacote e depois corrigimos no repositório do TP1.
 
-**Victor (demo ao vivo, serviços reais, ~50 s):** rodar o caso 3 (comando em "Demo"). Avisar em voz alta: **"serviços reais, rodando localmente"**.
+**Victoria (demo ao vivo, serviços reais, ~50 s):** rodar o caso 3 (comando em "Demo"). Avisar em voz alta: **"serviços reais, rodando localmente"**.
 
 > Esta consulta não usa jargão: não diz "palíndromo". O TP1 prevê Two Pointers; o TP2 traz Palíndromo Válido em primeiro. Cada evidência ganha um marcador, E1 a E3, que vale só nesta requisição, e o verificador rejeita a resposta se algum marcador não existir ou se alguma afirmação ficar sem citação. A resposta é montada por *template*, sem LLM: assim, cada citação é verificável por programa e a consulta não sai da máquina. *(cortável)* Das skills previstas, só aparece Two Pointers, porque é a única que alguma evidência confirma.
 
@@ -143,7 +143,7 @@ Fonte: `docs/artigo.md` do TP2 (experimento `final-001`, parâmetros congelados 
 | Evelyze | dados e NLP: carga, vetorização, divisão | dados e protocolo: limpeza, proveniência, divisão, *golden set*, verificação anti-vazamento | recuperação e evidência: ordenação híbrida, citações `[E#]`, verificação |
 | Hugo | modelagem e avaliação: rede Keras, limiar, métricas | recuperação: contrato de *embedding*, índice ChromaDB, `GET /search` | interface e abstenção: CLI, política de decisão, mensagens de degradação |
 | Esther | DevOps, testes e documentação: Docker, CI, análise final | integração do TP1 e recomendador híbrido | contratos: clientes HTTP, erros tipados, *mocks*, testes de contrato |
-| Victor | API e contratos: FastAPI, `/predict` | qualidade e comunicação: Docker, CI, retreino do TP1, execução do experimento, relatório | avaliação e artigo: seis casos, observabilidade, rodada real, artigo SBC |
+| Victoria | API e contratos: FastAPI, `/predict` | qualidade e comunicação: Docker, CI, retreino do TP1, execução do experimento, relatório | avaliação e artigo: seis casos, observabilidade, rodada real, artigo SBC |
 
 Fontes: README e laudo do TP1, README do TP2, README do TP3. Cada um diz, em uma frase, o que fez e como isso entrou no resultado coletivo. Exemplo: "No TP3 eu fiz a avaliação dos seis casos; foi a rodada real que mostrou a falha da abstenção."
 

@@ -4,7 +4,7 @@
 do corpus WOKDEX/LeetCode e responde **citando as evidências** (`[E1]`, `[E2]`, ...). Quando a consulta é ambígua,
 fora do domínio ou sem suporte nas fontes, o assistente **se abstém** em vez de inventar.
 
-O projeto foi desenvolvido como TP3 (Dossiê de Integração TP1-TP2) pela equipe `grupo_victor`.
+O projeto foi desenvolvido como TP3 (Dossiê de Integração TP1-TP2) pela **Equipe Vermelha**.
 
 **Disciplina:** Inteligência Artificial II — CEFET-MG (2026/2)  
 **Professor:** Prof. Aléssio Miranda Júnior  
@@ -19,7 +19,7 @@ que o skillcite integra por HTTP, está em [`tps_anteriores/`](tps_anteriores/).
 
 | Integrante | GitLab | Papel no Projeto (~15h cada) |
 | :--- | :--- | :--- |
-| Victor Magione | `@vicmagione` | **D — Avaliação e Artigo** |
+| Victoria Melissa | `@vicmagione` | **D — Avaliação e Artigo** |
 | Evelyze Pinheiro dos Reis | `@evelyze` | **B — Recuperação e Evidência** |
 | Esther Magalhães | `@esthermagalhaes` | **A — Integrador de Contratos** |
 | Hugo Vicente | `@hugovicente` | **C — Experiência e Abstenção** |
