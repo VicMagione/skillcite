@@ -7,8 +7,7 @@ fora do domínio ou sem suporte nas fontes, o assistente **se abstém** em vez d
 O projeto foi desenvolvido como TP3 (Dossiê de Integração TP1-TP2) pela **Equipe Vermelha**.
 
 **Disciplina:** Inteligência Artificial II — CEFET-MG (2026/2)  
-**Professor:** Prof. Aléssio Miranda Júnior  
-**Repositório original da disciplina:** [grupo_victor](https://git.juninho.com.br/cefet-ia2/2026-2/tp-3/grupo_victor)
+**Professor:** Prof. Aléssio Miranda Júnior
 
 **Trabalhos anteriores:** o código-fonte do TP1 (classificador de skills) e do TP2 (recuperação híbrida),
 que o skillcite integra por HTTP, está em [`tps_anteriores/`](tps_anteriores/).
