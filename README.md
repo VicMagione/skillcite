@@ -1,8 +1,17 @@
-# 🚀 TP3: Dossiê de Integração TP1-TP2 e Assistente RAG Fundamentado
-### Equipe: grupo_victor (`grupo_victor`)
+# 🚀 skillcite — Assistente RAG Fundamentado para Skills de Programação
+
+**skillcite** recebe um enunciado de programação, classifica as *skills* envolvidas, recupera exercícios semelhantes
+do corpus WOKDEX/LeetCode e responde **citando as evidências** (`[E1]`, `[E2]`, ...). Quando a consulta é ambígua,
+fora do domínio ou sem suporte nas fontes, o assistente **se abstém** em vez de inventar.
+
+O projeto foi desenvolvido como TP3 (Dossiê de Integração TP1-TP2) pela equipe `grupo_victor`.
+
 **Disciplina:** Inteligência Artificial II — CEFET-MG (2026/2)  
 **Professor:** Prof. Aléssio Miranda Júnior  
-**Repositório Oficial:** [grupo_victor](https://git.juninho.com.br/cefet-ia2/2026-2/tp-3/grupo_victor)
+**Repositório original da disciplina:** [grupo_victor](https://git.juninho.com.br/cefet-ia2/2026-2/tp-3/grupo_victor)
+
+**Trabalhos anteriores:** o código-fonte do TP1 (classificador de skills) e do TP2 (recuperação híbrida),
+que o skillcite integra por HTTP, está em [`tps_anteriores/`](tps_anteriores/).
 
 ---
 
@@ -23,9 +32,9 @@
 
 ---
 
-## 🎯 Escopo e Arquitetura do TP3
+## 🎯 Escopo e Arquitetura
 
-O TP3 consolida o que a equipe construiu no **TP1** (Classificador de Skills) e no **TP2** (Retrieval Híbrido).
+O skillcite consolida o que a equipe construiu no **TP1** (Classificador de Skills) e no **TP2** (Retrieval Híbrido).
 O objetivo é integrar os dois serviços e entregar um **Assistente RAG Fundamentado**:
 - Para um enunciado ou consulta, apresenta a classificação de skills;
 - Recupera as evidências do corpus WOKDEX/LeetCode;
@@ -153,8 +162,8 @@ O repositório e o artigo devem conter a avaliação formal dos seis casos defin
 
 ```bash
 # 1. Clonar repositório
-git clone https://git.juninho.com.br/cefet-ia2/2026-2/tp-3/grupo_victor.git
-cd grupo_victor
+git clone https://github.com/VicMagione/skillcite.git
+cd skillcite
 
 # 2. Configurar variáveis de ambiente
 cp .env.example .env
